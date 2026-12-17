@@ -17,7 +17,9 @@ try {
     server.once('exit',code=>reject(new Error('server exited: '+code)));
   });
   const html = await (await fetch(base)).text();
-  assert.match(html, /IRON DUEL 0\.11/);
+  assert.match(html, /IRON DUEL 0\.11\.1/);
+  assert.ok(html.length < 150000);
+  assert.doesNotMatch(html, /data:image\/webp;base64,/);
   assert.match(html, /rel="manifest" href="\.\/manifest.webmanifest"/);
   assert.match(html, /<script defer src="\.\/pwa.js"/);
   const rm = await fetch(base+'manifest.webmanifest');
@@ -59,7 +61,7 @@ try {
       return {
         async addAll(requests){
           const results=await Promise.all(requests.map(async r=>{
-            assert.equal(r.cache,'reload');
+            assert.equal(r.cache,r.url.includes('/art/v1/')?'default':'reload');
             const response=await get(r);
             assert.equal(response.status,200);
             return [r.url,response];
@@ -98,6 +100,9 @@ try {
   const count=fetched;
   for(const p of ['/','/index.html'])assert.match(await (await swRequest(p)).text(),/НАЧАТЬ БОЙ/);
   assert.equal((await swRequest('/icons/icon-192.png','GET','no-cors')).status,200);
+  const ra=await swRequest('/art/v1/fighters.webp','GET','no-cors');
+  assert.equal(ra.headers.get('content-type'),'image/webp');
+  assert.ok((await ra.arrayBuffer()).byteLength>4000000);
   assert.equal(fetched,count);
   console.log('PASS: PWA manifest and icons, cache installation, offline game shell, backend requests unaffected.');
 }finally{

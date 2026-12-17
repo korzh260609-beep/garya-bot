@@ -12,6 +12,7 @@ const directory=new DirectorySession(async meta=>{
 const page=await fs.readFile(new URL('./public/index.html',import.meta.url));
 const pwaTypes=new Map([
  ['/manifest.webmanifest','application/manifest+json; charset=utf-8'], ['/pwa.js','application/javascript; charset=utf-8'],
+ ['/art/v1/arena.webp','image/webp'], ['/art/v1/fighters.webp','image/webp'],
  ['/sw.js','application/javascript; charset=utf-8'], ['/icons/icon-192.png','image/png'], ['/icons/icon-512.png','image/png']
 ]);
 const pwaFiles=new Map(await Promise.all(Array.from(pwaTypes,async ([path,type])=>

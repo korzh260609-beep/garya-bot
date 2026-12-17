@@ -1,12 +1,12 @@
 'use strict';
 const CACHE_PREFIX = 'iron-duel-shell-';
-const CACHE = CACHE_PREFIX + '0.11.0';
+const CACHE = CACHE_PREFIX + '0.11.1';
 const SHELL = new URL('./', self.registration.scope).href;
-const FILES = [SHELL, ...['manifest.webmanifest', 'pwa.js', 'icons/icon-192.png', 'icons/icon-512.png']
+const FILES = [SHELL, ...['manifest.webmanifest', 'pwa.js', 'icons/icon-192.png', 'icons/icon-512.png', 'art/v1/arena.webp', 'art/v1/fighters.webp']
   .map(path => new URL(path, SHELL).href)];
 const staticFiles = new Set(FILES.slice(1));
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES.map(url => new Request(url, {cache:'reload'})))));
+  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES.map(url => new Request(url, {cache: new URL(url).pathname.includes('/art/v1/') ? 'default' : 'reload'})))));
 });
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {

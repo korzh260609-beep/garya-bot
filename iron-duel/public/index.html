@@ -973,7 +973,7 @@ async function findPhotoPose({clean=false}={}){
  AV.posePending=true;syncAvatarButtons();
  setPoseNote(clean?'Отделяю бойца от фона и ищу суставы на устройстве…':'Ищу суставы на устройстве…');
  try{
-  const {detectPhotoPose}=await import('./photo-pose.mjs?v=0123');
+  const {detectPhotoPose}=await import('./photo-pose.mjs?v=0123b');
   if(!current())return;
   const answer=await detectPhotoPose(clean?source:AV.masked,initial,clean);
   if(!current())return;

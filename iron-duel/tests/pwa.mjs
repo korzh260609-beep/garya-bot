@@ -20,7 +20,7 @@ try {
   assert.match(html, /IRON DUEL 0\.12\.3/);
   assert.ok(html.length < 150000);
   assert.match(html, /<option value="outline">Контур без анимации<\/option>/);
-  assert.match(html, /photo-pose\.mjs\?v=0123/);
+  assert.match(html, /photo-pose\.mjs\?v=0123b/);
   assert.doesNotMatch(html, /data:image\/webp;base64,/);
   assert.match(html, /rel="manifest" href="\.\/manifest.webmanifest"/);
   assert.match(html, /<script defer src="\.\/pwa.js"/);

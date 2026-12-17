@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>IRON DUEL 0.8</title><meta name="iron-duel-build" content="0.12.23"><meta name="theme-color" content="#100e15"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icons/icon-192.png"><script defer src="./pwa.js?v=01223"></script></head><body style="margin:0;background:#100e15;color:#f5e6c8;font:14px system-ui,sans-serif"><style>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>IRON DUEL 0.8.1</title><meta name="iron-duel-build" content="0.12.24"><meta name="theme-color" content="#100e15"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icons/icon-192.png"><script defer src="./pwa.js?v=01224"></script></head><body style="margin:0;background:#100e15;color:#f5e6c8;font:14px system-ui,sans-serif"><style>
 #duel{max-width:1280px;margin:auto;padding:10px;box-sizing:border-box;user-select:none;-webkit-user-select:none}#duel *{box-sizing:border-box}#duel canvas{display:block;width:100%;height:auto;aspect-ratio:16/8.5;background:#18131c;border:2px solid #7b6552;image-rendering:auto;touch-action:none;outline:none}#duel .top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 7px}#duel .brand{font:bold 21px Georgia,serif;letter-spacing:3px;color:#e6b86c;text-shadow:1px 2px #70291e}#duel button{touch-action:none;cursor:pointer;background:#2a2632;color:#f4e8d2;border:1px solid #675b66;border-radius:6px;min-height:42px;font-weight:700;box-shadow:0 3px #0d0c12;padding:7px 10px}#duel button:active,#duel button.held{background:#78503b;transform:translateY(2px);box-shadow:0 1px #0d0c12}#duel .pad{display:flex;justify-content:space-between;gap:10px;margin-top:10px}#duel .cluster{display:grid;grid-template-columns:repeat(3,minmax(42px,1fr));gap:5px;flex:1;max-width:290px}#duel .attack{background:#42262b;border-color:#86524e}#duel .small{font-size:12px;min-height:30px;padding:4px 8px}#duel .hint{font-size:11px;color:#b6a8a1;margin-top:10px;line-height:1.45}#duel .row{display:flex;gap:6px}@media(max-width:400px){#duel{padding:5px}#duel .pad{gap:6px}#duel .cluster{gap:4px}#duel button{font-size:11px;padding:4px;min-height:40px}#duel .small{min-height:28px}}
 
 html,body{overscroll-behavior:none}#duel{max-width:1280px;padding:8px;touch-action:none}#duel .top{flex-wrap:wrap}#duel .row{flex-wrap:wrap}#duel .stage{position:relative}#duel canvas{width:100%;height:auto;max-height:68dvh;object-fit:contain;background:#15121b}#duel .touchpad{display:flex;align-items:center;justify-content:space-between;padding:8px 16px;gap:12px;touch-action:none}#duel .joystick{position:relative;width:140px;height:140px;flex-shrink:0;border-radius:50%;border:2px solid #9a8b7b;background:radial-gradient(circle,#3c3742 0%,#201d26 72%);box-shadow:0 3px 10px #0008;touch-action:none;cursor:pointer}#duel .joyarrow{position:absolute;font:bold 20px system-ui;color:#e5dfd7;pointer-events:none}#duel .up{top:3%;left:50%;transform:translateX(-50%)}#duel .down{bottom:3%;left:50%;transform:translateX(-50%)}#duel .left{left:5%;top:50%;transform:translateY(-50%)}#duel .right{right:5%;top:50%;transform:translateY(-50%)}#duel .knob{position:absolute;left:50%;top:50%;width:43%;height:43%;border-radius:50%;transform:translate(-50%,-50%);border:2px solid #bfb2a3;background:radial-gradient(circle at 35% 30%,#827a76,#37333b);pointer-events:none;box-shadow:0 3px 8px #0009}#duel .actionpad{display:grid;grid-template-columns:repeat(2,68px);gap:8px;touch-action:none}#duel .actionpad button{width:68px;height:68px;border-radius:50%;padding:0;display:grid;place-content:center;gap:0;line-height:1.15;background:#62332f;border:2px solid #c68e79;box-shadow:0 3px 8px #0009}#duel .actionpad button[data-k=block]{background:#263e57;border-color:#7896bc}#duel .actionpad button[data-k=special]{background:#645025;border-color:#d4b16e}#duel .actionpad button.held{background:#a67543;box-shadow:inset 0 0 0 3px #f4d8a8;transform:scale(.94)}#duel .actionpad b{font-size:23px;font-weight:600}#duel .actionpad small{font-size:10px}#duel .startline{display:flex;justify-content:center;gap:8px;margin:6px 0}#duel #start{background:#69422b;border-color:#a77b4b;min-width:160px}#duel .hint{margin:4px 0;text-align:center}#duel .mobiletip{display:none}#duel:fullscreen{background:#100e15;max-width:none;display:flex;flex-direction:column;justify-content:center}#duel:fullscreen canvas{max-height:calc(100dvh - 56px)}
@@ -25,7 +25,30 @@ html,body{overscroll-behavior:none}#duel{max-width:1280px;padding:8px;touch-acti
 #duel .update-row{margin:3px 0;text-align:center;font-size:11px;color:#c9b9a2}
 #duel .update-row button{min-height:27px;background:transparent;color:#bfb8aa;font-size:11px;box-shadow:none}
 #duel #updateStatus:empty{display:none}
-</style><div id="duel"><div class="top"><span class="brand">IRON DUEL 0.8</span><div class="row"><button class="small" id="sound">Звук: выкл.</button><button class="small" id="fullscreen">⛶ Экран</button><button class="small" id="restart">↻ Заново</button><button class="small" id="guideOpen">Приёмы</button><label class="difficulty"><span>NPC</span><select id="difficulty" aria-label="Сложность NPC"><option value="easy">Лёгкий</option><option value="normal" selected>Нормальный</option><option value="hard">Сложный</option></select></label></div></div><div class="stage"><canvas id="arena" width="1920" height="1020" tabindex="0" aria-label="Арена файтинга"></canvas><div class="touchpad"><div class="joystick" id="joy" aria-label="Джойстик движения"><span class="joyarrow up">▲</span><span class="joyarrow down">▼</span><span class="joyarrow left">◀</span><span class="joyarrow right">▶</span><div class="knob" id="knob"></div></div><div class="actionpad"><button data-k="punch" aria-label="Удар рукой"><b>👊</b><small>КУЛАК</small></button><button data-k="kick" aria-label="Удар ногой"><b>🦶</b><small>НОГА</small></button><button data-k="block" aria-label="Блок"><b>🛡</b><small>БЛОК</small></button><button data-k="special" aria-label="Спецприём"><b>⚡</b><small>ИМПУЛЬС</small></button></div></div></div><div class="startline"><button id="start">НАЧАТЬ БОЙ</button></div><div class="hint"><span class="mobiletip">Для телефона: поверни экран горизонтально. Слева джойстик, справа атаки.</span>Стрелки / WASD — движение · J — кулак · K — нога · L — импульс · пробел — блок.<br>↑ + кулак — апперкот · ↓ + нога — подсечка · к противнику + кулак вблизи — захват · ↑ + нога — удар в прыжке.<br>Комбо: J → J → K · J → K → ↑J · K → ↓K. Все приёмы — в кнопке «Приёмы».</div>
+#duel #avatarOpen{background:#32434a;border-color:#78949a;min-width:110px}
+#duel .avatar-panel{width:min(940px,100%);padding:16px}
+#duel .avatar-meta{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:9px 0}
+#duel .avatar-meta label,#duel .avatar-field{display:flex;flex-direction:column;gap:4px;color:#cebda6;font-size:12px}
+#duel .avatar-panel input[type=text],#duel .avatar-panel select{width:100%;max-width:none;min-height:37px;background:#17151d;border:1px solid #6b5c53;color:#f5e6c8;border-radius:6px;padding:7px;user-select:text;touch-action:manipulation}
+#duel .avatar-panel input[type=file]{width:100%;font:13px system-ui;color:#e0d0b8;padding:5px 0;touch-action:manipulation}
+#duel .avatar-panel input[type=file]::file-selector-button{background:#4b3b32;color:#f5dfb9;border:1px solid #997344;border-radius:6px;padding:9px 12px;font-weight:700;margin-right:8px;cursor:pointer}
+#duel .av-card{border:1px solid #5b5048;border-radius:8px;padding:10px;background:#191720;min-width:0}
+#duel #avPhotoThumb{width:72px;height:72px;object-fit:contain;margin:4px 0}
+#duel #avPhotoThumb[hidden]{display:none}
+#duel .av-card h3{margin:0 0 8px}
+#duel .avatar-panel input[type=range]{width:100%;accent-color:#e4b773;touch-action:pan-x}
+#duel #avPreview{max-height:min(42dvh,320px);margin:0 auto;width:auto}
+#duel .av-status{padding:9px 11px;background:#24332f;color:#bcdfc9;border-left:3px solid #72afa2;font-size:13px;line-height:1.45;border-radius:4px;min-height:36px}
+#duel .av-status[data-error="1"]{background:#40282b;border-color:#d9897c;color:#f2c6bb}
+#duel .av-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 3px}
+#duel #avApply{background:#5b4129;border-color:#c49a63;flex:1}
+#duel .avatar-panel button:disabled,#duel .avatar-panel select:disabled,#duel .avatar-panel input:disabled{opacity:.42;cursor:default}
+#duel .av-note{font-size:11px!important;color:#aaa098!important}
+@media(max-width:620px){#duel .avatar-panel{padding:10px}#duel .avatar-meta{gap:7px}#duel #avPreview{max-height:42dvh}#duel #avPreview{max-height:33dvh}#duel .av-actions button{flex:1;min-width:116px}}
+@media (orientation:landscape) and (any-pointer:coarse) and (max-height:650px){#duel #avatarOpen{min-height:30px;font-size:12px;min-width:90px}#duel .avatar-panel{padding:10px}#duel #avPreview{max-height:45dvh}}
+
+
+</style><div id="duel"><div class="top"><span class="brand">IRON DUEL 0.8.1</span><div class="row"><button class="small" id="sound">Звук: выкл.</button><button class="small" id="fullscreen">⛶ Экран</button><button class="small" id="restart">↻ Заново</button><button class="small" id="guideOpen">Приёмы</button><label class="difficulty"><span>NPC</span><select id="difficulty" aria-label="Сложность NPC"><option value="easy">Лёгкий</option><option value="normal" selected>Нормальный</option><option value="hard">Сложный</option></select></label></div></div><div class="stage"><canvas id="arena" width="1920" height="1020" tabindex="0" aria-label="Арена файтинга"></canvas><div class="touchpad"><div class="joystick" id="joy" aria-label="Джойстик движения"><span class="joyarrow up">▲</span><span class="joyarrow down">▼</span><span class="joyarrow left">◀</span><span class="joyarrow right">▶</span><div class="knob" id="knob"></div></div><div class="actionpad"><button data-k="punch" aria-label="Удар рукой"><b>👊</b><small>КУЛАК</small></button><button data-k="kick" aria-label="Удар ногой"><b>🦶</b><small>НОГА</small></button><button data-k="block" aria-label="Блок"><b>🛡</b><small>БЛОК</small></button><button data-k="special" aria-label="Спецприём"><b>⚡</b><small>ИМПУЛЬС</small></button></div></div></div><div class="startline"><button id="start">НАЧАТЬ БОЙ</button><button id="avatarOpen" type="button">Мой боец</button></div><div class="hint"><span class="mobiletip">Для телефона: поверни экран горизонтально. Слева джойстик, справа атаки.</span>Стрелки / WASD — движение · J — кулак · K — нога · L — импульс · пробел — блок.<br>↑ + кулак — апперкот · ↓ + нога — подсечка · к противнику + кулак вблизи — захват · ↑ + нога — удар в прыжке.<br>Комбо: J → J → K · J → K → ↑J · K → ↓K. Все приёмы — в кнопке «Приёмы».</div>
 <div class="update-row"><button type="button" id="updateGame" class="small">Проверить обновление</button> <span id="updateStatus" role="status" aria-live="polite"></span></div>
 <div class="guide" id="guide" hidden role="dialog" aria-modal="true" aria-labelledby="guideTitle"><section class="guide-panel" id="guidePanel">
 <div class="guide-head"><h2 id="guideTitle">Приёмы и комбо</h2><button id="guideClose" class="close">Закрыть</button></div>
@@ -48,6 +71,21 @@ html,body{overscroll-behavior:none}#duel{max-width:1280px;padding:8px;touch-acti
 </tbody></table>
 <p>Комбо засчитывается только при непрерывной серии попаданий. Для контратаки после успешного блока нанеси кулак примерно за полсекунды. Стрелки или WASD — движение; на телефоне — джойстик. Для комбо отпусти направление «вперёд», иначе вблизи выйдет захват.</p>
 </section></div></div>
+<div class="guide" id="avatarEditor" hidden role="dialog" aria-modal="true" aria-labelledby="avTitle">
+<section class="guide-panel avatar-panel" id="avPanel">
+<div class="guide-head"><h2 id="avTitle">Мой боец</h2><button class="close" id="avClose">Закрыть</button></div>
+<label class="avatar-field"><strong>Выбрать одно фото</strong><input id="avPhotoInput" type="file" aria-label="Выбрать одно фото"></label>
+<canvas id="avPhotoThumb" width="88" height="88" aria-label="Выбранный снимок" hidden></canvas>
+<p class="av-note">Фото обрабатывается на устройстве. Игра сама отделит фон и подготовит кадры стойки, шагов и ударов. Расставлять точки не нужно.</p>
+<div class="avatar-meta"><label>Кого заменить<select id="avSlot"><option value="0">Игрок (VARG)</option><option value="1">Противник NPC (KRYOS)</option></select></label><label>Имя бойца<input id="avName" maxlength="20" type="text" placeholder="Имя"></label></div>
+<div class="av-card"><h3>Предпросмотр бойца</h3><select id="avPreviewMode" aria-label="Режим предпросмотра"><option value="idle">Боевая стойка</option><option value="walk">Ходьба</option><option value="punch">Удар рукой</option><option value="kick">Удар ногой</option><option value="uppercut">Апперкот</option><option value="sweep">Подсечка</option><option value="block">Блок</option></select>
+<canvas id="avPreview" width="270" height="280" aria-label="Предпросмотр бойца"></canvas></div>
+<div id="avStatus" class="av-status" role="status" aria-live="polite">Выбери фото или открой готового бойца.</div>
+<div class="av-actions"><button id="avApply">Сохранить и играть</button><button id="avPlayOnce" hidden>Играть сейчас</button><button id="avExport">Скачать копию (JSON)</button><button id="avStock" hidden>Играть обычным</button><button id="avDefault">Удалить сохранённого бойца</button></div>
+<p class="av-note">Сохранённый боец выбирается только вручную и доступен в одиночной игре.</p>
+<details><summary>Открыть готового покадрового бойца (не для фото)</summary>
+<label class="avatar-field">Файл бойца (JSON)<input id="avFile" type="file" accept=".json,application/json"></label></details>
+</section></div>
 <script>(()=>{const C=document.querySelector('#arena'),g=C.getContext('2d'),W=640,H=340,F=280;g.scale(3,3);g.imageSmoothingEnabled=true;g.imageSmoothingQuality="high";const keys={},P=[],fx=[];let player,enemy,mode='ready',round=1,clock=60,wait=0,notice='',tick=0,hitStop=0,renderAlpha=0,sound=false,guideOpen=false,difficulty='normal',ac,last=0,acc=0;const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));const rand=(a,b)=>a+Math.random()*(b-a);const pal=[['#672a24','#a94934','#e08b4d','#d5a17b','#784b39'],['#213d54','#3b7085','#7ab8c3','#d0a88e','#68515a']];const r=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))};function poly(p,c){g.fillStyle=c;g.beginPath();p.forEach(([x,y],i)=>i?g.lineTo(Math.round(x),Math.round(y)):g.moveTo(Math.round(x),Math.round(y)));g.closePath();g.fill()}function ellipse(x,y,rx,ry,c){g.fillStyle=c;g.beginPath();g.ellipse(x,y,rx,ry,0,0,7);g.fill()}function text(t,x,y,s,c='#f7dfad',align='center'){g.font=`bold ${s}px monospace`;g.textAlign=align;g.fillStyle='#120d12';g.fillText(t,x+2,y+2);g.fillStyle=c;g.fillText(t,x,y)}
 function audio(f=120,d=.09){if(!sound)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();let o=ac.createOscillator(),v=ac.createGain();o.type='triangle';o.frequency.setValueAtTime(f,ac.currentTime);o.frequency.exponentialRampToValueAtTime(Math.max(25,f/3),ac.currentTime+d);v.gain.setValueAtTime(.09,ac.currentTime);v.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(v);v.connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
 function fighter(x,i){return{x,y:F,vy:0,i,hp:100,energy:100,face:i?-1:1,act:'idle',a:0,dur:0,hit:false,stun:0,flash:0,move:0,guard:false,crouch:false,wins:0,ai:0,walk:0,land:0,duck:0,chain:0,chainUntil:0,jumpDelay:0,jumpHeld:false,px:x,py:F,vx:0,knock:0,recoil:0,recoilMax:0,hitKind:'',fall:0,ko:0,walkPose:0,walkDir:0,guardPose:0,renderLean:0,inputQueue:[],comboPath:[],linkUntil:0,attackConnected:false,attackInfo:null,attackSerial:0,comboName:'',comboUntil:0,counterUntil:0,repeatType:'',repeatCount:0,repeatAt:-1000,aiComboTried:false}}
@@ -316,7 +354,7 @@ function ai(){
  enqueue(e,type);brain.nextAttack=tick+Math.floor(rand(l.think[0],l.think[1]))+5;
  return c;
 }
-function finish(){mode='between';wait=150;let win=player.hp>enemy.hp?player:enemy.hp>player.hp?enemy:null;if(win)win.wins++;notice=win?(win.i?'KRYOS':'VARG')+' WINS':'DRAW';audio(500,.24)}
+function finish(){mode='between';wait=150;let win=player.hp>enemy.hp?player:enemy.hp>player.hp?enemy:null;if(win)win.wins++;notice=win?fighterName(win.i)+' WINS':'DRAW';audio(500,.24)}
 function separate(){
  const d=enemy.x-player.x;
  if(Math.abs(d)<34&&Math.abs(enemy.y-player.y)<65){
@@ -409,16 +447,235 @@ function drawBattleFrame(ctx,images,frame){
 }
 function drawPose(f,idx){drawBattleFrame(g,stockSheets,stockFrame(f,idx));}
 
+// Personal frame packs live in browser storage, never in the public atlas.
+const avatarSlots=[null,null]; // Saved only; loading the vault does not select a fighter.
+const activeFighters=[null,null]; // Explicit selection, never persisted or sent.
+const AV={slot:0,opened:false,frames:null,busy:false,saving:false,token:0,preview:'idle',previewStart:0};
+const $av=id=>document.getElementById(id);
+function fighterName(i){return activeFighters[i]?.name||(i?'KRYOS':'VARG');}
+function setAvatarStatus(message,error=false){
+ const el=$av('avStatus');el.textContent=message;el.dataset.error=error?'1':'0';
+}
+function syncAvatarButtons(){
+ const ready=!!AV.frames&&!AV.busy;
+ for(const id of ['avApply','avExport','avPlayOnce'])$av(id).disabled=!ready;
+ const saved=avatarSlots[AV.slot];
+ $av('avDefault').disabled=AV.busy||!saved;
+ $av('avStock').hidden=!activeFighters[AV.slot];$av('avStock').disabled=AV.busy;
+ $av('avApply').textContent=saved&&saved.frames===AV.frames&&saved.name===currentAvatarName()?'Играть своим бойцом':saved&&ready?'Заменить сохранённого и играть':'Сохранить и играть';
+ $av('avSlot').disabled=AV.busy;$av('avFile').disabled=AV.busy;$av('avName').disabled=AV.busy;$av('avPhotoInput').disabled=AV.busy;
+ $av('avPreviewMode').disabled=!AV.frames;
+}
+function setAvatarPreviewMode(mode){
+ AV.preview=mode;AV.previewStart=0;$av('avPreviewMode').value=mode;drawAvatarPreview();
+}
+function loadSlot(slot){
+ AV.slot=slot;AV.token++;AV.busy=false;
+ const v=avatarSlots[slot];AV.frames=v?.frames||null;
+ $av('avPhotoInput').value='';$av('avPhotoThumb').hidden=true;
+ $av('avSlot').value=String(slot);$av('avName').value=v?.name||'';$av('avFile').value='';$av('avPlayOnce').hidden=true;
+ setAvatarPreviewMode('idle');
+ setAvatarStatus(v?'Боец сохранён. Нажми «Играть своим бойцом», чтобы выбрать его на этот запуск.':'Выбери фото или открой готового бойца.');
+ syncAvatarButtons();
+}
+function openAvatar(){
+ if(AV.opened)return;
+ if(!guide.hidden)closeGuide();
+ AV.opened=true;guideOpen=true;clearInputs();$av('avatarEditor').hidden=false;loadSlot(0);$av('avClose').focus();
+}
+function closeAvatar(){
+ if(!AV.opened||AV.saving)return;
+ AV.opened=false;AV.token++;AV.busy=false;guideOpen=false;
+ $av('avatarEditor').hidden=true;clearInputs();C.focus({preventScroll:true});
+}
+function drawAvatarPreview(now=0){
+ if(!AV.opened||(now&&(!AV.frames||AV.preview==='idle'||AV.preview==='block')))return;
+ const c=$av('avPreview'),ctx=c.getContext('2d'),w=c.width,h=c.height;
+ ctx.clearRect(0,0,w,h);
+ ctx.fillStyle='#17151d';ctx.fillRect(0,0,w,h);
+ ctx.fillStyle='#292530';ctx.fillRect(0,h-42,w,42);
+ ctx.strokeStyle='#817160';ctx.beginPath();ctx.moveTo(0,h-42);ctx.lineTo(w,h-42);ctx.stroke();
+ if(!AV.frames){
+  ctx.fillStyle='#a89d95';ctx.font='13px system-ui';ctx.textAlign='center';ctx.fillText('Выбери фото или готового бойца',w/2,h/2);return;
+ }
+ if(!AV.previewStart)AV.previewStart=now||performance.now();
+ const mode=AV.preview,el=Math.max(0,Math.floor(((now||performance.now())-AV.previewStart)/1000*60))%70;
+ const f={i:AV.slot,face:1,y:F,a:0,dur:0,act:'idle',recoil:0,recoilMax:1,guard:false,guardPose:0,duck:0,crouch:false,move:0,walk:0,walkDir:1,land:0};
+ if(MOVES[mode]&&el<MOVES[mode].dur){f.act=mode;f.dur=MOVES[mode].dur;f.a=f.dur-el;}
+ if(mode==='block'){f.guard=true;f.guardPose=4;}
+ if(mode==='walk'){f.move=1;f.walkPose=1;f.walk=el/3%8;}
+ const z=Math.min(w/165,(h-45)/142);
+ ctx.save();ctx.translate(w*.44,h-42);ctx.scale(z,z);ctx.fillStyle='#0007';ctx.beginPath();ctx.ellipse(0,3,28,5,0,0,Math.PI*2);ctx.fill();
+ drawBattleFrame(ctx,AV.frames.images,frameFrom(f,frameIndex(f),AV.frames));
+ ctx.restore();
+}
+function decodeImage(url){
+ return new Promise((resolve,reject)=>{let im=new Image();im.onload=()=>resolve(im);im.onerror=()=>reject(Error('Не удалось открыть изображение. Используй JPG, PNG или WebP.'));im.src=url;});
+}
+const FRAME_PACK='IRON-DUEL-FRAMES';
+const MAX_FRAME_BYTES=5*1024*1024;
+async function decodeFighterFrames(data){
+ const bad=()=>Error('Не удалось открыть файл покадрового бойца IRON DUEL.');
+ if(data?.format!==FRAME_PACK||data.version!==1||!Array.isArray(data.sheets)||
+    data.sheets.length<1||data.sheets.length>12||!data.frames||Array.isArray(data.frames))throw bad();
+ let chars=0;
+ for(const sheet of data.sheets){
+  if(typeof sheet!=='string'||!/^data:image\/webp;base64,[A-Za-z0-9+/]+={0,2}$/.test(sheet))throw bad();
+  chars+=sheet.length;
+  if(chars>MAX_FRAME_BYTES)throw bad();
+ }
+ const specs=Object.entries(data.frames);
+ if(specs.length<5||specs.length>64||!Object.hasOwn(data.frames,'0'))throw bad();
+ for(const [key,r] of specs){
+  if(!/^\d{1,2}$/.test(key)||!Array.isArray(r)||r.length!==7||
+      !r.every(Number.isInteger)||r[0]<0||r[0]>=data.sheets.length||r[1]<0||r[2]<0||
+      r[3]<1||r[4]<1||r[3]>640||r[4]>640||Math.abs(r[5])>1024||Math.abs(r[6])>1024)throw bad();
+ }
+ const images=await Promise.all(data.sheets.map(decodeImage));
+ if(images.some(img=>img.width>1600||img.height>1600))throw bad();
+ const frames=Object.create(null);
+ for(const [key,r] of specs){
+  const img=images[r[0]];
+  if(r[1]+r[3]>img.width||r[2]+r[4]>img.height)throw bad();
+  frames[key]=r.slice();
+ }
+ return {images,sheets:data.sheets.slice(),frames};
+}
+async function loadAvatarFile(file){
+ if(!file||AV.busy)return;
+ if(file.size>MAX_FRAME_BYTES){setAvatarStatus('Файл бойца больше 5 МБ.',true);return;}
+ const token=++AV.token;AV.busy=true;$av('avPlayOnce').hidden=true;syncAvatarButtons();
+ setAvatarStatus('Загружаю кадры бойца…');
+ try{
+  if(!/\.json$/i.test(file.name)&&file.type!=='application/json')throw Error('Нужен файл бойца JSON с готовыми кадрами, не обычное фото.');
+  let data;try{data=JSON.parse(await file.text());}catch{throw Error('Не удалось прочитать файл бойца JSON.');}
+  if(data?.format==='IRON-DUEL-AVATAR')throw Error('Это старый файл из фото. Выбери файл с готовыми кадрами.');
+  const frames=await decodeFighterFrames(data);
+  if(token!==AV.token)return;
+  AV.frames=frames;$av('avName').value=String(data.name||'БОЕЦ').slice(0,20);
+  setAvatarPreviewMode('idle');setAvatarStatus('Кадры загружены. Проверь движения, затем нажми кнопку, чтобы играть.');
+ }catch(e){if(token===AV.token)setAvatarStatus(e.message||'Не удалось загрузить кадры.',true);}
+ finally{if(token===AV.token){AV.busy=false;$av('avFile').value='';syncAvatarButtons();}}
+}
+function currentAvatarName(){return ($av('avName').value.trim().replace(/\s+/g,' ').slice(0,20)||('БОЕЦ '+(AV.slot+1))).toUpperCase();}
+// Local-only vault. Only prepared frames and a name are stored.
+const localEdits=[0,0];
+let localAvatarDB;
+function avatarDatabase(){
+ if(localAvatarDB)return localAvatarDB;
+ localAvatarDB=new Promise((resolve,reject)=>{
+  if(!globalThis.indexedDB){reject(Error('local storage unavailable'));return;}
+  const req=indexedDB.open('iron-duel-fighters',1);
+  req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains('fighters'))req.result.createObjectStore('fighters');};
+  req.onsuccess=()=>resolve(req.result);req.onerror=req.onblocked=()=>reject(req.error||Error('local storage blocked'));
+ }).catch(e=>{localAvatarDB=null;throw e;});
+ return localAvatarDB;
+}
+async function avatarRecord(slot,mode,value){
+ const db=await avatarDatabase();
+ return new Promise((resolve,reject)=>{
+  const tx=db.transaction('fighters',mode==='read'?'readonly':'readwrite'),store=tx.objectStore('fighters');
+  const req=mode==='read'?store.get(slot):mode==='remove'?store.delete(slot):store.put(value,slot);
+  tx.oncomplete=()=>resolve(mode==='read'?req.result:undefined);
+  tx.onerror=tx.onabort=()=>reject(tx.error||req.error||Error('local save failed'));
+ });
+}
+function avatarFileData(){
+ return {format:FRAME_PACK,version:1,name:currentAvatarName(),sheets:AV.frames.sheets,frames:AV.frames.frames};
+}
+function markLocalFighter(){
+ $av('avatarOpen').textContent=activeFighters[0]?'Мой боец ✓':'Мой боец';
+}
+async function restoreLocalFighters(){
+ await Promise.all([0,1].map(async slot=>{
+  if(localEdits[slot])return;
+  try{
+   const data=await avatarRecord(slot,'read');
+   if(data?.format!==FRAME_PACK)return;
+   const frames=await decodeFighterFrames(data);
+   if(localEdits[slot]||avatarSlots[slot])return;
+   avatarSlots[slot]={name:String(data.name||'БОЕЦ').slice(0,20),frames};
+   if(AV.opened&&AV.slot===slot&&!AV.frames&&!AV.busy)loadSlot(slot);
+  }catch{ /* Unavailable local records leave the standard fighter. */ }
+ }));
+}
+function selectCurrentAvatar(){
+ if(!AV.frames||AV.busy)return;
+ activeFighters[AV.slot]={name:currentAvatarName(),frames:AV.frames};
+ markLocalFighter();closeAvatar();reset();C.focus({preventScroll:true});$av('start').click();
+}
+async function applyAvatar(){
+ if(!AV.frames||AV.busy)return;
+ const slot=AV.slot, name=currentAvatarName(), frames=AV.frames, saved=avatarSlots[slot];
+ if(saved?.frames===frames&&saved.name===name){selectCurrentAvatar();return;}
+ ++localEdits[slot];AV.busy=AV.saving=true;syncAvatarButtons();
+ try{await avatarRecord(slot,'write',avatarFileData());}
+ catch{
+  AV.busy=AV.saving=false;$av('avPlayOnce').hidden=false;
+  setAvatarStatus('Браузер не сохранил бойца. Можно играть сейчас или скачать копию.',true);syncAvatarButtons();return;
+ }
+ avatarSlots[slot]={name,frames};AV.busy=AV.saving=false;selectCurrentAvatar();
+}
+async function clearAvatar(){
+ if(AV.busy||!avatarSlots[AV.slot])return;
+ ++localEdits[AV.slot];AV.busy=AV.saving=true;syncAvatarButtons();
+ try{await avatarRecord(AV.slot,'remove');}
+ catch{AV.busy=AV.saving=false;setAvatarStatus('Не удалось удалить сохранение.',true);syncAvatarButtons();return;}
+ AV.busy=AV.saving=false;avatarSlots[AV.slot]=null;activeFighters[AV.slot]=null;markLocalFighter();loadSlot(AV.slot);
+ setAvatarStatus('Сохранённый боец удалён. В игре выбран обычный боец.');
+}
+function exportAvatar(){
+ if(!AV.frames||AV.busy)return;
+ const obj=avatarFileData();
+ const blob=new Blob([JSON.stringify(obj)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='IRON_DUEL_FRAMES.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
+ setAvatarStatus('Копия готова. Её можно открыть в игре на другом устройстве.');
+}
+async function loadOnePhoto(file){
+ if(!file||AV.busy||!AV.opened)return;
+ const token=++AV.token,active=()=>AV.opened&&token===AV.token;
+ AV.busy=true;syncAvatarButtons();
+ const thumb=$av('avPhotoThumb');thumb.hidden=true;
+ setAvatarStatus('Читаю фото…');
+ try{
+  const {preparePhotoAvatar}=await import('./photo-avatar.mjs?v=01224');
+  if(!active())return;
+  const data=await preparePhotoAvatar(file,{moves:MOVES,tracks:TRACKS,slot:AV.slot,name:AV.frames?'МОЙ БОЕЦ':currentAvatarName(),active,progress:setAvatarStatus,preview(source){
+   const g=thumb.getContext('2d'),z=Math.min(88/source.width,88/source.height),w=z*source.width,h=z*source.height;
+   g.clearRect(0,0,88,88);g.drawImage(source,(88-w)/2,(88-h)/2,w,h);thumb.hidden=false;
+  }});
+  if(!active()||!data)return;
+  const frames=await decodeFighterFrames(data);
+  if(!active())return;
+  AV.frames=frames;$av('avName').value=data.name;$av('avPlayOnce').hidden=false;
+  setAvatarPreviewMode('idle');
+  setAvatarStatus('Кадры готовы. Посмотри стойку, шаги и удары. Можно играть без сохранения.');
+ }catch(e){if(active())setAvatarStatus(e.message||'Не удалось открыть фото.',true);}
+ finally{if(active()){AV.busy=false;syncAvatarButtons();}}
+}
+function initAvatarEditor(){
+ $av('avPhotoInput').onchange=()=>{const el=$av('avPhotoInput');if(el.files?.[0])void loadOnePhoto(el.files[0]);};
+ $av('avatarOpen').onclick=openAvatar;$av('avClose').onclick=closeAvatar;
+ $av('avSlot').onchange=()=>loadSlot(Number($av('avSlot').value)||0);
+ $av('avFile').onchange=()=>{const file=$av('avFile').files?.[0];if(file)void loadAvatarFile(file);};
+ $av('avPreviewMode').onchange=()=>setAvatarPreviewMode($av('avPreviewMode').value);
+ $av('avApply').onclick=applyAvatar;$av('avExport').onclick=exportAvatar;
+ $av('avName').oninput=syncAvatarButtons;
+ $av('avStock').onclick=()=>{if(!AV.busy){activeFighters[AV.slot]=null;markLocalFighter();closeAvatar();reset();}};
+ $av('avPlayOnce').onclick=selectCurrentAvatar;$av('avDefault').onclick=clearAvatar;
+}
 function sprite(f){
- if(!stockSheets[stockFrame(f,frameIndex(f))[0]].naturalWidth){legacySprite(f);return;}
- const x=smooth(f.px,f.x,renderAlpha),y=smooth(f.py,f.y,renderAlpha),idx=frameIndex(f);
+ const pack=activeFighters[f.i]?.frames;
+ 
+ const x=smooth(f.px,f.x,renderAlpha),y=smooth(f.py,f.y,renderAlpha),idx=frameIndex(f),images=pack?.images||stockSheets,frame=frameFrom(f,idx,pack),sheet=images[frame[0]];
+ if(!sheet.naturalWidth){legacySprite(f);return;}
  const air=F-y, shadow=clamp(1-air/160,.4,1);
  const fallProgress=f.hp<=0?ease(clamp((f.ko-1)/26,0,1)):0;
  ellipse(x-f.face*46*fallProgress,F+3,(28+30*fallProgress)*shadow,5*shadow,'#100d17aa');
  g.save();g.translate(x,y);g.scale(f.face,1);
  // A restrained rigid rotation from the feet instead of stretching any limb.
  if(f.hp<=0){
-   const t=fallProgress;const a=stockFrame(f,20),left=(a[5]-320)/3;g.translate(0,left*t);g.rotate(-Math.PI/2*t);
+   const t=fallProgress;const a=frameFrom(f,20,pack),left=(a[5]-320)/3;g.translate(0,left*t);g.rotate(-Math.PI/2*t);
  }else if(f.fall>0){
    let t=f.fall>16?(24-f.fall)/8:f.fall/16;t=ease(clamp(t,0,1));
    g.translate(0,-12*t);g.rotate(-.8*t);
@@ -426,7 +683,7 @@ function sprite(f){
  else if(f.recoil>0&&!f.guard){let t=clamp(f.recoil/Math.max(1,f.recoilMax),0,1);g.rotate(-.045*t);}
  if(idx===0&&!f.a&&!f.recoil&&!f.move&&f.y===F&&f.hp>0)g.rotate(Math.sin(tick*.09+f.i)*.004);
  if(f.flash>0)g.filter='brightness(1.13)';
- drawPose(f,idx);g.filter='none';
+ drawBattleFrame(g,images,frame);g.filter='none';
  if(f.act==='special'&&f.a){
    let e=f.dur-f.a,p=Math.sin(Math.PI*e/f.dur),hx=37,hy=-87;
    let glow=g.createRadialGradient(hx,hy,1,hx,hy,17*p+2);
@@ -436,12 +693,12 @@ function sprite(f){
  g.restore();
 }
 function drawArena(){if(!arenaArt.complete||!arenaArt.naturalWidth){g.drawImage(bg,0,0);return;}g.drawImage(arenaArt,0,0,W,H);for(const [x,y,z] of [[53,146,34],[242,163,13],[402,164,13],[584,145,35]]){let a=.08+.035*Math.sin(tick*.16+x);let gr=g.createRadialGradient(x,y,1,x,y,z);gr.addColorStop(0,'rgba(255,154,40,'+a+')');gr.addColorStop(1,'rgba(255,100,20,0)');g.fillStyle=gr;g.fillRect(x-z,y-z,z*2,z*2);}}
-function draw(){drawArena();sprite(player);sprite(enemy);for(const q of P){ellipse(q.x-q.d*7,q.y,19,9,q.owner?'#4bb3d888':'#f57b3288');ellipse(q.x,q.y,11,7,q.owner?'#b6f4ff':'#ffe1a0')}for(const p of fx)r(p.x,p.y,3,3,p.c);for(let i=0;i<2;i++){let f=i?enemy:player,x=i?380:20;r(x-2,15,244,21,'#b18b57');r(x,17,240,17,'#381a22');let n=240*f.hp/100;r(i?x+240-n:x,17,n,17,f.hp<25?'#ca4a39':'#a7b75b');r(i?x+240-n:x,17,n,3,'#dbe49a');text(i?'KRYOS':'VARG',i?620:20,49,15,'#eddfc7',i?'right':'left');r(x,55,240,5,'#252a34');let en=240*f.energy/100;r(i?x+240-en:x,55,en,5,i?'#62c6dc':'#dfa65c');for(let j=0;j<2;j++)ellipse(i?614-j*14:26+j*14,69,4,4,j<f.wins?'#f5c16d':'#514858')}text(String(Math.ceil(clock)).padStart(2,'0'),320,37,32);text('ROUND '+round,320,55,10);if(mode==='fight'){for(const f of [player,enemy]){
+function draw(){drawArena();sprite(player);sprite(enemy);for(const q of P){ellipse(q.x-q.d*7,q.y,19,9,q.owner?'#4bb3d888':'#f57b3288');ellipse(q.x,q.y,11,7,q.owner?'#b6f4ff':'#ffe1a0')}for(const p of fx)r(p.x,p.y,3,3,p.c);for(let i=0;i<2;i++){let f=i?enemy:player,x=i?380:20;r(x-2,15,244,21,'#b18b57');r(x,17,240,17,'#381a22');let n=240*f.hp/100;r(i?x+240-n:x,17,n,17,f.hp<25?'#ca4a39':'#a7b75b');r(i?x+240-n:x,17,n,3,'#dbe49a');text(fighterName(i),i?620:20,49,15,'#eddfc7',i?'right':'left');r(x,55,240,5,'#252a34');let en=240*f.energy/100;r(i?x+240-en:x,55,en,5,i?'#62c6dc':'#dfa65c');for(let j=0;j<2;j++)ellipse(i?614-j*14:26+j*14,69,4,4,j<f.wins?'#f5c16d':'#514858')}text(String(Math.ceil(clock)).padStart(2,'0'),320,37,32);text('ROUND '+round,320,55,10);if(mode==='fight'){for(const f of [player,enemy]){
  const x=f.i?615:25,align=f.i?'right':'left';
  if(f.comboUntil>=tick&&f.comboName){text(f.comboName==='КОНТРАТАКА'?f.comboName:'КОМБО: '+f.comboName,x,91,13,'#f5c46f',align);}
  else if(f.chain>1&&f.chainUntil>=tick){text('СЕРИЯ ×'+f.chain,x,91,13,'#f5c46f',align);}
  else if(f.counterUntil>=tick&&f.counterUntil>0){text('ОКНО: КУЛАК',x,91,11,'#b1d7ed',align);}
- }}if(mode!=='fight'&&(mode!=='between'||wait<=120)){r(0,108,W,104,'#100d16b8');text(mode==='ready'?'IRON DUEL':notice,320,152,mode==='ready'?32:27,'#f1bd73');text(mode==='ready'?'VARG  VS  KRYOS':mode==='end'?'НАЖМИ НОВЫЙ МАТЧ':'Следующий раунд…',320,178,14);if(mode==='ready')text('НАЖМИ «НАЧАТЬ БОЙ»',320,198,12,'#e9d9bf')} }
+ }}if(mode!=='fight'&&(mode!=='between'||wait<=120)){r(0,108,W,104,'#100d16b8');text(mode==='ready'?'IRON DUEL':notice,320,152,mode==='ready'?32:27,'#f1bd73');text(mode==='ready'?fighterName(0)+'  VS  '+fighterName(1):mode==='end'?'НАЖМИ НОВЫЙ МАТЧ':'Следующий раунд…',320,178,14);if(mode==='ready')text('НАЖМИ «НАЧАТЬ БОЙ»',320,198,12,'#e9d9bf')} }
 const map={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'jump',ArrowDown:'down',KeyA:'left',KeyD:'right',KeyW:'jump',KeyS:'down',KeyJ:'punch',KeyK:'kick',KeyL:'special',Space:'block'};
 const keyboard=new Set(), touchButtons=new Map(), joyKeys=new Set(), taps=new Set(), allKeys=['left','right','jump','down','punch','kick','block','special'];let joyId=null;const joy=document.querySelector('#joy'),knob=document.querySelector('#knob');
 function syncKeys(){let kbd=new Set([...keyboard].map(k=>map[k]));let touch=new Set(touchButtons.values());for(const k of allKeys)keys[k]=kbd.has(k)||touch.has(k)||joyKeys.has(k)||taps.has(k)}
@@ -475,4 +732,4 @@ guide.addEventListener('click',e=>{if(e.target===guide)closeGuide();});
 const diff=document.querySelector('#difficulty');
 diff.addEventListener('change',()=>{if(LEVELS[diff.value]){difficulty=diff.value;resetBrain();enemy.inputQueue.length=0;}C.focus({preventScroll:true});});
 const full=document.querySelector('#fullscreen');full.onclick=async()=>{try{if(document.fullscreenElement){await document.exitFullscreen()}else if(document.querySelector('#duel').requestFullscreen){await document.querySelector('#duel').requestFullscreen()}else{full.textContent='Нет поддержки';}}catch(e){full.textContent='Недоступно';}};document.addEventListener('fullscreenchange',()=>{full.textContent=document.fullscreenElement?'⛶ Выход':'⛶ Экран';clearInputs()});
-reset();function loop(t){if(!last)last=t;acc+=Math.min(80,t-last);last=t;while(acc>=1000/60){update();acc-=1000/60}renderAlpha=clamp(acc/(1000/60),0,1);draw();requestAnimationFrame(loop)}requestAnimationFrame(loop)})();</script></body></html>
+initAvatarEditor();reset();void restoreLocalFighters();function loop(t){if(!last)last=t;acc+=Math.min(80,t-last);last=t;while(acc>=1000/60){update();acc-=1000/60}renderAlpha=clamp(acc/(1000/60),0,1);draw();if(AV.opened)drawAvatarPreview(t);requestAnimationFrame(loop)}requestAnimationFrame(loop)})();</script></body></html>

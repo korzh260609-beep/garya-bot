@@ -19,7 +19,7 @@ try {
   const page = await fetch(base);
   assert.equal(page.headers.get('cache-control'),'no-store');
   const html = await page.text();
-  assert.match(html, /IRON DUEL 0\.8/);
+  assert.match(html, /IRON DUEL 0\.8\.1/);
   assert.ok(html.length < 150000);
   assert.match(html,/addEventListener\('load',scheduleBattleArt/);
   assert.doesNotMatch(html, /GARY|fighters\.webp/);
@@ -27,16 +27,20 @@ try {
   const removed=await fetch(base+'art/v1/fighters.webp');
   assert.equal(removed.status,410);
   assert.equal(removed.headers.get('cache-control'),'no-store');
-  assert.match(html, /meta name="iron-duel-build" content="0\.12\.23"/);
-  assert.doesNotMatch(html,/avatarOpen|createPhotoRig|netOpen|WebSocket|photo-avatar/);
+  assert.match(html, /meta name="iron-duel-build" content="0\.12\.24"/);
+  assert.doesNotMatch(html,/avAutoPoints|netOpen|WebSocket/);
+  assert.match(html, /id="avPhotoInput" type="file" aria-label="Выбрать одно фото">/);
+  assert.match(html, /const activeFighters=\[null,null\]/);
+  assert.equal((await fetch(base+'photo-avatar.mjs?v=01224')).status,200);
+  assert.equal((await fetch(base+'person-mask.mjs?v=01224')).status,200);
   assert.match(html,/id="difficulty"/);
   assert.match(html,/id="guideOpen"/);
-  for(const file of ['one-photo.mjs','photo-frames.mjs','photo-avatar.mjs','person-mask.mjs']){
+  for(const file of ['one-photo.mjs','photo-frames.mjs']){
     assert.equal((await fetch(base+file)).status,404);
   }
   assert.doesNotMatch(html, /data:image\/webp;base64,/);
   assert.match(html, /rel="manifest" href="\.\/manifest.webmanifest"/);
-  assert.match(html, /<script defer src="\.\/pwa\.js\?v=01223"/);
+  assert.match(html, /<script defer src="\.\/pwa\.js\?v=01224"/);
   const rm = await fetch(base+'manifest.webmanifest');
   assert.equal(rm.status,200);
   assert.match(rm.headers.get('content-type'), /^application\/manifest\+json/);
@@ -57,7 +61,7 @@ try {
   assert.equal(updater.headers.get('cache-control'),'no-store');
   const repair=await updater.text();
   assert.match(repair,/Обновление IRON DUEL/);
-  assert.match(repair,/name="iron-duel-release" content="0\.12\.23"/);
+  assert.match(repair,/name="iron-duel-release" content="0\.12\.24"/);
   assert.match(repair,/navigator.serviceWorker.register/);
   assert.match(repair,/controller\?\.scriptURL===workerUrl.href/);
   assert.doesNotMatch(repair,/unregister\(|deleteDatabase\(|localStorage\.clear\(|caches\.delete\(/);
@@ -131,7 +135,7 @@ try {
   assert.equal(swRequest('/release.json','GET','cors'),undefined);
   const published=await fetch(base+'release.json');
   assert.equal(published.headers.get('cache-control'),'no-store');
-  assert.deepEqual(await published.json(),{version:'0.12.23'});
+  assert.deepEqual(await published.json(),{version:'0.12.24'});
   assert.equal(swRequest('/api/rooms','POST','cors'),undefined);
   assert.equal(swRequest('/api/match','GET','cors'),undefined);
   assert.equal(swRequest('/ws/room/test','GET','cors'),undefined);
@@ -146,10 +150,10 @@ try {
   assert.equal(fetched,onlineCount+3);
   newer=false;slow=true;
   const started=Date.now();
-  assert.match(await (await swRequest('/')).text(),/IRON DUEL 0\.8/);
+  assert.match(await (await swRequest('/')).text(),/IRON DUEL 0\.8\.1/);
   assert.ok(Date.now()-started<3300,'warm launch falls back on a bounded wait');
   slow=false;forcedStatus=503;
-  assert.match(await (await swRequest('/?v=notyet')).text(),/IRON DUEL 0\.8/);
+  assert.match(await (await swRequest('/?v=notyet')).text(),/IRON DUEL 0\.8\.1/);
   forcedStatus=0;
   assert.equal((await swRequest('/art/v1/arena.webp','GET','no-cors')).headers.get('content-type'),'image/webp');
   network=false;

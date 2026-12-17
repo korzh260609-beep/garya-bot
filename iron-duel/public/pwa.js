@@ -1,13 +1,13 @@
 'use strict';
 if ('serviceWorker' in navigator && window.isSecureContext && /^https?:$/.test(location.protocol)) {
-  const current='0.12.23', worker=navigator.serviceWorker, wasControlled=!!worker.controller;
+  const current='0.12.24', worker=navigator.serviceWorker, wasControlled=!!worker.controller;
   const control=document.getElementById('updateGame'), status=document.getElementById('updateStatus');
   let checking=false,lastCheck=-Infinity,next=null,reloadPending=false,attempted=false;
   function menuReady(){
     const start=document.getElementById('start');
     return document.visibilityState!=='hidden'&&start&&!start.disabled&&
       ['НАЧАТЬ БОЙ','НОВЫЙ МАТЧ'].includes(start.textContent.trim())&&
-      ['avatarEditor','guide','netPanel'].every(id=>document.getElementById(id)?.hidden);
+      ['avatarEditor','guide','netPanel'].every(id=>document.getElementById(id)?.hidden!==false);
   }
   function applyIfReady(manual=false){
     if(!next)return;
@@ -55,7 +55,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && /^https?:$/.test(l
       if(!r.ok)throw Error('release unavailable');
       const {version}=await r.json();
       if(newer(version)){next=version;applyIfReady(manual);}
-      else if(manual)status.textContent='Уже установлена версия 0.8.';
+      else if(manual)status.textContent='Уже установлена версия 0.8.1.';
     }catch{
       if(manual)status.textContent='Не удалось связаться с сайтом. Сохранённая копия не изменена.';
     }finally{checking=false;clearTimeout(timer);}
@@ -68,7 +68,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && /^https?:$/.test(l
   window.addEventListener('pageshow',resumed);
   setInterval(()=>void check(),25000);
   setInterval(()=>{if(next&&!attempted&&menuReady())applyIfReady();},1500);
-  worker.register('./sw.js?v=01223',{updateViaCache:'none'})
+  worker.register('./sw.js?v=01224',{updateViaCache:'none'})
     .catch(error=>console.warn('IRON DUEL: offline setup failed',error));
   void check();
 }

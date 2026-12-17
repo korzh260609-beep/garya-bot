@@ -1,16 +1,14 @@
 {
   "name": "iron-duel",
-  "version": "0.12.8",
+  "version": "0.12.9",
   "private": true,
   "type": "module",
   "scripts": {
     "start": "node local-server.mjs",
-    "test": "node tests/network.mjs && node tests/pwa.mjs && node tests/pose.mjs && node tests/cutout.mjs",
-    "deploy": "npx wrangler@latest deploy",
-    "setup:pose": "node scripts/stage-pose.mjs"
+    "test": "node tests/network.mjs && node tests/pwa.mjs",
+    "deploy": "npx wrangler@latest deploy"
   },
   "dependencies": {
-    "@mediapipe/tasks-vision": "0.10.32",
     "websocket-driver": "0.7.5"
   }
 }

@@ -1,9 +1,7 @@
 import {createBattle,TICK_MS,ATTACK_KEYS} from './engine.mjs';
 export const ROOM_RE=/^[a-f0-9]{24}$/;
 export const KEY_RE=/^[a-f0-9]{32}$/;
-export const MAX_AVATAR_CHARS=750000;
-export const MAX_MESSAGE_CHARS=MAX_AVATAR_CHARS+3000;
-export const JOINTS=['ls','rs','le','re','lw','rw','lh','rh','lk','rk','la','ra','lt','rt'];
+export const MAX_MESSAGE_CHARS=3000;
 export const randomKey=()=>crypto.randomUUID().replaceAll('-','');
 const defaultName=i=>i?'KRYOS':'VARG';
 const defaultProfile=i=>({name:defaultName(i),avatar:null});
@@ -14,22 +12,7 @@ function safeName(value,fallback){
 export function validateProfile(v,slot){
  if(!v||typeof v!=='object'||Array.isArray(v))throw Error('Неверные данные бойца.');
  const name=safeName(v.name,defaultName(slot));
- if(v.avatar==null)return {name,avatar:null};
- const a=v.avatar;
- if(typeof a!=='object'||typeof a.image!=='string'||a.image.length>MAX_AVATAR_CHARS||
- !/^data:image\/png;base64,[A-Za-z0-9+/]+={0,2}$/.test(a.image))throw Error('Аватар должен быть PNG допустимого размера.');
- let header;try{header=atob(a.image.slice(22,70));}catch{throw Error('Неверный PNG.');}
- if(header.length<24||header.charCodeAt(0)!==137||header.slice(1,4)!=='PNG'||header.slice(12,16)!=='IHDR')throw Error('Неверный PNG.');
- const int=(k)=>((header.charCodeAt(k)*16777216)+(header.charCodeAt(k+1)<<16)+(header.charCodeAt(k+2)<<8)+header.charCodeAt(k+3));
- const w=int(16),h=int(20);
- if(w<25||h<60||w>512||h>512)throw Error('Размер изображения аватара не поддерживается.');
- const points={};
- if(!a.points||typeof a.points!=='object')throw Error('Нет точек суставов.');
- for(const k of JOINTS){
-  const p=a.points[k];if(!p||!Number.isFinite(p.x)||!Number.isFinite(p.y)||p.x<0||p.y<0||p.x>=w||p.y>=h)throw Error('Точки суставов вне изображения.');
-  points[k]={x:Math.round(p.x*100)/100,y:Math.round(p.y*100)/100};
- }
- return {name,avatar:{image:a.image,points,width:w,height:h}};
+ return {name,avatar:null};
 }
 function seat(i,key){
  return {i,key:key||null,socket:null,profile:defaultProfile(i),rev:0,ready:false,loadedRev:-1,
@@ -48,7 +31,7 @@ export class RoomSession {
  broadcast(obj){for(const s of this.slots)if(s.socket)this.send(s.socket,obj);}
  err(ws,message){this.send(ws,{t:'error',message});}
  roster(){
-  return {t:'roster',phase:this.phase,players:this.slots.map(s=>({name:s.profile.name,connected:!!s.socket,ready:s.ready,custom:!!s.profile.avatar})),until:this.until};
+  return {t:'roster',phase:this.phase,players:this.slots.map(s=>({name:s.profile.name,connected:!!s.socket,ready:s.ready,custom:false})),until:this.until};
  }
  profileTo(ws,s){this.send(ws,{t:'profile',slot:s.i,rev:s.rev,profile:s.profile});}
  sendState(ws){if(this.battle)this.send(ws,{t:'state',phase:this.phase,state:this.battle.snapshot()});}
@@ -104,7 +87,7 @@ export class RoomSession {
     if(msg.ok!==true){
      if(['lobby','finished','countdown'].includes(this.phase)){
       other.ready=false;s.ready=false;this.phase='lobby';this.until=0;
-      this.broadcast({t:'error',message:'Аватар не удалось открыть у соперника. Попробуйте обычного бойца или другое фото.'});
+      this.broadcast({t:'error',message:'Соперник не подтвердил готовность. Нажмите «Готов» ещё раз.'});
       this.broadcast(this.roster());
      }
      return;

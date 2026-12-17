@@ -1,14 +1,12 @@
 'use strict';
 const CACHE_PREFIX = 'iron-duel-shell-';
-const CACHE = CACHE_PREFIX + '0.12.8';
-const POSE_CACHE = CACHE_PREFIX + '0.12.0-pose';
+const CACHE = CACHE_PREFIX + '0.12.9';
 const SHELL = new URL('./', self.registration.scope).href;
 const ROOT = new URL(SHELL);
 const urls=paths=>paths.map(path=>new URL(path,SHELL).href);
 const CORE = [SHELL,...urls(['manifest.webmanifest','pwa.js','icons/icon-192.png','icons/icon-512.png'])];
 const ART = urls(['art/v1/arena.webp',...Array.from({length:9},(_,i)=>'art/v2/stock-'+i+'.webp')]);
-const EDITOR = urls(['photo-pose.mjs?v=0123b','photo-pose-mapping.mjs','photo-pose-cutout.mjs?v=0123b']);
-const staticFiles = new Set([...CORE.slice(1),...ART,...EDITOR]);
+const staticFiles = new Set([...CORE.slice(1),...ART]);
 
 self.addEventListener('install',event=>{
   event.waitUntil((async()=>{
@@ -21,11 +19,11 @@ self.addEventListener('install',event=>{
 self.addEventListener('activate',event=>{
   event.waitUntil((async()=>{
     const cache=await caches.open(CACHE), old=(await caches.keys()).filter(key=>
-      key.startsWith(CACHE_PREFIX)&&key!==CACHE&&key!==POSE_CACHE);
-    // Retain stock sprite sheets and the exact versioned editor across updates.
+      key.startsWith(CACHE_PREFIX)&&key!==CACHE);
+    // Retain stock sprite sheets across updates.
     for(const key of old.reverse()){
       const previous=await caches.open(key);
-      await Promise.all([...ART,...EDITOR].map(async url=>{
+      await Promise.all(ART.map(async url=>{
         try{if(!await cache.match(url)){const saved=await previous.match(url);if(saved)await cache.put(url,saved);}}
         catch{ /* Storage is optional; the main menu still starts. */ }
       }));
@@ -76,7 +74,5 @@ self.addEventListener('fetch',event=>{
    event.respondWith(navigation(request,url));
  }else if(staticFiles.has(url.href)){
    event.respondWith(cachedAsset(request,CACHE));
- }else if(url.pathname.startsWith(ROOT.pathname+'vendor/pose-v1/')&&!url.search){
-   event.respondWith(cachedAsset(request,POSE_CACHE));
  }
 });

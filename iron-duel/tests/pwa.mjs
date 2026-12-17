@@ -17,7 +17,7 @@ try {
     server.once('exit',code=>reject(new Error('server exited: '+code)));
   });
   const html = await (await fetch(base)).text();
-  assert.match(html, /IRON DUEL 0\.12\.8/);
+  assert.match(html, /IRON DUEL 0\.12\.9/);
   assert.ok(html.length < 150000);
   assert.match(html,/addEventListener\('load',scheduleBattleArt/);
   assert.doesNotMatch(html, /GARY|fighters\.webp/);
@@ -25,8 +25,10 @@ try {
   const removed=await fetch(base+'art/v1/fighters.webp');
   assert.equal(removed.status,410);
   assert.equal(removed.headers.get('cache-control'),'no-store');
-  assert.match(html, /<option value="outline">Контур без анимации<\/option>/);
-  assert.match(html, /photo-pose\.mjs\?v=0123b/);
+  assert.match(html, /Файл бойца \(JSON\)/);
+  assert.match(html, /<option value="idle">Боевая стойка<\/option>/);
+  assert.doesNotMatch(html, /<input[^>]+accept="image\/|avAutoPoints|createPhotoRig|photo-pose\.mjs|netShareAvatar/);
+  assert.match(html, /function netOwnProfile\(\)\{return \{name:NET.slot\?'KRYOS':'VARG',avatar:null\};\}/);
   assert.doesNotMatch(html, /data:image\/webp;base64,/);
   assert.match(html, /rel="manifest" href="\.\/manifest.webmanifest"/);
   assert.match(html, /<script defer src="\.\/pwa.js"/);
@@ -51,7 +53,7 @@ try {
   assert.equal(rsw.headers.get('cache-control'),'no-cache');
   const source=await rsw.text();
   assert.equal(source,await readFile(new URL('../public/sw.js',import.meta.url),'utf8'));
-  const listeners=new Map(), state=new Map([['iron-duel-shell-old',new Map()],['other-app',new Map()]]);
+  const listeners=new Map(), state=new Map([['iron-duel-shell-old',new Map()],['iron-duel-shell-0.12.0-pose',new Map()],['other-app',new Map()]]);
   const old=state.get('iron-duel-shell-old');
   old.set(base+'art/v2/stock-8.webp',await fetch(base+'art/v2/stock-8.webp'));
   let network=true, forcedStatus=0, slow=false, fetched=0, claimed=false, tookOver=false;
@@ -95,6 +97,7 @@ try {
   assert.equal(claimed,true);
   assert.equal(tookOver,true);
   assert.equal(state.has('iron-duel-shell-old'),false);
+  assert.equal(state.has('iron-duel-shell-0.12.0-pose'),false);
   assert.equal(state.has('other-app'),true);
   function swRequest(path,method='GET',mode='navigate'){
     let pending;
@@ -110,13 +113,13 @@ try {
   const onlineCount=fetched;
   slow=true;
   // The exact installed-app navigation has no version query and needs no network.
-  assert.match(await (await swRequest('/')).text(),/IRON DUEL 0\.12\.8/);
-  assert.match(await (await swRequest('/?room=example')).text(),/IRON DUEL 0\.12\.8/);
+  assert.match(await (await swRequest('/')).text(),/IRON DUEL 0\.12\.9/);
+  assert.match(await (await swRequest('/?room=example')).text(),/IRON DUEL 0\.12\.9/);
   assert.equal(fetched,onlineCount);
-  assert.match(await (await swRequest('/?fresh=1')).text(),/IRON DUEL 0\.12\.8/);
+  assert.match(await (await swRequest('/?fresh=1')).text(),/IRON DUEL 0\.12\.9/);
   assert.equal(fetched,onlineCount+1);
   slow=false;forcedStatus=503;
-  assert.match(await (await swRequest('/?v=notyet')).text(),/IRON DUEL 0\.12\.8/);
+  assert.match(await (await swRequest('/?v=notyet')).text(),/IRON DUEL 0\.12\.9/);
   forcedStatus=0;
   assert.equal((await swRequest('/art/v1/arena.webp','GET','no-cors')).headers.get('content-type'),'image/webp');
   network=false;

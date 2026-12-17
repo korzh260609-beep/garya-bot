@@ -6,10 +6,6 @@
   Cache-Control: no-cache
 /art/v1/*
   Cache-Control: public, max-age=31536000, immutable
-/photo-pose*.mjs
-  Cache-Control: no-cache
-/vendor/pose-v1/*
-  Cache-Control: public, max-age=31536000, immutable
 
 /art/v2/*
   Cache-Control: public, max-age=31536000, immutable

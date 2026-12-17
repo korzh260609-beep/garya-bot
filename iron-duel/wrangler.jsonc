@@ -33,8 +33,5 @@
     }
   ],
   "workers_dev": true,
-  "preview_urls": false,
-  "build": {
-    "command": "npm ci --ignore-scripts --no-audit --no-fund && npm run setup:pose"
-  }
+  "preview_urls": false
 }

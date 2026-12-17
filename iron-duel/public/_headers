@@ -13,3 +13,7 @@
 
 /art/v2/*
   Cache-Control: public, max-age=31536000, immutable
+/update
+  Cache-Control: no-store
+/update.html
+  Cache-Control: no-store

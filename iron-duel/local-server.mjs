@@ -10,6 +10,7 @@ const directory=new DirectorySession(async meta=>{
  rooms.set(meta.code,room);
 });
 const page=await fs.readFile(new URL('./public/index.html',import.meta.url));
+const updatePage=await fs.readFile(new URL('./public/update.html',import.meta.url));
 const pwaTypes=new Map([
  ...Array.from({length:9},(_,i)=>['/art/v2/stock-'+i+'.webp','image/webp']),
  ['/manifest.webmanifest','application/manifest+json; charset=utf-8'], ['/pwa.js','application/javascript; charset=utf-8'],
@@ -32,6 +33,7 @@ const server=http.createServer(async(req,res)=>{
   try{let raw='';for await(const chunk of req){raw+=chunk;if(raw.length>1024)return json(res,413,{error:'Too large'});}const data=JSON.parse(raw||'{}');const result=await directory.execute(kinds[path],data,req.socket.remoteAddress);json(res,result.status,result.body);}catch{json(res,400,{error:'Bad request'});}return;
  }
  if(req.method==='GET'&&pwaFiles.has(path)){const {type,body}=pwaFiles.get(path);res.writeHead(200,{'Content-Type':type,'Cache-Control':'no-cache'});res.end(body);return;}
+ if(req.method==='GET'&&(path==='/update'||path==='/update.html')){res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'});res.end(updatePage);return;}
  if(req.method==='GET'&&(path==='/'||path==='/index.html')){res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'});res.end(page);return;}
  json(res,404,{error:'Not found'});
 });

@@ -56,6 +56,17 @@ try {
     assert.deepEqual([b.readUInt32BE(16),b.readUInt32BE(20)],icon.sizes.split('x').map(Number));
   }
 
+  const updater=await fetch(base+'update');
+  assert.equal(updater.status,200);
+  assert.equal(updater.headers.get('cache-control'),'no-store');
+  const repair=await updater.text();
+  assert.match(repair,/Обновление IRON DUEL/);
+  assert.match(repair,/navigator.serviceWorker.register/);
+  assert.match(repair,/controller\?\.scriptURL===workerUrl.href/);
+  assert.doesNotMatch(repair,/unregister\(|deleteDatabase\(|localStorage\.clear\(|caches\.delete\(/);
+  const script=repair.match(/<script>([\s\S]+)<\/script>/)[1];
+  assert.doesNotThrow(()=>new vm.Script(script));
+
   const swUrl=base+'sw.js';
   const rsw=await fetch(swUrl);
   assert.equal(rsw.status,200);

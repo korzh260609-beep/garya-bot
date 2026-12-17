@@ -17,7 +17,7 @@ try {
     server.once('exit',code=>reject(new Error('server exited: '+code)));
   });
   const html = await (await fetch(base)).text();
-  assert.match(html, /IRON DUEL 0\.12\.5/);
+  assert.match(html, /IRON DUEL 0\.12\.6/);
   assert.ok(html.length < 150000);
   assert.doesNotMatch(html, /GARY|fighters\.webp/);
   assert.match(html, /VARG/);
@@ -51,12 +51,15 @@ try {
   const source=await rsw.text();
   assert.equal(source,await readFile(new URL('../public/sw.js',import.meta.url),'utf8'));
   const listeners=new Map(), state=new Map([['iron-duel-shell-old',new Map()],['other-app',new Map()]]);
-  let network=true, forcedStatus=0, fetched=0, claimed=false, tookOver=false;
+  const old=state.get('iron-duel-shell-old');
+  old.set(base+'art/v2/stock-8.webp',await fetch(base+'art/v2/stock-8.webp'));
+  let network=true, forcedStatus=0, slow=false, fetched=0, claimed=false, tookOver=false;
   const get=async request=>{
     if(!network)throw new TypeError('offline');
     fetched++;
+    if(slow)return new Promise(()=>{});
     if(forcedStatus)return new Response('temporary error',{status:forcedStatus});
-    return fetch(request);
+    return fetch(request instanceof Request ? request : request.url);
   };
   const urlOf=r=>typeof r==='string'?r:r.url;
   const caches={
@@ -69,19 +72,21 @@ try {
         async addAll(requests){
           const results=await Promise.all(requests.map(async r=>{
             assert.equal(r.cache,r.url.includes('/art/')?'default':'reload');
+            assert.ok(!r.url.includes('/art/'),'art is not required at install');
             const response=await get(r);
             assert.equal(response.status,200);
             return [r.url,response];
           }));
           for(const [key,value] of results)cache.set(key,value);
         },
-        async match(r){return cache.get(urlOf(r))?.clone();}
+        async match(r){return cache.get(urlOf(r))?.clone();},
+        async put(r,response){cache.set(urlOf(r),response);}
       };
     }
   };
   vm.runInNewContext(source,{
     self:{skipWaiting:async()=>{tookOver=true;},registration:{scope:base},clients:{claim:async()=>{claimed=true;}},addEventListener:(key,fn)=>listeners.set(key,fn)},
-    caches,fetch:get,Request,Response,URL
+    caches,fetch:get,Request,Response,URL,AbortController,setTimeout,clearTimeout
   });
   const phase=async name=>{let pending;listeners.get(name)({waitUntil:p=>pending=p});await pending;};
   await phase('install');
@@ -101,9 +106,18 @@ try {
   assert.equal(swRequest('/api/match','GET','cors'),undefined);
   assert.equal(swRequest('/ws/room/test','GET','cors'),undefined);
   assert.equal(swRequest('https://example.com/','GET','navigate'),undefined);
-  forcedStatus=503;
-  assert.match(await (await swRequest('/')).text(),/IRON DUEL 0\.12\.5/);
+  const onlineCount=fetched;
+  slow=true;
+  // The exact installed-app navigation has no version query and needs no network.
+  assert.match(await (await swRequest('/')).text(),/IRON DUEL 0\.12\.6/);
+  assert.match(await (await swRequest('/?room=example')).text(),/IRON DUEL 0\.12\.6/);
+  assert.equal(fetched,onlineCount);
+  assert.match(await (await swRequest('/?fresh=1')).text(),/IRON DUEL 0\.12\.6/);
+  assert.equal(fetched,onlineCount+1);
+  slow=false;forcedStatus=503;
+  assert.match(await (await swRequest('/?v=notyet')).text(),/IRON DUEL 0\.12\.6/);
   forcedStatus=0;
+  assert.equal((await swRequest('/art/v1/arena.webp','GET','no-cors')).headers.get('content-type'),'image/webp');
   network=false;
   const count=fetched;
   for(const p of ['/','/index.html'])assert.match(await (await swRequest(p)).text(),/НАЧАТЬ БОЙ/);

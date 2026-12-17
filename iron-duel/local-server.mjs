@@ -13,7 +13,7 @@ const page=await fs.readFile(new URL('./public/index.html',import.meta.url));
 const pwaTypes=new Map([
  ['/photo-pose-cutout.mjs','application/javascript; charset=utf-8'], ['/photo-pose.mjs','application/javascript; charset=utf-8'], ['/photo-pose-mapping.mjs','application/javascript; charset=utf-8'],
  ['/manifest.webmanifest','application/manifest+json; charset=utf-8'], ['/pwa.js','application/javascript; charset=utf-8'],
- ['/art/v1/arena.webp','image/webp'], ['/art/v1/fighters.webp','image/webp'],
+ ['/art/v1/arena.webp','image/webp'],
  ['/sw.js','application/javascript; charset=utf-8'], ['/icons/icon-192.png','image/png'], ['/icons/icon-512.png','image/png']
 ]);
 const pwaFiles=new Map(await Promise.all(Array.from(pwaTypes,async ([path,type])=>
@@ -25,6 +25,7 @@ const validOrigin=req=>!req.headers.origin||req.headers.origin===(renderOrigin||
 const kinds={'/api/rooms':'create','/api/match':'match','/api/match/cancel':'cancel'};
 const server=http.createServer(async(req,res)=>{
  const path=new URL(req.url,'http://localhost').pathname;
+ if(path==='/art/v1/fighters.webp'){res.writeHead(410,{'Cache-Control':'no-store'});res.end();return;}
  if(req.method==='GET'&&path==='/healthz')return json(res,200,{ok:true});
  if(kinds[path]&&req.method==='POST'){
   if(!validOrigin(req))return json(res,403,{error:'Origin forbidden'});

@@ -17,8 +17,13 @@ try {
     server.once('exit',code=>reject(new Error('server exited: '+code)));
   });
   const html = await (await fetch(base)).text();
-  assert.match(html, /IRON DUEL 0\.12\.3/);
+  assert.match(html, /IRON DUEL 0\.12\.4/);
   assert.ok(html.length < 150000);
+  assert.doesNotMatch(html, /GARY|fighters\.webp/);
+  assert.match(html, /VARG/);
+  const removed=await fetch(base+'art/v1/fighters.webp');
+  assert.equal(removed.status,410);
+  assert.equal(removed.headers.get('cache-control'),'no-store');
   assert.match(html, /<option value="outline">Контур без анимации<\/option>/);
   assert.match(html, /photo-pose\.mjs\?v=0123b/);
   assert.doesNotMatch(html, /data:image\/webp;base64,/);
@@ -46,7 +51,7 @@ try {
   const source=await rsw.text();
   assert.equal(source,await readFile(new URL('../public/sw.js',import.meta.url),'utf8'));
   const listeners=new Map(), state=new Map([['iron-duel-shell-old',new Map()],['other-app',new Map()]]);
-  let network=true, forcedStatus=0, fetched=0, claimed=false;
+  let network=true, forcedStatus=0, fetched=0, claimed=false, tookOver=false;
   const get=async request=>{
     if(!network)throw new TypeError('offline');
     fetched++;
@@ -75,13 +80,14 @@ try {
     }
   };
   vm.runInNewContext(source,{
-    self:{registration:{scope:base},clients:{claim:async()=>{claimed=true;}},addEventListener:(key,fn)=>listeners.set(key,fn)},
+    self:{skipWaiting:async()=>{tookOver=true;},registration:{scope:base},clients:{claim:async()=>{claimed=true;}},addEventListener:(key,fn)=>listeners.set(key,fn)},
     caches,fetch:get,Request,Response,URL
   });
   const phase=async name=>{let pending;listeners.get(name)({waitUntil:p=>pending=p});await pending;};
   await phase('install');
   await phase('activate');
   assert.equal(claimed,true);
+  assert.equal(tookOver,true);
   assert.equal(state.has('iron-duel-shell-old'),false);
   assert.equal(state.has('other-app'),true);
   function swRequest(path,method='GET',mode='navigate'){
@@ -96,15 +102,16 @@ try {
   assert.equal(swRequest('/ws/room/test','GET','cors'),undefined);
   assert.equal(swRequest('https://example.com/','GET','navigate'),undefined);
   forcedStatus=503;
-  assert.match(await (await swRequest('/')).text(),/IRON DUEL 0\.12\.3/);
+  assert.match(await (await swRequest('/')).text(),/IRON DUEL 0\.12\.4/);
   forcedStatus=0;
   network=false;
   const count=fetched;
   for(const p of ['/','/index.html'])assert.match(await (await swRequest(p)).text(),/НАЧАТЬ БОЙ/);
   assert.equal((await swRequest('/icons/icon-192.png','GET','no-cors')).status,200);
-  const ra=await swRequest('/art/v1/fighters.webp','GET','no-cors');
+  const gone=await swRequest('/art/v1/fighters.webp','GET','no-cors');
+  assert.equal(gone.status,410);
+  const ra=await swRequest('/art/v1/arena.webp','GET','no-cors');
   assert.equal(ra.headers.get('content-type'),'image/webp');
-  assert.ok((await ra.arrayBuffer()).byteLength>4000000);
   assert.equal(fetched,count);
   console.log('PASS: PWA manifest and icons, cache installation, offline game shell, backend requests unaffected.');
 }finally{

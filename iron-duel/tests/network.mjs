@@ -4,6 +4,8 @@ import {createBattle} from '../src/engine.mjs';
 import {RoomSession,validateProfile} from '../src/room.mjs';
 const delay=ms=>new Promise(r=>setTimeout(r,ms));
 const b=createBattle();b.input(0,2);b.input(1,1);for(let i=0;i<50;i++)b.step();b.input(0,0,[{key:'punch',mask:0},{key:'punch',mask:0},{key:'kick',mask:0}]);b.input(1,0);for(let i=0;i<60;i++)b.step();assert.equal(b.snapshot().fighters[0].comboName,'ТРОЙКА');assert.equal(b.snapshot().fighters[1].hp,72);
+assert.deepEqual(validateProfile({},0),{name:'VARG',avatar:null});
+assert.deepEqual(validateProfile({},1),{name:'KRYOS',avatar:null});
 const port=18787,origin='http://127.0.0.1:'+port,server=spawn(process.execPath,['local-server.mjs'],{cwd:new URL('../',import.meta.url),env:{...process.env,PORT:String(port)},stdio:['ignore','pipe','inherit']});
 const sockets=[];
 async function until(test,ms=8000){let end=Date.now()+ms;while(Date.now()<end){let v=test();if(v)return v;await delay(15);}throw Error('timeout');}
@@ -18,7 +20,7 @@ try{
  let host=connect(r.room,r.key),guest=connect(r.room,null);
  await until(()=>host.find('welcome')&&guest.find('welcome'));assert.equal(host.find('welcome').slot,0);assert.equal(guest.find('welcome').slot,1);
  const trespass=connect(r.room,null);await until(()=>trespass.find('error'));assert.match(trespass.find('error').message,/занята/);
- const nameProfile={name:'GARY TEST',avatar:null};
+ const nameProfile={name:'TESTER',avatar:null};
  host.send({t:'ready',profile:nameProfile});guest.send({t:'ready',profile:{name:'FRIEND',avatar:null}});
  await until(()=>host.latest('phase')?.phase==='countdown'&&guest.latest('phase')?.phase==='countdown');
  await until(()=>host.state?.mode==='fight'&&guest.state?.mode==='fight');

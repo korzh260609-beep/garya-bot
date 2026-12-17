@@ -5,7 +5,7 @@ export const MAX_AVATAR_CHARS=750000;
 export const MAX_MESSAGE_CHARS=MAX_AVATAR_CHARS+3000;
 export const JOINTS=['ls','rs','le','re','lw','rw','lh','rh','lk','rk','la','ra','lt','rt'];
 export const randomKey=()=>crypto.randomUUID().replaceAll('-','');
-const defaultName=i=>i?'KRYOS':'GARY';
+const defaultName=i=>i?'KRYOS':'VARG';
 const defaultProfile=i=>({name:defaultName(i),avatar:null});
 const now=()=>Date.now();
 function safeName(value,fallback){

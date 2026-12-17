@@ -37,6 +37,7 @@ export class Directory extends DurableObject {
 }
 export default {async fetch(req,env){
  const u=new URL(req.url),path=u.pathname;
+ if(path==='/art/v1/fighters.webp')return new Response(null,{status:410,headers:{'Cache-Control':'no-store'}});
  if(path.startsWith('/api/')||path.startsWith('/ws/')){
   if(req.headers.get('Origin')!==u.origin)return json({error:'Недопустимый источник.'},403);
  }

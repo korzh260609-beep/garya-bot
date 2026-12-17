@@ -1,10 +1,10 @@
 'use strict';
 const CACHE_PREFIX = 'iron-duel-shell-';
-const CACHE = CACHE_PREFIX + '0.12.14';
+const CACHE = CACHE_PREFIX + '0.12.15';
 const SHELL = new URL('./', self.registration.scope).href;
 const ROOT = new URL(SHELL);
 const urls=paths=>paths.map(path=>new URL(path,SHELL).href);
-const CORE = [SHELL,...urls(['manifest.webmanifest','pwa.js?v=01214','photo-frames.mjs?v=01214','icons/icon-192.png','icons/icon-512.png'])];
+const CORE = [SHELL,...urls(['manifest.webmanifest','pwa.js?v=01215','photo-frames.mjs?v=01215','one-photo.mjs?v=01215','icons/icon-192.png','icons/icon-512.png'])];
 const ART = urls(['art/v1/arena.webp',...Array.from({length:9},(_,i)=>'art/v2/stock-'+i+'.webp')]);
 const staticFiles = new Set([...CORE.slice(1),...ART]);
 

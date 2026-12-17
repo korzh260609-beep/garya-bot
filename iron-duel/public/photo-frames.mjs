@@ -92,7 +92,7 @@ export function imageType(bytes){
  if(ascii(0,4)==='RIFF'&&ascii(8,4)==='WEBP')return 'image/webp';
  return '';
 }
-async function load(file){
+export async function decodePhotoCanvas(file){
  if(file.size>20*1024*1024)throw Error('Фото больше 20 МБ. Выбери снимок меньшего размера.');
  const bytes=new Uint8Array(await file.slice(0,16).arrayBuffer());
  // Some file providers omit the MIME type or report application/octet-stream.
@@ -105,15 +105,18 @@ async function load(file){
   const w=Math.max(1,Math.round(img.naturalWidth*s)),h=Math.max(1,Math.round(img.naturalHeight*s));
   const source=canvas(w,h),ctx=source.getContext('2d',{willReadFrequently:true});
   ctx.drawImage(img,0,0,w,h);
-  const im=ctx.getImageData(0,0,w,h),mask=cutout(im.data,w,h);
-  for(let i=0;i<mask.alpha.length;i++)im.data[4*i+3]=mask.alpha[i];
-  ctx.putImageData(im,0,0);
-  const crop=canvas(mask.width,mask.height);
-  crop.getContext('2d').drawImage(source,mask.left,mask.top,mask.width,mask.height,0,0,mask.width,mask.height);
-  return {canvas:crop,center:mask.center-mask.left};
+  return source;
  }finally{URL.revokeObjectURL(url);}
 }
-export const cropPhoto=load;
+export async function cropPhoto(file){
+ const source=await decodePhotoCanvas(file),w=source.width,h=source.height,ctx=source.getContext('2d');
+ const im=ctx.getImageData(0,0,w,h),mask=cutout(im.data,w,h);
+ for(let i=0;i<mask.alpha.length;i++)im.data[i*4+3]=mask.alpha[i];
+ ctx.putImageData(im,0,0);
+ const crop=canvas(mask.width,mask.height);
+ crop.getContext('2d').drawImage(source,mask.left,mask.top,mask.width,mask.height,0,0,mask.width,mask.height);
+ return {canvas:crop,center:mask.center-mask.left};
+}
 export function photoPack(shots,name){
  const base=shots.get('idle');
  if(!base)throw Error('Добавь фото боевой стойки.');

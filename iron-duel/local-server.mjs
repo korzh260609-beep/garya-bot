@@ -15,6 +15,7 @@ const release=JSON.parse(await fs.readFile(new URL('./public/release.json',impor
 const pwaTypes=new Map([
  ...Array.from({length:9},(_,i)=>['/art/v2/stock-'+i+'.webp','image/webp']),
  ['/photo-frames.mjs','application/javascript; charset=utf-8'],
+ ['/one-photo.mjs','application/javascript; charset=utf-8'],
  ['/manifest.webmanifest','application/manifest+json; charset=utf-8'], ['/pwa.js','application/javascript; charset=utf-8'],
  ['/art/v1/arena.webp','image/webp'],
  ['/sw.js','application/javascript; charset=utf-8'], ['/icons/icon-192.png','image/png'], ['/icons/icon-512.png','image/png']

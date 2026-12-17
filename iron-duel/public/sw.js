@@ -1,6 +1,6 @@
 'use strict';
 const CACHE_PREFIX = 'iron-duel-shell-';
-const CACHE = CACHE_PREFIX + '0.12.7';
+const CACHE = CACHE_PREFIX + '0.12.8';
 const POSE_CACHE = CACHE_PREFIX + '0.12.0-pose';
 const SHELL = new URL('./', self.registration.scope).href;
 const ROOT = new URL(SHELL);

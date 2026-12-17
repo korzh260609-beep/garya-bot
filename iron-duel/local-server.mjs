@@ -10,6 +10,13 @@ const directory=new DirectorySession(async meta=>{
  rooms.set(meta.code,room);
 });
 const page=await fs.readFile(new URL('./public/index.html',import.meta.url));
+const pwaTypes=new Map([
+ ['/manifest.webmanifest','application/manifest+json; charset=utf-8'], ['/pwa.js','application/javascript; charset=utf-8'],
+ ['/sw.js','application/javascript; charset=utf-8'], ['/icons/icon-192.png','image/png'], ['/icons/icon-512.png','image/png']
+]);
+const pwaFiles=new Map(await Promise.all(Array.from(pwaTypes,async ([path,type])=>
+ [path,{type,body:await fs.readFile(new URL('./public'+path,import.meta.url))}]
+)));
 const json=(res,s,d)=>{res.writeHead(s,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'});res.end(JSON.stringify(d));};
 const renderOrigin=process.env.RENDER_EXTERNAL_URL?new URL(process.env.RENDER_EXTERNAL_URL).origin:null;
 const validOrigin=req=>!req.headers.origin||req.headers.origin===(renderOrigin||'http://'+req.headers.host);
@@ -21,6 +28,7 @@ const server=http.createServer(async(req,res)=>{
   if(!validOrigin(req))return json(res,403,{error:'Origin forbidden'});
   try{let raw='';for await(const chunk of req){raw+=chunk;if(raw.length>1024)return json(res,413,{error:'Too large'});}const data=JSON.parse(raw||'{}');const result=await directory.execute(kinds[path],data,req.socket.remoteAddress);json(res,result.status,result.body);}catch{json(res,400,{error:'Bad request'});}return;
  }
+ if(req.method==='GET'&&pwaFiles.has(path)){const {type,body}=pwaFiles.get(path);res.writeHead(200,{'Content-Type':type,'Cache-Control':'no-cache'});res.end(body);return;}
  if(req.method==='GET'&&(path==='/'||path==='/index.html')){res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});res.end(page);return;}
  json(res,404,{error:'Not found'});
 });

@@ -1,1 +1,14 @@
-{"name":"iron-duel","version":"0.10.0","private":true,"type":"module","scripts":{"start":"node local-server.mjs","test":"node tests/network.mjs","deploy":"npx wrangler@latest deploy"},"dependencies":{"websocket-driver":"0.7.5"}}
+{
+  "name": "iron-duel",
+  "version": "0.11.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node local-server.mjs",
+    "test": "node tests/network.mjs && node tests/pwa.mjs",
+    "deploy": "npx wrangler@latest deploy"
+  },
+  "dependencies": {
+    "websocket-driver": "0.7.5"
+  }
+}

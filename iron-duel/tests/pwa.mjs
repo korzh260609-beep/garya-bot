@@ -1,0 +1,105 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { spawn } from 'node:child_process';
+import vm from 'node:vm';
+
+const origin = 'http://127.0.0.1:18790';
+const base = origin + '/';
+const server = spawn(process.execPath, ['local-server.mjs'], {
+  cwd: new URL('../', import.meta.url),
+  env: {...process.env, HOST:'127.0.0.1', PORT:'18790', RENDER_EXTERNAL_URL:''},
+  stdio:['ignore','pipe','inherit']
+});
+try {
+  await new Promise((resolve,reject)=>{
+    server.stdout.once('data',resolve);
+    server.once('error',reject);
+    server.once('exit',code=>reject(new Error('server exited: '+code)));
+  });
+  const html = await (await fetch(base)).text();
+  assert.match(html, /IRON DUEL 0\.11/);
+  assert.match(html, /rel="manifest" href="\.\/manifest.webmanifest"/);
+  assert.match(html, /<script defer src="\.\/pwa.js"/);
+  const rm = await fetch(base+'manifest.webmanifest');
+  assert.equal(rm.status,200);
+  assert.match(rm.headers.get('content-type'), /^application\/manifest\+json/);
+  const manifest = await rm.json();
+  assert.equal(manifest.display,'standalone');
+  assert.equal(new URL(manifest.start_url,base).href,base);
+  assert.equal('orientation' in manifest,false);
+  for(const icon of manifest.icons) {
+    const ri=await fetch(new URL(icon.src,base));
+    assert.equal(ri.status,200);
+    assert.equal(ri.headers.get('content-type'),'image/png');
+    const b=Buffer.from(await ri.arrayBuffer());
+    assert.deepEqual([b.readUInt32BE(16),b.readUInt32BE(20)],icon.sizes.split('x').map(Number));
+  }
+
+  const swUrl=base+'sw.js';
+  const rsw=await fetch(swUrl);
+  assert.equal(rsw.status,200);
+  assert.equal(rsw.headers.get('cache-control'),'no-cache');
+  const source=await rsw.text();
+  assert.equal(source,await readFile(new URL('../public/sw.js',import.meta.url),'utf8'));
+  const listeners=new Map(), state=new Map([['iron-duel-shell-old',new Map()],['other-app',new Map()]]);
+  let network=true, forcedStatus=0, fetched=0, claimed=false;
+  const get=async request=>{
+    if(!network)throw new TypeError('offline');
+    fetched++;
+    if(forcedStatus)return new Response('temporary error',{status:forcedStatus});
+    return fetch(request);
+  };
+  const urlOf=r=>typeof r==='string'?r:r.url;
+  const caches={
+    keys:async()=>[...state.keys()],
+    delete:async key=>state.delete(key),
+    open:async key=>{
+      if(!state.has(key))state.set(key,new Map());
+      const cache=state.get(key);
+      return {
+        async addAll(requests){
+          const results=await Promise.all(requests.map(async r=>{
+            assert.equal(r.cache,'reload');
+            const response=await get(r);
+            assert.equal(response.status,200);
+            return [r.url,response];
+          }));
+          for(const [key,value] of results)cache.set(key,value);
+        },
+        async match(r){return cache.get(urlOf(r))?.clone();}
+      };
+    }
+  };
+  vm.runInNewContext(source,{
+    self:{registration:{scope:base},clients:{claim:async()=>{claimed=true;}},addEventListener:(key,fn)=>listeners.set(key,fn)},
+    caches,fetch:get,Request,Response,URL
+  });
+  const phase=async name=>{let pending;listeners.get(name)({waitUntil:p=>pending=p});await pending;};
+  await phase('install');
+  await phase('activate');
+  assert.equal(claimed,true);
+  assert.equal(state.has('iron-duel-shell-old'),false);
+  assert.equal(state.has('other-app'),true);
+  function swRequest(path,method='GET',mode='navigate'){
+    let pending;
+    const url = new URL(path,base).href;
+    const request={url,method,mode};
+    listeners.get('fetch')({request,respondWith:p=>pending=p});
+    return pending;
+  }
+  assert.equal(swRequest('/api/rooms','POST','cors'),undefined);
+  assert.equal(swRequest('/api/match','GET','cors'),undefined);
+  assert.equal(swRequest('/ws/room/test','GET','cors'),undefined);
+  assert.equal(swRequest('https://example.com/','GET','navigate'),undefined);
+  forcedStatus=503;
+  assert.match(await (await swRequest('/')).text(),/IRON DUEL 0\.11/);
+  forcedStatus=0;
+  network=false;
+  const count=fetched;
+  for(const p of ['/','/index.html'])assert.match(await (await swRequest(p)).text(),/НАЧАТЬ БОЙ/);
+  assert.equal((await swRequest('/icons/icon-192.png','GET','no-cors')).status,200);
+  assert.equal(fetched,count);
+  console.log('PASS: PWA manifest and icons, cache installation, offline game shell, backend requests unaffected.');
+}finally{
+  server.kill();
+}

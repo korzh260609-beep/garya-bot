@@ -11,10 +11,12 @@ const directory=new DirectorySession(async meta=>{
 });
 const page=await fs.readFile(new URL('./public/index.html',import.meta.url));
 const json=(res,s,d)=>{res.writeHead(s,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'});res.end(JSON.stringify(d));};
-const validOrigin=req=>!req.headers.origin||req.headers.origin==='http://'+req.headers.host;
+const renderOrigin=process.env.RENDER_EXTERNAL_URL?new URL(process.env.RENDER_EXTERNAL_URL).origin:null;
+const validOrigin=req=>!req.headers.origin||req.headers.origin===(renderOrigin||'http://'+req.headers.host);
 const kinds={'/api/rooms':'create','/api/match':'match','/api/match/cancel':'cancel'};
 const server=http.createServer(async(req,res)=>{
  const path=new URL(req.url,'http://localhost').pathname;
+ if(req.method==='GET'&&path==='/healthz')return json(res,200,{ok:true});
  if(kinds[path]&&req.method==='POST'){
   if(!validOrigin(req))return json(res,403,{error:'Origin forbidden'});
   try{let raw='';for await(const chunk of req){raw+=chunk;if(raw.length>1024)return json(res,413,{error:'Too large'});}const data=JSON.parse(raw||'{}');const result=await directory.execute(kinds[path],data,req.socket.remoteAddress);json(res,result.status,result.body);}catch{json(res,400,{error:'Bad request'});}return;

@@ -5,16 +5,32 @@
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
-    "run_worker_first": ["/api/*", "/ws/*"]
+    "run_worker_first": [
+      "/api/*",
+      "/ws/*"
+    ]
   },
   "durable_objects": {
     "bindings": [
-      {"name":"ROOMS","class_name":"DuelRoom"},
-      {"name":"DIRECTORY","class_name":"Directory"}
+      {
+        "name": "ROOMS",
+        "class_name": "DuelRoom"
+      },
+      {
+        "name": "DIRECTORY",
+        "class_name": "Directory"
+      }
     ]
   },
-  "exports": {
-    "DuelRoom":{"type":"durable-object","storage":"sqlite"},
-    "Directory":{"type":"durable-object","storage":"sqlite"}
-  }
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": [
+        "DuelRoom",
+        "Directory"
+      ]
+    }
+  ],
+  "workers_dev": true,
+  "preview_urls": false
 }

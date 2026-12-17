@@ -36,5 +36,8 @@
     }
   ],
   "workers_dev": true,
-  "preview_urls": false
+  "preview_urls": false,
+  "build": {
+    "command": "npm ci --ignore-scripts --no-audit --no-fund && npm run setup:cutout"
+  }
 }

@@ -1,6 +1,6 @@
 'use strict';
 if ('serviceWorker' in navigator && window.isSecureContext && /^https?:$/.test(location.protocol)) {
-  const current='0.12.15', worker=navigator.serviceWorker, wasControlled=!!worker.controller;
+  const current='0.12.16', worker=navigator.serviceWorker, wasControlled=!!worker.controller;
   const control=document.getElementById('updateGame'), status=document.getElementById('updateStatus');
   let checking=false,lastCheck=-Infinity,next=null,reloadPending=false,attempted=false;
   function menuReady(){
@@ -68,7 +68,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && /^https?:$/.test(l
   window.addEventListener('pageshow',resumed);
   setInterval(()=>void check(),25000);
   setInterval(()=>{if(next&&!attempted&&menuReady())applyIfReady();},1500);
-  worker.register('./sw.js?v=01215',{updateViaCache:'none'})
+  worker.register('./sw.js?v=01216',{updateViaCache:'none'})
     .catch(error=>console.warn('IRON DUEL: offline setup failed',error));
   void check();
 }

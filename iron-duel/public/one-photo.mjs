@@ -1,5 +1,5 @@
 /* Local, offline frame preparation. Silhouette and movement math from IRON DUEL 0.11.1. */
-import {cutout, decodePhotoCanvas} from './photo-frames.mjs?v=01215';
+import {cutout, decodePhotoCanvas} from './photo-frames.mjs?v=01216';
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 const F=0;
 const JOINTS=[
@@ -290,7 +290,7 @@ function renderPhotoRig(ctx,rig,f,moves){
  for(const id of ['lL','rU','rL'])one(id);
 }
 
-function cleanOriginal(source){
+async function cleanOriginal(source,progress,active){
  const legacy=cutBackground(source);
  const cleanCanvas=canvas=>{
    const w=canvas.width,h=canvas.height,ctx=canvas.getContext('2d',{willReadFrequently:true}),im=ctx.getImageData(0,0,w,h);
@@ -304,6 +304,20 @@ function cleanOriginal(source){
  for(const candidate of [...(legacy.uncertain?[]:[legacy.canvas]),source]){
    try{const c=cleanCanvas(copyCanvas(candidate));return createPhotoRig(c,autoJoints(c));}
    catch(e){last=e;}
+ }
+ if(!active())return null;
+ progress('Фото выбрано. Отделяю сложный фон…');
+ // The optional model only separates pixels; it is never given to a service.
+ try{
+   const {personCutouts}=await import('./person-mask.mjs?v=01216');
+   const variants=await personCutouts(source);
+   if(!active())return null;
+   for(const masked of variants){
+     try{const c=cleanCanvas(masked);return createPhotoRig(c,autoJoints(c));}
+     catch(e){last=e;}
+   }
+ }catch{
+   throw Error('Не загрузилось удаление сложного фона. Первый раз нужен интернет. Можно также выбрать фото на однотонном фоне или PNG без фона.');
  }
  throw last||Error('Не удалось выделить фигуру.');
 }
@@ -324,9 +338,13 @@ function posesFor(moves,tracks,slot){
  frames[21]||=frames[6]||neutral;
  return Object.entries(frames);
 }
-export async function buildOnePhoto(file,{moves,tracks,slot=0,active=()=>true}){
- const source=await decodePhotoCanvas(file), model=cleanOriginal(source);
+export async function buildOnePhoto(file,{moves,tracks,slot=0,active=()=>true,progress=()=>{},preview=()=>{}}){
+ const source=await decodePhotoCanvas(file);
  if(!active())return null;
+ preview(source);
+ const model=await cleanOriginal(source,progress,active);
+ if(!model||!active())return null;
+ progress('Фон отделён. Готовлю движения…');
  const sprite=canvasOf(520,540),ctx=sprite.getContext('2d',{willReadFrequently:true}),ax=228,ay=480,edge=1400;
  const outputs=[],frames={};let page=canvasOf(edge,edge),penX=0,penY=0,rHeight=0,usedW=0,usedH=0;
  function flush(){

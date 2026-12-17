@@ -53,7 +53,7 @@ async function navigation(request){
  if(saved&&self.navigator?.onLine===false)return saved;
  try{
    const forceLive=new URL(request.url).searchParams.has('fresh');
-   const res=await withDeadline(request,saved&&!forceLive?2500:8000);
+   const res=await withDeadline(request,forceLive?15000:saved?2500:8000);
    return res.ok?res:(saved||offlinePage());
  }catch{return saved||offlinePage();}
 }

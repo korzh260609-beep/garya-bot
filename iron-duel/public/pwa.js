@@ -48,7 +48,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && /^https?:$/.test(l
     if(checking||document.visibilityState==='hidden'||(!manual&&(!navigator.onLine||now-lastCheck<6500)))return;
     checking=true;lastCheck=now;
     if(manual)status.textContent='Проверяю…';
-    const signal=new AbortController(), timer=setTimeout(()=>signal.abort(),5500);
+    const signal=new AbortController(), timer=setTimeout(()=>signal.abort(),12000);
     try{
       const u=new URL('./release.json',location.href);u.searchParams.set('_',String(Date.now()));
       const r=await fetch(u,{cache:'no-store',signal:signal.signal});

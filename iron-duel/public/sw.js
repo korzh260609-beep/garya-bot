@@ -1,11 +1,10 @@
 'use strict';
 const CACHE_PREFIX = 'iron-duel-shell-';
-const CACHE = CACHE_PREFIX + '0.12.16';
-const CUTOUT_CACHE='iron-duel-person-cutout-v1';
+const CACHE = CACHE_PREFIX + '0.12.17';
 const SHELL = new URL('./', self.registration.scope).href;
 const ROOT = new URL(SHELL);
 const urls=paths=>paths.map(path=>new URL(path,SHELL).href);
-const CORE = [SHELL,...urls(['pwa.js?v=01216','photo-frames.mjs?v=01216','one-photo.mjs?v=01216'])];
+const CORE = [SHELL,...urls(['pwa.js?v=01217'])];
 const OPTIONAL = urls(['manifest.webmanifest','icons/icon-192.png','icons/icon-512.png']);
 const ART = urls(['art/v1/arena.webp',...Array.from({length:9},(_,i)=>'art/v2/stock-'+i+'.webp')]);
 const staticFiles = new Set([...CORE.slice(1),...OPTIONAL,...ART]);
@@ -75,8 +74,6 @@ self.addEventListener('fetch',event=>{
    event.respondWith(new Response(null,{status:410,headers:{'Cache-Control':'no-store'}}));
  }else if(request.mode==='navigate'&&(url.pathname===ROOT.pathname||url.pathname===ROOT.pathname+'index.html')){
    event.respondWith(navigation(request));
- }else if(url.pathname.startsWith(ROOT.pathname+'vendor/cutout-v1/')||url.pathname===ROOT.pathname+'person-mask.mjs'){
-   event.respondWith(cachedAsset(request,CUTOUT_CACHE));
  }else if(staticFiles.has(url.href)){
    event.respondWith(cachedAsset(request,CACHE));
  }

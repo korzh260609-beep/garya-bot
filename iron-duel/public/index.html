@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>IRON DUEL 0.12.1</title><meta name="theme-color" content="#100e15"><meta name="description" content="IRON DUEL: arcade fighting online and offline."><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icons/icon-192.png"><script defer src="./pwa.js"></script></head><body style="margin:0;background:#100e15;color:#f5e6c8;font:14px system-ui,sans-serif"><style>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>IRON DUEL 0.12.2</title><meta name="theme-color" content="#100e15"><meta name="description" content="IRON DUEL: arcade fighting online and offline."><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icons/icon-192.png"><script defer src="./pwa.js"></script></head><body style="margin:0;background:#100e15;color:#f5e6c8;font:14px system-ui,sans-serif"><style>
 #duel{max-width:1280px;margin:auto;padding:10px;box-sizing:border-box;user-select:none;-webkit-user-select:none}#duel *{box-sizing:border-box}#duel canvas{display:block;width:100%;height:auto;aspect-ratio:16/8.5;background:#18131c;border:2px solid #7b6552;image-rendering:auto;touch-action:none;outline:none}#duel .top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 7px}#duel .brand{font:bold 21px Georgia,serif;letter-spacing:3px;color:#e6b86c;text-shadow:1px 2px #70291e}#duel button{touch-action:none;cursor:pointer;background:#2a2632;color:#f4e8d2;border:1px solid #675b66;border-radius:6px;min-height:42px;font-weight:700;box-shadow:0 3px #0d0c12;padding:7px 10px}#duel button:active,#duel button.held{background:#78503b;transform:translateY(2px);box-shadow:0 1px #0d0c12}#duel .pad{display:flex;justify-content:space-between;gap:10px;margin-top:10px}#duel .cluster{display:grid;grid-template-columns:repeat(3,minmax(42px,1fr));gap:5px;flex:1;max-width:290px}#duel .attack{background:#42262b;border-color:#86524e}#duel .small{font-size:12px;min-height:30px;padding:4px 8px}#duel .hint{font-size:11px;color:#b6a8a1;margin-top:10px;line-height:1.45}#duel .row{display:flex;gap:6px}@media(max-width:400px){#duel{padding:5px}#duel .pad{gap:6px}#duel .cluster{gap:4px}#duel button{font-size:11px;padding:4px;min-height:40px}#duel .small{min-height:28px}}
 
 html,body{overscroll-behavior:none}#duel{max-width:1280px;padding:8px;touch-action:none}#duel .top{flex-wrap:wrap}#duel .row{flex-wrap:wrap}#duel .stage{position:relative}#duel canvas{width:100%;height:auto;max-height:68dvh;object-fit:contain;background:#15121b}#duel .touchpad{display:flex;align-items:center;justify-content:space-between;padding:8px 16px;gap:12px;touch-action:none}#duel .joystick{position:relative;width:140px;height:140px;flex-shrink:0;border-radius:50%;border:2px solid #9a8b7b;background:radial-gradient(circle,#3c3742 0%,#201d26 72%);box-shadow:0 3px 10px #0008;touch-action:none;cursor:pointer}#duel .joyarrow{position:absolute;font:bold 20px system-ui;color:#e5dfd7;pointer-events:none}#duel .up{top:3%;left:50%;transform:translateX(-50%)}#duel .down{bottom:3%;left:50%;transform:translateX(-50%)}#duel .left{left:5%;top:50%;transform:translateY(-50%)}#duel .right{right:5%;top:50%;transform:translateY(-50%)}#duel .knob{position:absolute;left:50%;top:50%;width:43%;height:43%;border-radius:50%;transform:translate(-50%,-50%);border:2px solid #bfb2a3;background:radial-gradient(circle at 35% 30%,#827a76,#37333b);pointer-events:none;box-shadow:0 3px 8px #0009}#duel .actionpad{display:grid;grid-template-columns:repeat(2,68px);gap:8px;touch-action:none}#duel .actionpad button{width:68px;height:68px;border-radius:50%;padding:0;display:grid;place-content:center;gap:0;line-height:1.15;background:#62332f;border:2px solid #c68e79;box-shadow:0 3px 8px #0009}#duel .actionpad button[data-k=block]{background:#263e57;border-color:#7896bc}#duel .actionpad button[data-k=special]{background:#645025;border-color:#d4b16e}#duel .actionpad button.held{background:#a67543;box-shadow:inset 0 0 0 3px #f4d8a8;transform:scale(.94)}#duel .actionpad b{font-size:23px;font-weight:600}#duel .actionpad small{font-size:10px}#duel .startline{display:flex;justify-content:center;gap:8px;margin:6px 0}#duel #start{background:#69422b;border-color:#a77b4b;min-width:160px}#duel .hint{margin:4px 0;text-align:center}#duel .mobiletip{display:none}#duel:fullscreen{background:#100e15;max-width:none;display:flex;flex-direction:column;justify-content:center}#duel:fullscreen canvas{max-height:calc(100dvh - 56px)}
@@ -66,7 +66,7 @@ html,body{overscroll-behavior:none}#duel{max-width:1280px;padding:8px;touch-acti
 #duel #netMessage{padding:10px;border:1px solid #746347;background:#151b20;border-radius:6px;color:#f1d49a}
 #duel #netPanel [hidden],#duel #netBadge[hidden]{display:none!important}
 @media (orientation:landscape) and (max-height:650px){#duel #netPanel .guide-panel{padding:12px;max-height:95dvh}}
-</style><noscript><p style="padding:12px">Для запуска IRON DUEL включи JavaScript в браузере.</p></noscript><div id="duel"><div class="top"><span class="brand">IRON DUEL 0.12.1</span><div class="row"><button class="small" id="sound">Звук: выкл.</button><button class="small" id="fullscreen">⛶ Экран</button><button class="small" id="restart">↻ Заново</button><button class="small" id="guideOpen">Приёмы</button><label class="difficulty"><span>NPC</span><select id="difficulty" aria-label="Сложность NPC"><option value="easy">Лёгкий</option><option value="normal" selected>Нормальный</option><option value="hard">Сложный</option></select></label></div></div><div class="stage"><canvas id="arena" width="1920" height="1020" tabindex="0" aria-label="Арена файтинга"></canvas><div class="touchpad"><div class="joystick" id="joy" aria-label="Джойстик движения"><span class="joyarrow up">▲</span><span class="joyarrow down">▼</span><span class="joyarrow left">◀</span><span class="joyarrow right">▶</span><div class="knob" id="knob"></div></div><div class="actionpad"><button data-k="punch" aria-label="Удар рукой"><b>👊</b><small>КУЛАК</small></button><button data-k="kick" aria-label="Удар ногой"><b>🦶</b><small>НОГА</small></button><button data-k="block" aria-label="Блок"><b>🛡</b><small>БЛОК</small></button><button data-k="special" aria-label="Спецприём"><b>⚡</b><small>ИМПУЛЬС</small></button></div></div></div><div class="startline"><button id="start">НАЧАТЬ БОЙ</button><button id="avatarOpen">Мой боец</button><button id="netOpen">Сеть</button><span id="netBadge" hidden></span></div><div class="hint"><span class="mobiletip">Для телефона: поверни экран горизонтально. Слева джойстик, справа атаки.</span>Стрелки / WASD — движение · J — кулак · K — нога · L — импульс · пробел — блок.<br>↑ + кулак — апперкот · ↓ + нога — подсечка · к противнику + кулак вблизи — захват · ↑ + нога — удар в прыжке.<br>Комбо: J → J → K · J → K → ↑J · K → ↓K. Все приёмы — в кнопке «Приёмы».</div>
+</style><noscript><p style="padding:12px">Для запуска IRON DUEL включи JavaScript в браузере.</p></noscript><div id="duel"><div class="top"><span class="brand">IRON DUEL 0.12.2</span><div class="row"><button class="small" id="sound">Звук: выкл.</button><button class="small" id="fullscreen">⛶ Экран</button><button class="small" id="restart">↻ Заново</button><button class="small" id="guideOpen">Приёмы</button><label class="difficulty"><span>NPC</span><select id="difficulty" aria-label="Сложность NPC"><option value="easy">Лёгкий</option><option value="normal" selected>Нормальный</option><option value="hard">Сложный</option></select></label></div></div><div class="stage"><canvas id="arena" width="1920" height="1020" tabindex="0" aria-label="Арена файтинга"></canvas><div class="touchpad"><div class="joystick" id="joy" aria-label="Джойстик движения"><span class="joyarrow up">▲</span><span class="joyarrow down">▼</span><span class="joyarrow left">◀</span><span class="joyarrow right">▶</span><div class="knob" id="knob"></div></div><div class="actionpad"><button data-k="punch" aria-label="Удар рукой"><b>👊</b><small>КУЛАК</small></button><button data-k="kick" aria-label="Удар ногой"><b>🦶</b><small>НОГА</small></button><button data-k="block" aria-label="Блок"><b>🛡</b><small>БЛОК</small></button><button data-k="special" aria-label="Спецприём"><b>⚡</b><small>ИМПУЛЬС</small></button></div></div></div><div class="startline"><button id="start">НАЧАТЬ БОЙ</button><button id="avatarOpen">Мой боец</button><button id="netOpen">Сеть</button><span id="netBadge" hidden></span></div><div class="hint"><span class="mobiletip">Для телефона: поверни экран горизонтально. Слева джойстик, справа атаки.</span>Стрелки / WASD — движение · J — кулак · K — нога · L — импульс · пробел — блок.<br>↑ + кулак — апперкот · ↓ + нога — подсечка · к противнику + кулак вблизи — захват · ↑ + нога — удар в прыжке.<br>Комбо: J → J → K · J → K → ↑J · K → ↓K. Все приёмы — в кнопке «Приёмы».</div>
 <div class="guide" id="guide" hidden role="dialog" aria-modal="true" aria-labelledby="guideTitle"><section class="guide-panel" id="guidePanel">
 <div class="guide-head"><h2 id="guideTitle">Приёмы и комбо</h2><button id="guideClose" class="close">Закрыть</button></div>
 <p>В одиночной игре бой на паузе. В сетевом бою меню не останавливает матч. Нажимай кнопки по очереди: следующий удар запоминается, пока идёт предыдущий. Подойди к противнику. Стрелка → означает «по очереди», знак + — «одновременно». Удержание кнопки удара не повторяет атаку. Частое повторение одного приёма немного снижает урон.</p>
@@ -90,7 +90,7 @@ html,body{overscroll-behavior:none}#duel{max-width:1280px;padding:8px;touch-acti
 </section></div>
 <div class="guide" id="avatarEditor" hidden role="dialog" aria-modal="true" aria-labelledby="avTitle">
 <section class="guide-panel avatar-panel" id="avPanel">
-<div class="guide-head"><h2 id="avTitle">Персональный боец</h2><button class="close" id="avClose">Закрыть</button></div>
+<div class="guide-head"><h2 id="avTitle">Персональный боец · 0.12.2</h2><button class="close" id="avClose">Закрыть</button></div>
 <p>Фото в полный рост, руки чуть в стороны, ноги раздельно. Лучше однотонный фон или PNG без фона. Исходное фото остаётся на устройстве. В сетевой игре только выбранный вырезанный аватар передаётся сопернику после «Готов».</p>
 <div class="avatar-meta"><label>Кого заменить<select id="avSlot"><option value="0">Игрок (GARY)</option><option value="1">Противник NPC (KRYOS)</option></select></label><label>Имя бойца<input id="avName" maxlength="20" type="text" placeholder="Имя"></label></div>
 <label class="avatar-field">Фото или сохранённый аватар<input id="avFile" type="file" accept="image/png,image/jpeg,image/webp,.json,.iron-avatar"></label>
@@ -102,12 +102,13 @@ html,body{overscroll-behavior:none}#duel{max-width:1280px;padding:8px;touch-acti
 <div class="av-toolbar"><select aria-label="Инструмент" id="avMode"><option value="joints">Суставы</option><option value="erase">Ластик фона</option><option value="restore">Восстановить</option></select><button id="avAutoPoints">Авто-суставы</button></div>
 <div class="av-image-wrap"><div class="av-empty" id="avEmpty">Сначала загрузи фото.<br>Цветные точки можно перетаскивать мышью или пальцем.</div><canvas id="avPhoto" width="1" height="1" hidden aria-label="Фото и точки суставов"></canvas></div>
 <div class="av-point" id="avPointName">Перетащи нужную точку на фото.</div>
+<p id="avPoseStatus" class="av-help" role="status" aria-live="polite" hidden></p>
 </div>
 <div class="av-card"><h3>Предпросмотр бойца</h3><select id="avPreviewMode" aria-label="Предпросмотр движения"><option value="idle">Боевая стойка</option><option value="walk">Ходьба</option><option value="punch">Удар рукой</option><option value="kick">Удар ногой</option><option value="uppercut">Апперкот</option><option value="sweep">Подсечка</option><option value="block">Блок</option></select>
 <canvas id="avPreview" width="270" height="280" aria-label="Предпросмотр анимации"></canvas>
 <p class="av-note">Используются исходные пиксели фото, без подмены лица и увеличения мышц. Один плоский снимок не показывает скрытые стороны тела; качество зависит от фото и положения точек.</p></div>
 </div>
-<p id="avPoseStatus" class="av-help" role="status" aria-live="polite" hidden></p><div id="avStatus" class="av-status" role="status" aria-live="polite">Загрузи снимок в полный рост.</div>
+<div id="avStatus" class="av-status" role="status" aria-live="polite">Загрузи снимок в полный рост.</div>
 <div class="av-actions"><button id="avApply">Применить · новый бой</button><button id="avExport">Сохранить аватар</button><button id="avDefault">Обычный боец</button></div>
 <p class="av-note">Сохранение создаёт файл JSON с вырезанной фигурой и точками суставов. Его можно загрузить позже. Автоматической отправки исходного фото нет. Игровые параметры и размеры хитбоксов остаются прежними.</p>
 </section></div>
@@ -468,7 +469,7 @@ function drawPose(f,idx){
  const [sx,sy,sw,sh,ox,oy]=a;
  g.drawImage(fighterAtlas,sx,sy,sw,sh,(ox-320)/3,(oy-435)/3,sw/3,sh/3);
 }
-// IRON DUEL 0.12.1 — local photo cutout + rigid articulated 2D rig.
+// IRON DUEL 0.12.2 — local photo cutout + rigid articulated 2D rig.
 // Photo analysis uses a local model; no face replacement or generative reconstruction.
 const avatarSlots=[null,null];
 const JOINTS=[
@@ -612,6 +613,31 @@ function validatePoints(c,p,b){
  if(hip.y-sh.y<b.h*.16||length(p.ls,p.rs)<b.h*.07||length(p.lh,p.rh)<b.h*.05)throw Error('Проверь плечи и таз: таз должен быть ниже плеч.');
  for(const [id,a,z] of LIMBS){const l=length(p[a],p[z]);if(l<b.h*(id.endsWith('F')?.012:.035)||l>b.h*.48)throw Error('Суставы расположены слишком близко или далеко. Исправь отмеченные точки.');}
  for(const side of ['l','r'])if(p[side+'k'].y<p[side+'h'].y+b.h*.07||p[side+'a'].y<p[side+'k'].y+b.h*.06||p[side+'t'].y<p[side+'a'].y-5)throw Error('Проверь колени, щиколотки и стопы.');
+}
+// Reject obvious scenery before it can get sliced into moving body parts.
+function refuseRoughCut(image,p){
+ const w=image.width,h=image.height,d=image.getContext('2d').getImageData(0,0,w,h).data;
+ const s=mid(p.ls,p.rs),hip=mid(p.lh,p.rh),ground=mid(p.la,p.ra);
+ const span=length(s,ground)+length(s,hip)*.22;
+ const head=add(s,point((s.x-hip.x)*.53,(s.y-hip.y)*.53));
+ const radius=Math.max(length(p.ls,p.rs)*.68,span*.145);
+ const bands=[[head,s,span*.15],[s,hip,radius],...LIMBS.map(([id,a,b])=>
+  [p[a],p[b],span*(id.endsWith('F')?.085:/[UT]$/.test(id)?.115:.092)])];
+ let on=0,far=0,extreme=0;
+ for(let y=1;y<h;y+=3)for(let x=1;x<w;x+=3){
+  if(d[(y*w+x)*4+3]<50)continue;
+  on++;
+  let ratio=Infinity;
+  for(const [a,b,r] of bands)ratio=Math.min(ratio,distSegmentSquared(x,y,a,b)/(r*r));
+  if(ratio>1)far++;
+  if(ratio>1.65)extreme++;
+ }
+ if(on&&((far/on>.17&&extreme/on>.07)||extreme/on>.16))throw Error('В кадре остались крупные куски фона. Убери их ластиком или нажми «Убрать фон». Боец пока не собран.');
+}
+function createEditorRig(image,points){
+ const rig=createPhotoRig(image,points);
+ refuseRoughCut(image,points);
+ return rig;
 }
 // Pixels are assigned to their nearest real bone, except the protected body/head region.
 // Small seam overlap uses original pixels, never a generic body or a scaled limb.
@@ -799,9 +825,9 @@ function loadSlot(slot){
  AV.slot=slot;$av('avSlot').value=String(slot);resetEditorData();
  const v=avatarSlots[slot];
  if(v){
-  AV.source=copyCanvas(v.source);AV.masked=copyCanvas(v.masked);AV.points=JSON.parse(JSON.stringify(v.points));AV.rig=v.rig;$av('avName').value=v.name;
+  AV.source=copyCanvas(v.source);AV.masked=copyCanvas(v.masked);AV.points=JSON.parse(JSON.stringify(v.points));$av('avName').value=v.name;
   setAvatarStatus('Этот аватар уже выбран. Можно изменить его или загрузить другое фото.');
-  drawEditorPhoto();drawAvatarPreview();
+  refreshRig();drawEditorPhoto();
  }else {setAvatarStatus('Загрузи снимок в полный рост. Лучше стоять прямо, руки немного в стороны, ноги раздельно, фон однотонный.');drawAvatarPreview();}
  syncAvatarButtons();
 }
@@ -832,7 +858,7 @@ function refreshRig(){
  AV.rig=null;
  if(!AV.masked||!AV.points){syncAvatarButtons();return;}
  try{
-  AV.rig=createPhotoRig(AV.masked,AV.points);
+  AV.rig=createEditorRig(AV.masked,AV.points);
   const b=AV.rig.bounds,coverage=b.count/(AV.masked.width*AV.masked.height);
   setAvatarStatus(coverage>.75?'Аватар собран, но фон может остаться. Проверь предпросмотр, при необходимости очисти края.':'Аватар собран. Проверь движения. Если суставы сгибаются неверно, поправь точки на фото.');
  }catch(e){setAvatarStatus(e.message||'Не удалось собрать аватар.',true);}
@@ -862,7 +888,7 @@ function drawAvatarPreview(now=0){
  ctx.fillStyle='#292530';ctx.fillRect(0,h-42,w,42);
  ctx.strokeStyle='#817160';ctx.beginPath();ctx.moveTo(0,h-42);ctx.lineTo(w,h-42);ctx.stroke();
  if(!AV.rig){
-  ctx.fillStyle='#a89d95';ctx.font='13px system-ui';ctx.textAlign='center';ctx.fillText('Предпросмотр бойца',w/2,h/2);return;
+  ctx.fillStyle='#a89d95';ctx.font='13px system-ui';ctx.textAlign='center';ctx.fillText(AV.masked?'Сначала проверь фон на фото':'Предпросмотр бойца',w/2,h/2);return;
  }
  if(!AV.previewStart)AV.previewStart=now||performance.now();
  const mode=AV.preview,el=Math.max(0,Math.floor(((now||performance.now())-AV.previewStart)/1000*60))%70;
@@ -941,7 +967,7 @@ async function findPhotoPose({clean=false}={}){
    for(let i=0;i<answer.alpha.length;i++)pix.data[4*i+3]=Math.round(pix.data[4*i+3]*answer.alpha[i]/255);
    ctx.putImageData(pix,0,0);
    let rig;
-   try{rig=createPhotoRig(cropped,answer.points);}
+   try{rig=createEditorRig(cropped,answer.points);}
    catch{setPoseNote('Не удалось собрать бойца из нового силуэта. Текущие контур и точки сохранены.');if(!AV.rig)setAvatarStatus('Проверь положение тела или попробуй фото с более простым фоном.',true);return;}
    captureUndo();AV.masked=cropped;AV.points=answer.points;AV.rig=rig;AV.previewStart=0;
    drawEditorPhoto();drawAvatarPreview();

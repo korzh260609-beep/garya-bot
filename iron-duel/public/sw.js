@@ -1,13 +1,13 @@
 'use strict';
 const CACHE_PREFIX = 'iron-duel-shell-';
-const CACHE = CACHE_PREFIX + '0.12.4';
+const CACHE = CACHE_PREFIX + '0.12.5';
 const POSE_CACHE = CACHE_PREFIX + '0.12.0-pose';
 const SHELL = new URL('./', self.registration.scope).href;
-const FILES = [SHELL, ...['manifest.webmanifest', 'pwa.js', 'photo-pose.mjs?v=0123b', 'photo-pose-mapping.mjs', 'photo-pose-cutout.mjs?v=0123b', 'icons/icon-192.png', 'icons/icon-512.png', 'art/v1/arena.webp']
+const FILES = [SHELL, ...['manifest.webmanifest', 'pwa.js', 'photo-pose.mjs?v=0123b', 'photo-pose-mapping.mjs', 'photo-pose-cutout.mjs?v=0123b', 'icons/icon-192.png', 'icons/icon-512.png', 'art/v1/arena.webp', ...Array.from({length:9},(_,i)=>'art/v2/stock-'+i+'.webp')]
   .map(path => new URL(path, SHELL).href)];
 const staticFiles = new Set(FILES.slice(1));
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES.map(url => new Request(url, {cache: new URL(url).pathname.includes('/art/v1/') ? 'default' : 'reload'})))).then(()=>self.skipWaiting()));
+  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES.map(url => new Request(url, {cache: new URL(url).pathname.includes('/art/') ? 'default' : 'reload'})))).then(()=>self.skipWaiting()));
 });
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {

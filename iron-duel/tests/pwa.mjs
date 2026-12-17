@@ -17,7 +17,7 @@ try {
     server.once('exit',code=>reject(new Error('server exited: '+code)));
   });
   const html = await (await fetch(base)).text();
-  assert.match(html, /IRON DUEL 0\.12\.4/);
+  assert.match(html, /IRON DUEL 0\.12\.5/);
   assert.ok(html.length < 150000);
   assert.doesNotMatch(html, /GARY|fighters\.webp/);
   assert.match(html, /VARG/);
@@ -68,7 +68,7 @@ try {
       return {
         async addAll(requests){
           const results=await Promise.all(requests.map(async r=>{
-            assert.equal(r.cache,r.url.includes('/art/v1/')?'default':'reload');
+            assert.equal(r.cache,r.url.includes('/art/')?'default':'reload');
             const response=await get(r);
             assert.equal(response.status,200);
             return [r.url,response];
@@ -102,7 +102,7 @@ try {
   assert.equal(swRequest('/ws/room/test','GET','cors'),undefined);
   assert.equal(swRequest('https://example.com/','GET','navigate'),undefined);
   forcedStatus=503;
-  assert.match(await (await swRequest('/')).text(),/IRON DUEL 0\.12\.4/);
+  assert.match(await (await swRequest('/')).text(),/IRON DUEL 0\.12\.5/);
   forcedStatus=0;
   network=false;
   const count=fetched;
@@ -110,6 +110,8 @@ try {
   assert.equal((await swRequest('/icons/icon-192.png','GET','no-cors')).status,200);
   const gone=await swRequest('/art/v1/fighters.webp','GET','no-cors');
   assert.equal(gone.status,410);
+  const stock=await swRequest('/art/v2/stock-8.webp','GET','no-cors');
+  assert.equal(stock.headers.get('content-type'),'image/webp');
   const ra=await swRequest('/art/v1/arena.webp','GET','no-cors');
   assert.equal(ra.headers.get('content-type'),'image/webp');
   assert.equal(fetched,count);

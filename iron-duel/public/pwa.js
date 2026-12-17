@@ -7,6 +7,11 @@ if ('serviceWorker' in navigator && window.isSecureContext && /^https?:$/.test(l
     if(ready&&document.querySelector('#avatarEditor')?.hidden&&document.querySelector('#netPanel')?.hidden)location.reload();
   },{once:true});
   // This script is deferred. Do not wait for artwork or models to load.
-  worker.register('./sw.js',{updateViaCache:'none'})
+  worker.register('./sw.js?v=01210',{updateViaCache:'none'})
+    .then(registration=>{
+      const update=()=>registration.update().catch(()=>{ /* The cached game still works offline. */ });
+      if(wasControlled&&navigator.onLine)void update();
+      window.addEventListener('online',update);
+    })
     .catch(error=>console.warn('IRON DUEL: offline setup failed',error));
 }

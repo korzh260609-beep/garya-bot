@@ -17,7 +17,7 @@ try {
     server.once('exit',code=>reject(new Error('server exited: '+code)));
   });
   const html = await (await fetch(base)).text();
-  assert.match(html, /IRON DUEL 0\.12\.9/);
+  assert.match(html, /IRON DUEL 0\.12\.10/);
   assert.ok(html.length < 150000);
   assert.match(html,/addEventListener\('load',scheduleBattleArt/);
   assert.doesNotMatch(html, /GARY|fighters\.webp/);
@@ -26,12 +26,19 @@ try {
   assert.equal(removed.status,410);
   assert.equal(removed.headers.get('cache-control'),'no-store');
   assert.match(html, /Файл бойца \(JSON\)/);
+  // Loading a user's saved pack must not activate it in the main menu or first bout.
+  assert.match(html, /const activeFighters=\[null,null\]/);
+  assert.match(html, /const pack=!NET.active\?activeFighters\[f.i\]\?\.frames:null/);
+  const restore=html.split('async function restoreLocalFighters(){')[1].split('function selectCurrentAvatar(){')[0];
+  assert.match(restore, /avatarSlots\[slot\]=/);
+  assert.doesNotMatch(restore, /activeFighters\[/);
+
   assert.match(html, /<option value="idle">Боевая стойка<\/option>/);
   assert.doesNotMatch(html, /<input[^>]+accept="image\/|avAutoPoints|createPhotoRig|photo-pose\.mjs|netShareAvatar/);
   assert.match(html, /function netOwnProfile\(\)\{return \{name:NET.slot\?'KRYOS':'VARG',avatar:null\};\}/);
   assert.doesNotMatch(html, /data:image\/webp;base64,/);
   assert.match(html, /rel="manifest" href="\.\/manifest.webmanifest"/);
-  assert.match(html, /<script defer src="\.\/pwa.js"/);
+  assert.match(html, /<script defer src="\.\/pwa\.js\?v=01210"/);
   const rm = await fetch(base+'manifest.webmanifest');
   assert.equal(rm.status,200);
   assert.match(rm.headers.get('content-type'), /^application\/manifest\+json/);
@@ -113,13 +120,13 @@ try {
   const onlineCount=fetched;
   slow=true;
   // The exact installed-app navigation has no version query and needs no network.
-  assert.match(await (await swRequest('/')).text(),/IRON DUEL 0\.12\.9/);
-  assert.match(await (await swRequest('/?room=example')).text(),/IRON DUEL 0\.12\.9/);
+  assert.match(await (await swRequest('/')).text(),/IRON DUEL 0\.12\.10/);
+  assert.match(await (await swRequest('/?room=example')).text(),/IRON DUEL 0\.12\.10/);
   assert.equal(fetched,onlineCount);
-  assert.match(await (await swRequest('/?fresh=1')).text(),/IRON DUEL 0\.12\.9/);
+  assert.match(await (await swRequest('/?fresh=1')).text(),/IRON DUEL 0\.12\.10/);
   assert.equal(fetched,onlineCount+1);
   slow=false;forcedStatus=503;
-  assert.match(await (await swRequest('/?v=notyet')).text(),/IRON DUEL 0\.12\.9/);
+  assert.match(await (await swRequest('/?v=notyet')).text(),/IRON DUEL 0\.12\.10/);
   forcedStatus=0;
   assert.equal((await swRequest('/art/v1/arena.webp','GET','no-cors')).headers.get('content-type'),'image/webp');
   network=false;

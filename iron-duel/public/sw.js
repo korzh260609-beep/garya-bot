@@ -1,10 +1,10 @@
 'use strict';
 const CACHE_PREFIX = 'iron-duel-shell-';
-const CACHE = CACHE_PREFIX + '0.12.9';
+const CACHE = CACHE_PREFIX + '0.12.10';
 const SHELL = new URL('./', self.registration.scope).href;
 const ROOT = new URL(SHELL);
 const urls=paths=>paths.map(path=>new URL(path,SHELL).href);
-const CORE = [SHELL,...urls(['manifest.webmanifest','pwa.js','icons/icon-192.png','icons/icon-512.png'])];
+const CORE = [SHELL,...urls(['manifest.webmanifest','pwa.js?v=01210','icons/icon-192.png','icons/icon-512.png'])];
 const ART = urls(['art/v1/arena.webp',...Array.from({length:9},(_,i)=>'art/v2/stock-'+i+'.webp')]);
 const staticFiles = new Set([...CORE.slice(1),...ART]);
 
@@ -36,7 +36,7 @@ async function withDeadline(request,ms){
   const controller=new AbortController();let timer;
   try{
     return await Promise.race([
-      fetch(request,{signal:controller.signal}),
+      fetch(request,{signal:controller.signal,cache:'no-store'}),
       new Promise((_,reject)=>{timer=setTimeout(()=>{controller.abort();reject(new Error('network deadline'));},ms);})
     ]);
   }finally{clearTimeout(timer);}

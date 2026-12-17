@@ -1,4 +1,5 @@
 import {DurableObject} from 'cloudflare:workers';
+import release from '../public/release.json';
 import {RoomSession,ROOM_RE} from './room.mjs';
 import {DirectorySession,json} from './directory.mjs';
 export class DuelRoom extends DurableObject {
@@ -37,6 +38,13 @@ export class Directory extends DurableObject {
 }
 export default {async fetch(req,env){
  const u=new URL(req.url),path=u.pathname;
+ if(path==='/release.json'&&req.method==='GET')return json(release);
+ if((path==='/update'||path==='/update.html')&&req.method==='GET'){
+  const page=await env.ASSETS.fetch(req);
+  if(!page.ok)return page;
+  const html=(await page.text()).replace('__IRON_DUEL_RELEASE__',release.version);
+  return new Response(html,{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'}});
+ }
  if(path==='/art/v1/fighters.webp')return new Response(null,{status:410,headers:{'Cache-Control':'no-store'}});
  if(path.startsWith('/api/')||path.startsWith('/ws/')){
   if(req.headers.get('Origin')!==u.origin)return json({error:'Недопустимый источник.'},403);

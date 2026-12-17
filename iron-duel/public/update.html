@@ -6,6 +6,7 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#100e15">
 <title>Обновление IRON DUEL</title>
+<meta name="iron-duel-release" content="__IRON_DUEL_RELEASE__">
 <style>
 :root{color-scheme:dark;background:#100e15;color:#f5e6c8;font:16px/1.5 system-ui,sans-serif}
 body{margin:0;padding:24px 16px}main{margin:10vh auto 0;max-width:30rem;background:#211e28;border:1px solid #5b5048;border-radius:12px;padding:22px}
@@ -38,27 +39,29 @@ async function repair(){
  if(!window.isSecureContext||!('serviceWorker' in navigator)||!('caches' in window)){
   fail('В этом окне нельзя обновить установленную игру. Открой эту страницу в обычном Chrome.');return;
  }
- let version;
- const check=new URL('index.html',home);check.searchParams.set('update-check',String(Date.now()));
- const timeout=new AbortController(), timer=setTimeout(()=>timeout.abort(),8000);
- try{
-  const res=await fetch(check,{cache:'no-store',signal:timeout.signal});
-  if(!res.ok||!(version=versionOf(await res.text())))throw Error('no-version');
- }catch{
-  fail('Не удалось получить версию с сайта. Обновление не подтверждено.');return;
- }finally{clearTimeout(timer);}
+ let version=document.querySelector('meta[name="iron-duel-release"]')?.content;
+ if(!/^\d+\.\d+\.\d+$/.test(version||'')){
+  const check=new URL('index.html',home);check.searchParams.set('update-check',String(Date.now()));
+  const timeout=new AbortController(), timer=setTimeout(()=>timeout.abort(),15000);
+  try{
+   const res=await fetch(check,{cache:'no-store',signal:timeout.signal});
+   if(!res.ok||!(version=versionOf(await res.text())))throw Error('no-version');
+  }catch{
+   fail('Не удалось получить версию с сайта. Обновление не подтверждено.');return;
+  }finally{clearTimeout(timer);}
+ }
  stage('Найдена версия '+version+'. Устанавливаю её в этом браузере…');
  const workerUrl=new URL('sw.js',home);
  workerUrl.searchParams.set('repair',version+'-'+Date.now());
  try{
   await Promise.race([
    navigator.serviceWorker.register(workerUrl.href,{scope:home.href,updateViaCache:'none'}),
-   wait(12000).then(()=>{throw Error('registration-timeout');})
+   wait(20000).then(()=>{throw Error('registration-timeout');})
   ]);
  }catch{
   fail('Этот браузер не смог запустить обновление. Проверь, что страница открыта в обычном Chrome.');return;
  }
- const until=Date.now()+15000;
+ const until=Date.now()+30000;
  while(Date.now()<until){
   try{
    const controller=navigator.serviceWorker.controller;

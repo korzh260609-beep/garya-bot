@@ -4,9 +4,10 @@ const CACHE = CACHE_PREFIX + '0.12.15';
 const SHELL = new URL('./', self.registration.scope).href;
 const ROOT = new URL(SHELL);
 const urls=paths=>paths.map(path=>new URL(path,SHELL).href);
-const CORE = [SHELL,...urls(['manifest.webmanifest','pwa.js?v=01215','photo-frames.mjs?v=01215','one-photo.mjs?v=01215','icons/icon-192.png','icons/icon-512.png'])];
+const CORE = [SHELL,...urls(['pwa.js?v=01215','photo-frames.mjs?v=01215','one-photo.mjs?v=01215'])];
+const OPTIONAL = urls(['manifest.webmanifest','icons/icon-192.png','icons/icon-512.png']);
 const ART = urls(['art/v1/arena.webp',...Array.from({length:9},(_,i)=>'art/v2/stock-'+i+'.webp')]);
-const staticFiles = new Set([...CORE.slice(1),...ART]);
+const staticFiles = new Set([...CORE.slice(1),...OPTIONAL,...ART]);
 
 self.addEventListener('install',event=>{
   event.waitUntil((async()=>{
@@ -20,10 +21,10 @@ self.addEventListener('activate',event=>{
   event.waitUntil((async()=>{
     const cache=await caches.open(CACHE), old=(await caches.keys()).filter(key=>
       key.startsWith(CACHE_PREFIX)&&key!==CACHE);
-    // Retain stock sprite sheets across updates.
+    // Retain already loaded decorative assets across updates.
     for(const key of old.reverse()){
       const previous=await caches.open(key);
-      await Promise.all(ART.map(async url=>{
+      await Promise.all([...OPTIONAL,...ART].map(async url=>{
         try{if(!await cache.match(url)){const saved=await previous.match(url);if(saved)await cache.put(url,saved);}}
         catch{ /* Storage is optional; the main menu still starts. */ }
       }));

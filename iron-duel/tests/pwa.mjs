@@ -70,6 +70,7 @@ try {
   assert.equal(updater.headers.get('cache-control'),'no-store');
   const repair=await updater.text();
   assert.match(repair,/Обновление IRON DUEL/);
+  assert.match(repair,/name="iron-duel-release" content="0\.12\.15"/);
   assert.match(repair,/navigator.serviceWorker.register/);
   assert.match(repair,/controller\?\.scriptURL===workerUrl.href/);
   assert.doesNotMatch(repair,/unregister\(|deleteDatabase\(|localStorage\.clear\(|caches\.delete\(/);
@@ -84,6 +85,7 @@ try {
   assert.equal(source,await readFile(new URL('../public/sw.js',import.meta.url),'utf8'));
   const listeners=new Map(), state=new Map([['iron-duel-shell-old',new Map()],['iron-duel-shell-0.12.0-pose',new Map()],['other-app',new Map()]]);
   const old=state.get('iron-duel-shell-old');
+  old.set(base+'icons/icon-192.png',await fetch(base+'icons/icon-192.png'));
   old.set(base+'art/v2/stock-8.webp',await fetch(base+'art/v2/stock-8.webp'));
   let network=true, forcedStatus=0, slow=false, newer=false, fetched=0, claimed=false, tookOver=false;
   const get=async (request,opts)=>{
@@ -108,7 +110,7 @@ try {
         async addAll(requests){
           const results=await Promise.all(requests.map(async r=>{
             assert.equal(r.cache,r.url.includes('/art/')?'default':'reload');
-            assert.ok(!r.url.includes('/art/'),'art is not required at install');
+            assert.ok(!/art\/|icons\/|manifest\.webmanifest/.test(new URL(r.url).pathname),'decorative assets are not required at install');
             const response=await get(r);
             assert.equal(response.status,200);
             return [r.url,response];

@@ -1,11 +1,11 @@
 {
   "name": "iron-duel",
-  "version": "0.12.0",
+  "version": "0.12.1",
   "private": true,
   "type": "module",
   "scripts": {
     "start": "node local-server.mjs",
-    "test": "node tests/network.mjs && node tests/pwa.mjs && node tests/pose.mjs",
+    "test": "node tests/network.mjs && node tests/pwa.mjs && node tests/pose.mjs && node tests/cutout.mjs",
     "deploy": "npx wrangler@latest deploy",
     "setup:pose": "node scripts/stage-pose.mjs"
   },

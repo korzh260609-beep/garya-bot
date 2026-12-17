@@ -14,7 +14,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && /^https?:$/.test(l
   });
   // Deferred: do not wait for artwork. Checking from an existing icon does not
   // interrupt a fight or editor, including on return from the background.
-  worker.register('./sw.js?v=01211',{updateViaCache:'none'})
+  worker.register('./sw.js?v=01212',{updateViaCache:'none'})
     .then(registration=>{
       let lastCheck=-Infinity;
       const update=()=>{

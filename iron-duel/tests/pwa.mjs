@@ -19,7 +19,7 @@ try {
   const page = await fetch(base);
   assert.equal(page.headers.get('cache-control'),'no-store');
   const html = await page.text();
-  assert.match(html, /IRON DUEL 0\.12\.11/);
+  assert.match(html, /IRON DUEL 0\.12\.12/);
   assert.ok(html.length < 150000);
   assert.match(html,/addEventListener\('load',scheduleBattleArt/);
   assert.doesNotMatch(html, /GARY|fighters\.webp/);
@@ -36,11 +36,13 @@ try {
   assert.doesNotMatch(restore, /activeFighters\[/);
 
   assert.match(html, /<option value="idle">Боевая стойка<\/option>/);
-  assert.doesNotMatch(html, /<input[^>]+accept="image\/|avAutoPoints|createPhotoRig|photo-pose\.mjs|netShareAvatar/);
+  assert.doesNotMatch(html, /avAutoPoints|createPhotoRig|photo-pose\.mjs|netShareAvatar/);
+  assert.match(html,/Сделать бойца из фото/);
+  assert.equal((await fetch(base+"photo-frames.mjs?v=01212")).status,200);
   assert.match(html, /function netOwnProfile\(\)\{return \{name:NET.slot\?'KRYOS':'VARG',avatar:null\};\}/);
   assert.doesNotMatch(html, /data:image\/webp;base64,/);
   assert.match(html, /rel="manifest" href="\.\/manifest.webmanifest"/);
-  assert.match(html, /<script defer src="\.\/pwa\.js\?v=01211"/);
+  assert.match(html, /<script defer src="\.\/pwa\.js\?v=01212"/);
   const rm = await fetch(base+'manifest.webmanifest');
   assert.equal(rm.status,200);
   assert.match(rm.headers.get('content-type'), /^application\/manifest\+json/);
@@ -144,10 +146,10 @@ try {
   assert.equal(fetched,onlineCount+3);
   newer=false;slow=true;
   const started=Date.now();
-  assert.match(await (await swRequest('/')).text(),/IRON DUEL 0\.12\.11/);
+  assert.match(await (await swRequest('/')).text(),/IRON DUEL 0\.12\.12/);
   assert.ok(Date.now()-started<3300,'warm launch falls back on a bounded wait');
   slow=false;forcedStatus=503;
-  assert.match(await (await swRequest('/?v=notyet')).text(),/IRON DUEL 0\.12\.11/);
+  assert.match(await (await swRequest('/?v=notyet')).text(),/IRON DUEL 0\.12\.12/);
   forcedStatus=0;
   assert.equal((await swRequest('/art/v1/arena.webp','GET','no-cors')).headers.get('content-type'),'image/webp');
   network=false;

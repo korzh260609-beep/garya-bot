@@ -1,0 +1,23 @@
+import assert from 'node:assert/strict';
+import {cutout,mapPoses,poses} from '../public/photo-frames.mjs';
+const w=80,h=100;
+const src=new Uint8ClampedArray(w*h*4);
+const put=(x,y,c)=>src.set(c,(y*w+x)*4);
+for(let y=0;y<h;y++)for(let x=0;x<w;x++)
+ put(x,y,x>=25&&x<55&&y>=10&&y<90?[30,71,130,255]:[238,244,247,255]);
+put(5,5,[41,55,70,255]);
+const photo=cutout(src,w,h);
+assert.deepEqual([photo.left,photo.top,photo.width,photo.height],[25,10,30,80]);
+assert.equal(photo.alpha[5*w+5],0,'detached fragment must not become a fighter frame');
+assert.equal(photo.alpha[50*w+40],255);
+for(let i=0;i<w*h;i++)src[i*4+3]=photo.alpha[i];
+assert.deepEqual(cutout(src,w,h).alpha,photo.alpha,'use transparent backgrounds directly');
+for(let y=0;y<h;y++)for(let x=0;x<w;x++)put(x,y,[210,211,212,255]);
+assert.throws(()=>cutout(src,w,h),/Не удалось чисто отделить фигуру/);
+const by=Object.fromEntries(poses.map(p=>[p.id,[p.id]]));
+const frames=mapPoses(by);
+assert.equal(frames[0],by.idle);assert.equal(frames[25],by.stepA);assert.equal(frames[31],by.stepB);
+assert.equal(frames[48],by.punch);assert.equal(frames[45],by.kick);
+assert.equal(frames[13],by.block);assert.equal(frames[35],by.jump);
+delete by.block;assert.equal(mapPoses(by)[13],by.idle);
+console.log('PASS: plain and transparent background cutouts, fragment removal, failure detection, whole-photo frame mapping.');

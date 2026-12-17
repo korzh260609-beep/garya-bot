@@ -1,11 +1,11 @@
 {
   "name": "iron-duel",
-  "version": "0.12.11",
+  "version": "0.12.12",
   "private": true,
   "type": "module",
   "scripts": {
     "start": "node local-server.mjs",
-    "test": "node tests/network.mjs && node tests/pwa.mjs",
+    "test": "node tests/network.mjs && node tests/pwa.mjs && node tests/photo-frames.mjs",
     "deploy": "npx wrangler@latest deploy"
   },
   "dependencies": {

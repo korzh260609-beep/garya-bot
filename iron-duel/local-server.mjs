@@ -13,6 +13,7 @@ const page=await fs.readFile(new URL('./public/index.html',import.meta.url));
 const updatePage=await fs.readFile(new URL('./public/update.html',import.meta.url));
 const pwaTypes=new Map([
  ...Array.from({length:9},(_,i)=>['/art/v2/stock-'+i+'.webp','image/webp']),
+ ['/photo-frames.mjs','application/javascript; charset=utf-8'],
  ['/manifest.webmanifest','application/manifest+json; charset=utf-8'], ['/pwa.js','application/javascript; charset=utf-8'],
  ['/art/v1/arena.webp','image/webp'],
  ['/sw.js','application/javascript; charset=utf-8'], ['/icons/icon-192.png','image/png'], ['/icons/icon-512.png','image/png']

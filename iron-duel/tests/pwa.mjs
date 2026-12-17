@@ -19,6 +19,7 @@ try {
   const html = await (await fetch(base)).text();
   assert.match(html, /IRON DUEL 0\.12\.2/);
   assert.ok(html.length < 150000);
+  assert.match(html, /photo-pose\.mjs\?v=0122/);
   assert.doesNotMatch(html, /data:image\/webp;base64,/);
   assert.match(html, /rel="manifest" href="\.\/manifest.webmanifest"/);
   assert.match(html, /<script defer src="\.\/pwa.js"/);

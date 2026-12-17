@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>IRON DUEL 0.8</title><meta name="iron-duel-build" content="0.12.21"><meta name="theme-color" content="#100e15"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icons/icon-192.png"><script defer src="./pwa.js?v=01221"></script></head><body style="margin:0;background:#100e15;color:#f5e6c8;font:14px system-ui,sans-serif"><style>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>IRON DUEL 0.9</title><meta name="iron-duel-build" content="0.12.22"><meta name="theme-color" content="#100e15"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icons/icon-192.png"><script defer src="./pwa.js?v=01222"></script></head><body style="margin:0;background:#100e15;color:#f5e6c8;font:14px system-ui,sans-serif"><style>
 #duel{max-width:1280px;margin:auto;padding:10px;box-sizing:border-box;user-select:none;-webkit-user-select:none}#duel *{box-sizing:border-box}#duel canvas{display:block;width:100%;height:auto;aspect-ratio:16/8.5;background:#18131c;border:2px solid #7b6552;image-rendering:auto;touch-action:none;outline:none}#duel .top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 7px}#duel .brand{font:bold 21px Georgia,serif;letter-spacing:3px;color:#e6b86c;text-shadow:1px 2px #70291e}#duel button{touch-action:none;cursor:pointer;background:#2a2632;color:#f4e8d2;border:1px solid #675b66;border-radius:6px;min-height:42px;font-weight:700;box-shadow:0 3px #0d0c12;padding:7px 10px}#duel button:active,#duel button.held{background:#78503b;transform:translateY(2px);box-shadow:0 1px #0d0c12}#duel .pad{display:flex;justify-content:space-between;gap:10px;margin-top:10px}#duel .cluster{display:grid;grid-template-columns:repeat(3,minmax(42px,1fr));gap:5px;flex:1;max-width:290px}#duel .attack{background:#42262b;border-color:#86524e}#duel .small{font-size:12px;min-height:30px;padding:4px 8px}#duel .hint{font-size:11px;color:#b6a8a1;margin-top:10px;line-height:1.45}#duel .row{display:flex;gap:6px}@media(max-width:400px){#duel{padding:5px}#duel .pad{gap:6px}#duel .cluster{gap:4px}#duel button{font-size:11px;padding:4px;min-height:40px}#duel .small{min-height:28px}}
 
 html,body{overscroll-behavior:none}#duel{max-width:1280px;padding:8px;touch-action:none}#duel .top{flex-wrap:wrap}#duel .row{flex-wrap:wrap}#duel .stage{position:relative}#duel canvas{width:100%;height:auto;max-height:68dvh;object-fit:contain;background:#15121b}#duel .touchpad{display:flex;align-items:center;justify-content:space-between;padding:8px 16px;gap:12px;touch-action:none}#duel .joystick{position:relative;width:140px;height:140px;flex-shrink:0;border-radius:50%;border:2px solid #9a8b7b;background:radial-gradient(circle,#3c3742 0%,#201d26 72%);box-shadow:0 3px 10px #0008;touch-action:none;cursor:pointer}#duel .joyarrow{position:absolute;font:bold 20px system-ui;color:#e5dfd7;pointer-events:none}#duel .up{top:3%;left:50%;transform:translateX(-50%)}#duel .down{bottom:3%;left:50%;transform:translateX(-50%)}#duel .left{left:5%;top:50%;transform:translateY(-50%)}#duel .right{right:5%;top:50%;transform:translateY(-50%)}#duel .knob{position:absolute;left:50%;top:50%;width:43%;height:43%;border-radius:50%;transform:translate(-50%,-50%);border:2px solid #bfb2a3;background:radial-gradient(circle at 35% 30%,#827a76,#37333b);pointer-events:none;box-shadow:0 3px 8px #0009}#duel .actionpad{display:grid;grid-template-columns:repeat(2,68px);gap:8px;touch-action:none}#duel .actionpad button{width:68px;height:68px;border-radius:50%;padding:0;display:grid;place-content:center;gap:0;line-height:1.15;background:#62332f;border:2px solid #c68e79;box-shadow:0 3px 8px #0009}#duel .actionpad button[data-k=block]{background:#263e57;border-color:#7896bc}#duel .actionpad button[data-k=special]{background:#645025;border-color:#d4b16e}#duel .actionpad button.held{background:#a67543;box-shadow:inset 0 0 0 3px #f4d8a8;transform:scale(.94)}#duel .actionpad b{font-size:23px;font-weight:600}#duel .actionpad small{font-size:10px}#duel .startline{display:flex;justify-content:center;gap:8px;margin:6px 0}#duel #start{background:#69422b;border-color:#a77b4b;min-width:160px}#duel .hint{margin:4px 0;text-align:center}#duel .mobiletip{display:none}#duel:fullscreen{background:#100e15;max-width:none;display:flex;flex-direction:column;justify-content:center}#duel:fullscreen canvas{max-height:calc(100dvh - 56px)}
@@ -22,10 +22,40 @@ html,body{overscroll-behavior:none}#duel{max-width:1280px;padding:8px;touch-acti
 #duel .guide .close{min-width:100px;background:#69422b;border-color:#a77b4b}
 @media (max-width:520px){#duel .difficulty span{display:none}#duel .guide-panel{padding:11px}#duel .guide table{font-size:11px}#duel .guide td,#duel .guide th{padding:6px 3px}}
 @media (orientation:landscape) and (any-pointer:coarse) and (max-height:650px){#duel .difficulty span{display:none}#duel .top{gap:4px}#duel .top .row{gap:4px}#duel .top .small,#duel select{font-size:11px;min-height:26px;padding:3px 6px}}
+
+#duel #avatarOpen{background:#32434a;border-color:#78949a;min-width:110px}
+#duel .avatar-panel{width:min(940px,100%);padding:16px}
+#duel .avatar-meta{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:9px 0}
+#duel .avatar-meta label,#duel .avatar-field{display:flex;flex-direction:column;gap:4px;color:#cebda6;font-size:12px}
+#duel .avatar-panel input[type=text],#duel .avatar-panel select{width:100%;max-width:none;min-height:37px;background:#17151d;border:1px solid #6b5c53;color:#f5e6c8;border-radius:6px;padding:7px;user-select:text;touch-action:manipulation}
+#duel .avatar-panel input[type=file]{width:100%;font:13px system-ui;color:#e0d0b8;padding:5px 0;touch-action:manipulation}
+#duel .avatar-panel input[type=file]::file-selector-button{background:#4b3b32;color:#f5dfb9;border:1px solid #997344;border-radius:6px;padding:9px 12px;font-weight:700;margin-right:8px;cursor:pointer}
+#duel .av-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;align-items:start;margin:12px 0}
+#duel .av-card{border:1px solid #5b5048;border-radius:8px;padding:10px;background:#191720;min-width:0}
+#duel .av-card h3{margin:0 0 8px}
+#duel .av-toolbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+#duel .av-toolbar button{min-height:34px;padding:6px 9px;font-size:12px}
+#duel .av-toolbar select{max-width:180px;width:auto;min-height:34px}
+#duel .avatar-panel input[type=range]{width:100%;accent-color:#e4b773;touch-action:pan-x}
+#duel .av-ranges{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0}
+#duel .av-image-wrap{display:flex;justify-content:center;align-items:center;background:repeating-conic-gradient(#282630 0% 25%,#34313c 0% 50%) 0 0 / 20px 20px;border-radius:6px;overflow:hidden;min-height:140px;padding:5px;max-width:100%}
+#duel #avPhoto,#duel #avPreview{position:static;inset:auto;aspect-ratio:auto;object-fit:contain;width:auto;height:auto;max-width:100%;max-height:min(45dvh,370px);border:0;background:transparent;image-rendering:auto;touch-action:none}
+#duel #avPreview{max-height:min(42dvh,320px);margin:0 auto;width:auto}
+#duel #avPhoto[hidden]{display:none}
+#duel .av-empty{color:#c4b8aa;text-align:center;padding:24px 8px;font-size:13px;line-height:1.55}
+#duel .av-status{padding:9px 11px;background:#24332f;color:#bcdfc9;border-left:3px solid #72afa2;font-size:13px;line-height:1.45;border-radius:4px;min-height:36px}
+#duel .av-status[data-error="1"]{background:#40282b;border-color:#d9897c;color:#f2c6bb}
+#duel .av-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 3px}
+#duel #avApply{background:#5b4129;border-color:#c49a63;flex:1}
+#duel .avatar-panel button:disabled,#duel .avatar-panel select:disabled,#duel .avatar-panel input:disabled{opacity:.42;cursor:default}
+#duel .av-note{font-size:11px!important;color:#aaa098!important}
+#duel .av-point{font-size:12px;color:#d4c098;min-height:20px;margin-top:8px}
+@media(max-width:620px){#duel .av-grid{grid-template-columns:1fr;gap:9px}#duel .avatar-panel{padding:10px}#duel .avatar-meta{gap:7px}#duel #avPhoto{max-height:42dvh}#duel #avPreview{max-height:33dvh}#duel .av-actions button{flex:1;min-width:116px}}
+@media (orientation:landscape) and (any-pointer:coarse) and (max-height:650px){#duel #avatarOpen{min-height:30px;font-size:12px;min-width:90px}#duel .avatar-panel{padding:10px}#duel #avPhoto,#duel #avPreview{max-height:45dvh}#duel .av-grid{gap:8px}}
 #duel .update-row{margin:3px 0;text-align:center;font-size:11px;color:#c9b9a2}
 #duel .update-row button{min-height:27px;background:transparent;color:#bfb8aa;font-size:11px;box-shadow:none}
 #duel #updateStatus:empty{display:none}
-</style><div id="duel"><div class="top"><span class="brand">IRON DUEL 0.8</span><div class="row"><button class="small" id="sound">Звук: выкл.</button><button class="small" id="fullscreen">⛶ Экран</button><button class="small" id="restart">↻ Заново</button><button class="small" id="guideOpen">Приёмы</button><label class="difficulty"><span>NPC</span><select id="difficulty" aria-label="Сложность NPC"><option value="easy">Лёгкий</option><option value="normal" selected>Нормальный</option><option value="hard">Сложный</option></select></label></div></div><div class="stage"><canvas id="arena" width="1920" height="1020" tabindex="0" aria-label="Арена файтинга"></canvas><div class="touchpad"><div class="joystick" id="joy" aria-label="Джойстик движения"><span class="joyarrow up">▲</span><span class="joyarrow down">▼</span><span class="joyarrow left">◀</span><span class="joyarrow right">▶</span><div class="knob" id="knob"></div></div><div class="actionpad"><button data-k="punch" aria-label="Удар рукой"><b>👊</b><small>КУЛАК</small></button><button data-k="kick" aria-label="Удар ногой"><b>🦶</b><small>НОГА</small></button><button data-k="block" aria-label="Блок"><b>🛡</b><small>БЛОК</small></button><button data-k="special" aria-label="Спецприём"><b>⚡</b><small>ИМПУЛЬС</small></button></div></div></div><div class="startline"><button id="start">НАЧАТЬ БОЙ</button></div><div class="hint"><span class="mobiletip">Для телефона: поверни экран горизонтально. Слева джойстик, справа атаки.</span>Стрелки / WASD — движение · J — кулак · K — нога · L — импульс · пробел — блок.<br>↑ + кулак — апперкот · ↓ + нога — подсечка · к противнику + кулак вблизи — захват · ↑ + нога — удар в прыжке.<br>Комбо: J → J → K · J → K → ↑J · K → ↓K. Все приёмы — в кнопке «Приёмы».</div>
+</style><div id="duel"><div class="top"><span class="brand">IRON DUEL 0.9</span><div class="row"><button class="small" id="sound">Звук: выкл.</button><button class="small" id="fullscreen">⛶ Экран</button><button class="small" id="restart">↻ Заново</button><button class="small" id="guideOpen">Приёмы</button><label class="difficulty"><span>NPC</span><select id="difficulty" aria-label="Сложность NPC"><option value="easy">Лёгкий</option><option value="normal" selected>Нормальный</option><option value="hard">Сложный</option></select></label></div></div><div class="stage"><canvas id="arena" width="1920" height="1020" tabindex="0" aria-label="Арена файтинга"></canvas><div class="touchpad"><div class="joystick" id="joy" aria-label="Джойстик движения"><span class="joyarrow up">▲</span><span class="joyarrow down">▼</span><span class="joyarrow left">◀</span><span class="joyarrow right">▶</span><div class="knob" id="knob"></div></div><div class="actionpad"><button data-k="punch" aria-label="Удар рукой"><b>👊</b><small>КУЛАК</small></button><button data-k="kick" aria-label="Удар ногой"><b>🦶</b><small>НОГА</small></button><button data-k="block" aria-label="Блок"><b>🛡</b><small>БЛОК</small></button><button data-k="special" aria-label="Спецприём"><b>⚡</b><small>ИМПУЛЬС</small></button></div></div></div><div class="startline"><button id="start">НАЧАТЬ БОЙ</button><button id="avatarOpen">Мой боец</button></div><div class="hint"><span class="mobiletip">Для телефона: поверни экран горизонтально. Слева джойстик, справа атаки.</span>Стрелки / WASD — движение · J — кулак · K — нога · L — импульс · пробел — блок.<br>↑ + кулак — апперкот · ↓ + нога — подсечка · к противнику + кулак вблизи — захват · ↑ + нога — удар в прыжке.<br>Комбо: J → J → K · J → K → ↑J · K → ↓K. Все приёмы — в кнопке «Приёмы».</div>
 <div class="update-row"><button type="button" id="updateGame" class="small">Проверить обновление</button> <span id="updateStatus" role="status" aria-live="polite"></span></div>
 <div class="guide" id="guide" hidden role="dialog" aria-modal="true" aria-labelledby="guideTitle"><section class="guide-panel" id="guidePanel">
 <div class="guide-head"><h2 id="guideTitle">Приёмы и комбо</h2><button id="guideClose" class="close">Закрыть</button></div>
@@ -47,6 +77,28 @@ html,body{overscroll-behavior:none}#duel{max-width:1280px;padding:8px;touch-acti
 <tr><td>Контратака</td><td class="keys">Блок попадания → J</td><td>Блок попадания → 👊</td></tr>
 </tbody></table>
 <p>Комбо засчитывается только при непрерывной серии попаданий. Для контратаки после успешного блока нанеси кулак примерно за полсекунды. Стрелки или WASD — движение; на телефоне — джойстик. Для комбо отпусти направление «вперёд», иначе вблизи выйдет захват.</p>
+</section></div>
+<div class="guide" id="avatarEditor" hidden role="dialog" aria-modal="true" aria-labelledby="avTitle">
+<section class="guide-panel avatar-panel" id="avPanel">
+<div class="guide-head"><h2 id="avTitle">Персональный боец</h2><button class="close" id="avClose">Закрыть</button></div>
+<p>Фото в полный рост, руки чуть в стороны, ноги раздельно. Лучше однотонный фон или PNG без фона. Изображение остаётся на устройстве.</p>
+<div class="avatar-meta"><label>Кого заменить<select id="avSlot"><option value="0">Игрок (VARG)</option><option value="1">Противник NPC (KRYOS)</option></select></label><label>Имя бойца<input id="avName" maxlength="20" type="text" placeholder="Имя"></label></div>
+<label class="avatar-field">Фото или сохранённый аватар<input id="avFile" type="file"></label>
+<div class="av-grid">
+<div class="av-card"><h3>Фото и суставы</h3>
+<div class="av-toolbar"><button id="avCut">Убрать фон</button><button id="avOriginal">Вернуть фон</button><button id="avUndo">Отменить</button></div>
+<div class="av-ranges"><label class="avatar-field">Чувствительность фона<input id="avTolerance" type="range" min="22" max="125" value="60"></label><label class="avatar-field">Размер кисти<input id="avBrush" type="range" min="5" max="55" value="20"></label></div>
+<div class="av-toolbar"><select aria-label="Инструмент" id="avMode"><option value="joints">Суставы</option><option value="erase">Ластик фона</option><option value="restore">Восстановить</option></select><button id="avAutoPoints">Авто-точки</button></div>
+<div class="av-image-wrap"><div class="av-empty" id="avEmpty">Сначала загрузи фото.<br>Цветные точки можно перетаскивать мышью или пальцем.</div><canvas id="avPhoto" width="1" height="1" hidden aria-label="Фото и точки суставов"></canvas></div>
+<div class="av-point" id="avPointName">Перетащи нужную точку на фото.</div>
+</div>
+<div class="av-card"><h3>Предпросмотр бойца</h3><select id="avPreviewMode" aria-label="Предпросмотр движения"><option value="idle">Боевая стойка</option><option value="walk">Ходьба</option><option value="punch">Удар рукой</option><option value="kick">Удар ногой</option><option value="uppercut">Апперкот</option><option value="sweep">Подсечка</option><option value="block">Блок</option></select>
+<canvas id="avPreview" width="270" height="280" aria-label="Предпросмотр анимации"></canvas>
+<p class="av-note">Используются исходные пиксели фото, без подмены лица и увеличения мышц. Один плоский снимок не показывает скрытые стороны тела; качество зависит от фото и положения точек.</p></div>
+</div>
+<div id="avStatus" class="av-status" role="status" aria-live="polite">Загрузи снимок в полный рост.</div>
+<div class="av-actions"><button id="avApply">Применить · новый бой</button><button id="avExport">Сохранить аватар</button><button id="avDefault">Обычный боец</button></div>
+<p class="av-note">Сохранение создаёт файл JSON с вырезанной фигурой и точками суставов. Его можно загрузить позже. Автоматического сохранения и отправки фото нет. Игровые параметры и размеры хитбоксов остаются прежними.</p>
 </section></div></div>
 <script>(()=>{const C=document.querySelector('#arena'),g=C.getContext('2d'),W=640,H=340,F=280;g.scale(3,3);g.imageSmoothingEnabled=true;g.imageSmoothingQuality="high";const keys={},P=[],fx=[];let player,enemy,mode='ready',round=1,clock=60,wait=0,notice='',tick=0,hitStop=0,renderAlpha=0,sound=false,guideOpen=false,difficulty='normal',ac,last=0,acc=0;const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));const rand=(a,b)=>a+Math.random()*(b-a);const pal=[['#672a24','#a94934','#e08b4d','#d5a17b','#784b39'],['#213d54','#3b7085','#7ab8c3','#d0a88e','#68515a']];const r=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))};function poly(p,c){g.fillStyle=c;g.beginPath();p.forEach(([x,y],i)=>i?g.lineTo(Math.round(x),Math.round(y)):g.moveTo(Math.round(x),Math.round(y)));g.closePath();g.fill()}function ellipse(x,y,rx,ry,c){g.fillStyle=c;g.beginPath();g.ellipse(x,y,rx,ry,0,0,7);g.fill()}function text(t,x,y,s,c='#f7dfad',align='center'){g.font=`bold ${s}px monospace`;g.textAlign=align;g.fillStyle='#120d12';g.fillText(t,x+2,y+2);g.fillStyle=c;g.fillText(t,x,y)}
 function audio(f=120,d=.09){if(!sound)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();let o=ac.createOscillator(),v=ac.createGain();o.type='triangle';o.frequency.setValueAtTime(f,ac.currentTime);o.frequency.exponentialRampToValueAtTime(Math.max(25,f/3),ac.currentTime+d);v.gain.setValueAtTime(.09,ac.currentTime);v.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(v);v.connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
@@ -316,7 +368,7 @@ function ai(){
  enqueue(e,type);brain.nextAttack=tick+Math.floor(rand(l.think[0],l.think[1]))+5;
  return c;
 }
-function finish(){mode='between';wait=150;let win=player.hp>enemy.hp?player:enemy.hp>player.hp?enemy:null;if(win)win.wins++;notice=win?(win.i?'KRYOS':'VARG')+' WINS':'DRAW';audio(500,.24)}
+function finish(){mode='between';wait=150;let win=player.hp>enemy.hp?player:enemy.hp>player.hp?enemy:null;if(win)win.wins++;notice=win?fighterName(win.i)+' WINS':'DRAW';audio(500,.24)}
 function separate(){
  const d=enemy.x-player.x;
  if(Math.abs(d)<34&&Math.abs(enemy.y-player.y)<65){
@@ -344,7 +396,7 @@ function update(){
  }else if(mode==='between'){
    for(const f of [player,enemy]){let air=f.y<F;if(f.a>0&&!--f.a)f.act='idle';f.move=0;updatePhysical(f);updateMotion(f,air,0);}
    if(--wait<=0){
-     if(player.wins>=2||enemy.wins>=2){mode='end';notice=player.wins>=2?'ТЫ ПОБЕДИЛ!':'KRYOS ПОБЕДИЛ';document.querySelector('#start').textContent='НОВЫЙ МАТЧ'}
+     if(player.wins>=2||enemy.wins>=2){mode='end';notice=player.wins>=2?'ТЫ ПОБЕДИЛ!':fighterName(1)+' ПОБЕДИЛ';document.querySelector('#start').textContent='НОВЫЙ МАТЧ'}
      else{round++;reset(false);begin();}
    }
  }
@@ -409,7 +461,527 @@ function drawBattleFrame(ctx,images,frame){
 }
 function drawPose(f,idx){drawBattleFrame(g,stockSheets,stockFrame(f,idx));}
 
+// IRON DUEL 0.9 — local photo cutout + rigid articulated 2D rig.
+// No network service, remote model, face replacement or generative reconstruction.
+const avatarSlots=[null,null];
+const JOINTS=[
+ ['ls','Плечо слева'],['rs','Плечо справа'],['le','Локоть слева'],['re','Локоть справа'],
+ ['lw','Кисть слева'],['rw','Кисть справа'],['lh','Таз слева'],['rh','Таз справа'],
+ ['lk','Колено слева'],['rk','Колено справа'],['la','Щиколотка слева'],['ra','Щиколотка справа'],
+ ['lt','Стопа слева'],['rt','Стопа справа']
+];
+const LIMBS=[
+ ['lU','ls','le'],['lL','le','lw'],['rU','rs','re'],['rL','re','rw'],
+ ['lT','lh','lk'],['lS','lk','la'],['lF','la','lt'],['rT','rh','rk'],['rS','rk','ra'],['rF','ra','rt']
+];
+const AV={
+ slot:0,opened:false,source:null,masked:null,points:null,rig:null,undo:[],mode:'joints',selected:null,
+ pointer:null,last:null,busy:false,token:0,preview:'idle',previewStart:0,name:''
+};
+const $av=id=>document.getElementById(id);
+function fighterName(i){return avatarSlots[i]?.name||(i?'KRYOS':'VARG');}
+function canvasOf(w,h){let c=document.createElement('canvas');c.width=w;c.height=h;return c;}
+function copyCanvas(c){let d=canvasOf(c.width,c.height);d.getContext('2d').drawImage(c,0,0);return d;}
+function point(x,y){return {x,y};}
+function add(a,b){return point(a.x+b.x,a.y+b.y);}
+function sub(a,b){return point(a.x-b.x,a.y-b.y);}
+function mid(a,b){return point((a.x+b.x)/2,(a.y+b.y)/2);}
+function length(a,b){return Math.hypot(a.x-b.x,a.y-b.y);}
+function angle(a,b){return Math.atan2(b.y-a.y,b.x-a.x);}
+const rad=d=>d*Math.PI/180;
+function rotate(p,a){return point(p.x*Math.cos(a)-p.y*Math.sin(a),p.x*Math.sin(a)+p.y*Math.cos(a));}
+function endpoint(p,l,a){return point(p.x+l*Math.cos(a),p.y+l*Math.sin(a));}
+function mix(a,b,t){return a+(b-a)*t;}
+function ease01(t){t=clamp(t,0,1);return t*t*(3-2*t);}
+function alphaBounds(data,w,h){
+ let x0=w,y0=h,x1=-1,y1=-1,count=0;
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(data[(y*w+x)*4+3]>35){x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y);count++;}
+ return x1<0?null:{x:x0,y:y0,w:x1-x0+1,h:y1-y0+1,count};
+}
+function samplePixel(data,w,h,x,y,rs=2){
+ let v=[0,0,0],n=0;
+ for(let yy=Math.max(0,y-rs);yy<=Math.min(h-1,y+rs);yy++)for(let xx=Math.max(0,x-rs);xx<=Math.min(w-1,x+rs);xx++){
+  const k=(yy*w+xx)*4;if(data[k+3]<30)continue;for(let i=0;i<3;i++)v[i]+=data[k+i];n++;
+ }
+ return n?v.map(q=>q/n):[0,0,0];
+}
+function colorDist(a,b){return Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);}
+// Flood-fill only the background connected to the outside of the photograph.
+function cutBackground(source,tolerance=60){
+ const w=source.width,h=source.height,ctx=source.getContext('2d'),im=ctx.getImageData(0,0,w,h),d=im.data;
+ const palette=[[2,2],[w-3,2],[2,h-3],[w-3,h-3]].map(([x,y])=>samplePixel(d,w,h,x,y));
+ const found=palette.map(p=>({p,n:palette.filter(x=>colorDist(x,p)<tolerance*.85).length})).sort((a,b)=>b.n-a.n)[0];
+ // A transparent image needs no color-based cut. Preserve alpha as-is.
+ let transparent=0;for(let i=3;i<d.length;i+=4)if(d[i]<30)transparent++;
+ if(transparent>w*h*.025)return {canvas:copyCanvas(source),removed:0,transparent:true};
+ const base=found.p,colors=palette.filter(x=>colorDist(x,base)<tolerance*.85);
+ if(found.n<2)return {canvas:copyCanvas(source),removed:0,transparent:false,uncertain:true};
+ const seen=new Uint8Array(w*h),queue=new Int32Array(w*h);let head=0,tail=0;
+ function offer(i){
+   if(i<0||i>=w*h||seen[i])return;seen[i]=1;
+   let off=i*4,min=Infinity;for(const c of colors){const r=d[off]-c[0],g=d[off+1]-c[1],b=d[off+2]-c[2];min=Math.min(min,r*r+g*g+b*b);}
+   if(min<=tolerance*tolerance||d[off+3]<30){queue[tail++]=i;}
+ }
+ for(let x=0;x<w;x++){offer(x);offer((h-1)*w+x);}for(let y=0;y<h;y++){offer(y*w);offer(y*w+w-1);}
+ while(head<tail){
+  let i=queue[head++],x=i%w,y=Math.floor(i/w);d[i*4+3]=0;
+  if(x)offer(i-1);if(x<w-1)offer(i+1);if(y)offer(i-w);if(y<h-1)offer(i+w);
+ }
+ const out=canvasOf(w,h);out.getContext('2d').putImageData(im,0,0);
+ return {canvas:out,removed:tail,transparent:false,uncertain:tail<w*h*.035};
+}
+function extractBounds(c){const w=c.width,h=c.height,im=c.getContext('2d').getImageData(0,0,w,h);return alphaBounds(im.data,w,h);}
+function autoJoints(c){
+ const w=c.width,h=c.height,d=c.getContext('2d').getImageData(0,0,w,h).data,b=alphaBounds(d,w,h);
+ if(!b||b.h<40)throw Error('Не удалось выделить фигуру. Проверь фон и фото.');
+ const cy=y=>b.y+b.h*y,cx=b.x+b.w*.5;
+ function rowsAt(frac,side,lo,hi){
+  let xs=[];const y=Math.round(cy(frac));
+  for(let yy=Math.max(0,y-3);yy<=Math.min(h-1,y+3);yy++)for(let x=Math.max(0,Math.floor(lo));x<=Math.min(w-1,Math.ceil(hi));x++){
+   if(d[(yy*w+x)*4+3]>70&&(side===0||(side<0?x<cx:x>=cx)))xs.push(x);
+  }
+  if(!xs.length)return null;xs.sort((a,b)=>a-b);return xs[Math.floor(xs.length*.5)];
+ }
+ // Estimate the body axis using the central run at chest and hip height.
+ function centralRun(frac){
+  const y=clamp(Math.round(cy(frac)),0,h-1);let runs=[],a=-1;
+  for(let x=b.x;x<b.x+b.w;x++){let fg=d[(y*w+x)*4+3]>75;if(fg&&a<0)a=x;if(!fg&&a>=0){runs.push([a,x-1]);a=-1;}}if(a>=0)runs.push([a,b.x+b.w-1]);
+  return runs.sort((p,q)=>Math.abs((p[0]+p[1])/2-cx)-Math.abs((q[0]+q[1])/2-cx))[0];
+ }
+ const chest=centralRun(.39),hips=centralRun(.48);
+ const cc=chest?(chest[0]+chest[1])/2:cx,hc=hips?(hips[0]+hips[1])/2:cx;
+ const sw=clamp(chest?(chest[1]-chest[0])*.40:b.w*.20,b.h*.065,b.h*.16),hw=clamp(hips?(hips[1]-hips[0])*.29:b.w*.15,b.h*.045,b.h*.115);
+ let p={ls:point(cc-sw,cy(.205)),rs:point(cc+sw,cy(.205)),lh:point(hc-hw,cy(.51)),rh:point(hc+hw,cy(.51))};
+ for(const [side,sign] of [['l',-1],['r',1]]){
+  // Visible A-pose arms occupy the outside part of the upper silhouette.
+  const sh=p[side+'s'];let extreme=null;
+  for(let y=Math.round(cy(.24));y<=Math.round(cy(.59));y++)for(let x=b.x;x<b.x+b.w;x++){
+   if(d[(y*w+x)*4+3]>100&&sign*(x-sh.x)>b.h*.025){
+    if(!extreme||sign*x>sign*extreme.x+.5||Math.abs(x-extreme.x)<2&&y>extreme.y)extreme=point(x,y);
+   }
+  }
+  let wrist=extreme?point(extreme.x-sign*b.h*.025,extreme.y-b.h*.015):point(sh.x+sign*b.h*.075,cy(.55));
+  if(wrist.y<cy(.28))wrist.y=cy(.37);
+  if(wrist.y>cy(.61))wrist.y=cy(.57);
+  const el=mid(sh,wrist);el.y+=b.h*.018;
+  p[side+'e']=el;p[side+'w']=wrist;
+  const hip=p[side+'h'];
+  let kneeX=rowsAt(.745,sign,b.x,b.x+b.w),ankleX=rowsAt(.927,sign,b.x,b.x+b.w),toeX=rowsAt(.976,sign,b.x,b.x+b.w);
+  p[side+'k']=point(kneeX??hip.x+sign*b.h*.015,cy(.745));
+  p[side+'a']=point(ankleX??p[side+'k'].x,cy(.927));
+  p[side+'t']=point(toeX??p[side+'a'].x+sign*b.h*.01,cy(.975));
+ }
+ for(const k of Object.keys(p)){p[k].x=clamp(p[k].x,0,w-1);p[k].y=clamp(p[k].y,0,h-1);}
+ return p;
+}
+function distSegmentSquared(x,y,a,b){
+ const dx=b.x-a.x,dy=b.y-a.y,l=dx*dx+dy*dy||1,t=clamp(((x-a.x)*dx+(y-a.y)*dy)/l,0,1);
+ return (x-a.x-t*dx)**2+(y-a.y-t*dy)**2;
+}
+function polygonContains(x,y,poly){
+ let inside=false;
+ for(let i=0,j=poly.length-1;i<poly.length;j=i++){const a=poly[i],b=poly[j];if((a.y>y)!==(b.y>y)&&x<(b.x-a.x)*(y-a.y)/(b.y-a.y)+a.x)inside=!inside;}
+ return inside;
+}
+function lowerBodyVisible(data,w,h,b){
+ // This is a conservative silhouette test, not AI pose detection. Both separated
+ // legs should show somewhere in the lower quarter of a standing photo.
+ let good=0;
+ for(const frac of [.74,.81,.88,.94]){
+  const y=clamp(Math.round(b.y+b.h*frac),0,h-1),runs=[];let start=-1;
+  for(let x=b.x;x<b.x+b.w;x++){
+   const on=data[(y*w+x)*4+3]>55;
+   if(on&&start<0)start=x;
+   if(!on&&start>=0){if(x-start>b.h*.015)runs.push([start,x-1]);start=-1;}
+  }
+  if(start>=0&&b.x+b.w-start>b.h*.015)runs.push([start,b.x+b.w-1]);
+  if(runs.some((v,i)=>i>0&&v[0]-runs[i-1][1]>b.h*.012))good++;
+ }
+ return good>=1;
+}
+function validatePoints(c,p,b){
+ if(!p||JOINTS.some(([k])=>!p[k]||!Number.isFinite(p[k].x)||!Number.isFinite(p[k].y)||p[k].x<0||p[k].x>=c.width||p[k].y<0||p[k].y>=c.height))throw Error('Проверь положение всех точек на фото.');
+ const sh=mid(p.ls,p.rs),hip=mid(p.lh,p.rh);
+ if(hip.y-sh.y<b.h*.16||length(p.ls,p.rs)<b.h*.07||length(p.lh,p.rh)<b.h*.05)throw Error('Проверь плечи и таз: таз должен быть ниже плеч.');
+ for(const [id,a,z] of LIMBS){const l=length(p[a],p[z]);if(l<b.h*(id.endsWith('F')?.012:.035)||l>b.h*.48)throw Error('Суставы расположены слишком близко или далеко. Исправь отмеченные точки.');}
+ for(const side of ['l','r'])if(p[side+'k'].y<p[side+'h'].y+b.h*.07||p[side+'a'].y<p[side+'k'].y+b.h*.06||p[side+'t'].y<p[side+'a'].y-5)throw Error('Проверь колени, щиколотки и стопы.');
+}
+// Pixels are assigned to their nearest real bone, except the protected body/head region.
+// Small seam overlap uses original pixels, never a generic body or a scaled limb.
+function createPhotoRig(c,p){
+ const w=c.width,h=c.height,im=c.getContext('2d').getImageData(0,0,w,h),data=im.data,b=alphaBounds(data,w,h);
+ if(!b||b.h<65||b.w<26)throw Error('Нужна видимая фигура человека в полный рост.');
+ validatePoints(c,p,b);
+ if(b.count>w*h*.94)throw Error('Фото ещё непрозрачное. Удали фон или используй PNG без фона.');
+ if(!lowerBodyVisible(data,w,h,b))throw Error('Не видны две раздельные ноги. Загрузи фото в полный рост с ногами немного в стороны и убери фон.');
+ const sourceP=JSON.parse(JSON.stringify(p)),sh=mid(p.ls,p.rs),hip=mid(p.lh,p.rh);
+ const torso=[point(p.ls.x-b.h*.022,p.ls.y-b.h*.018),point(p.rs.x+b.h*.022,p.rs.y-b.h*.018),
+  point(p.rh.x+b.h*.035,p.rh.y+b.h*.047),point(hpX(p),hip.y+b.h*.06),point(p.lh.x-b.h*.035,p.lh.y+b.h*.047)];
+ function hpX(p){return (p.lh.x+p.rh.x)/2;}
+ const segments=LIMBS.map(([id,a,z])=>({id,a:p[a],b:p[z]}));
+ const bodyShoulder=length(p.ls,p.rs),bodyHip=length(p.lh,p.rh);
+ function bodyRegion(x,y){
+  if(y<sh.y-b.h*.025)return Math.abs(x-sh.x)<b.h*.19;
+  if(y>hip.y+b.h*.053)return false;
+  const t=clamp((y-sh.y)/(hip.y-sh.y||1),0,1),center=mix(sh.x,hip.x,t);
+  const half=mix(bodyShoulder*.50+b.h*.015,bodyHip*.53+b.h*.043,t);
+  return polygonContains(x,y,torso)||Math.abs(x-center)<=half;
+ }
+ const owner=new Uint8Array(w*h);owner.fill(255);
+ const boxes=Array.from({length:11},()=>[w,h,-1,-1]);
+ for(let y=b.y;y<b.y+b.h;y++)for(let x=b.x;x<b.x+b.w;x++){
+  const i=y*w+x;if(data[i*4+3]<8)continue;
+  let part=0;
+  // Head, neck and torso form one original cutout.
+  if(!bodyRegion(x,y)){
+   let best=Infinity;
+   for(let j=0;j<segments.length;j++){
+    const q=segments[j],ds=distSegmentSquared(x,y,q.a,q.b);
+    if(ds<best){best=ds;part=j+1;}
+   }
+   const db=distSegmentSquared(x,y,sh,hip);
+   // Shoulder line and pelvis stay intact, but arms outside the torso do not.
+   if(y<hip.y+b.h*.035&&db<best*.95&&Math.abs(x-mix(sh.x,hip.x,clamp((y-sh.y)/(hip.y-sh.y||1),0,1)))<length(p.ls,p.rs)*.61)part=0;
+  }
+  owner[i]=part;const q=boxes[part];q[0]=Math.min(q[0],x);q[1]=Math.min(q[1],y);q[2]=Math.max(q[2],x);q[3]=Math.max(q[3],y);
+ }
+ const parts={};
+ const neighbors=[['ls','rs','lh','rh'],...LIMBS.map(([,a,z])=>[a,z])];
+ function jointRadius(k){
+  if(k.endsWith('s'))return Math.max(4,b.h*.034);
+  if(k.endsWith('h'))return Math.max(5,b.h*.038);
+  if(k.endsWith('e')||k.endsWith('k'))return Math.max(4,b.h*.025);
+  if(k.endsWith('a'))return Math.max(3,b.h*.018);
+  return Math.max(2,b.h*.012);
+ }
+ for(let j=0;j<boxes.length;j++){
+  const box=boxes[j];if(box[2]<box[0])throw Error('Одна из частей тела не видна. Исправь фото или положение суставов.');
+  const jointPatches=neighbors[j].map(k=>({p:p[k],r:jointRadius(k),related:neighbors.map((list,i)=>list.includes(k)?i:-1).filter(i=>i>=0)}));
+  let x0=box[0]-2,y0=box[1]-2,x1=box[2]+2,y1=box[3]+2;
+  for(const a of jointPatches){x0=Math.min(x0,Math.floor(a.p.x-a.r));y0=Math.min(y0,Math.floor(a.p.y-a.r));x1=Math.max(x1,Math.ceil(a.p.x+a.r));y1=Math.max(y1,Math.ceil(a.p.y+a.r));}
+  x0=Math.max(0,x0);y0=Math.max(0,y0);x1=Math.min(w-1,x1);y1=Math.min(h-1,y1);
+  const c2=canvasOf(x1-x0+1,y1-y0+1),ctx=c2.getContext('2d'),out=ctx.createImageData(c2.width,c2.height),mask=new Uint8Array(c2.width*c2.height);
+  let count=0;
+  for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){
+   const i=y*w+x;if(data[4*i+3]<8)continue;
+   let take=owner[i]===j;
+   if(!take){for(const a of jointPatches){if(a.related.includes(owner[i])&&((x-a.p.x)**2+(y-a.p.y)**2)<=a.r*a.r){take=true;break;}}}
+   if(take){const k=(y-y0)*c2.width+x-x0;mask[k]=1;out.data[k*4]=data[4*i];out.data[k*4+1]=data[4*i+1];out.data[k*4+2]=data[4*i+2];out.data[k*4+3]=data[4*i+3];if(owner[i]===j)count++;}
+  }
+  if(count<12)throw Error('Часть тела выделена слишком слабо. Подвинь точки.');
+  // Remove disconnected slivers caused by an inaccurate cut. The main connected limb remains.
+  const queue=new Int32Array(mask.length),visited=new Uint8Array(mask.length);let best=[];
+  for(let i=0;i<mask.length;i++)if(mask[i]&&!visited[i]){
+   let a=0,z=1;queue[0]=i;visited[i]=1;
+   while(a<z){const u=queue[a++],xx=u%c2.width,yy=(u/c2.width)|0;for(const [ok,v] of [[xx>0,u-1],[xx<c2.width-1,u+1],[yy>0,u-c2.width],[yy<c2.height-1,u+c2.width]])if(ok&&mask[v]&&!visited[v]){visited[v]=1;queue[z++]=v;}}
+   if(z>best.length)best=Array.from(queue.subarray(0,z));
+  }
+  if(best.length){mask.fill(0);for(const n of best)mask[n]=1;for(let i=0;i<mask.length;i++)if(!mask[i])out.data[i*4+3]=0;}
+  ctx.putImageData(out,0,0);parts[j===0?'body':LIMBS[j-1][0]]={image:c2,x:x0,y:y0};
+ }
+ const lens={};for(const [id,a,z] of LIMBS)lens[id]=length(p[a],p[z]);
+ return {parts,p:sourceP,bounds:b,hip,shoulder:sh,lens,sourceAngle:angle(hip,sh)};
+}
+// Two-bone inverse kinematics. Both measured bone lengths stay constant.
+function ik(origin,target,a,b,bend){
+ const dx=target.x-origin.x,dy=target.y-origin.y,d=Math.hypot(dx,dy)||.00001;
+ const distance=clamp(d,Math.abs(a-b)+.02,a+b-.02),ang=Math.atan2(dy,dx);
+ const shoulder=ang+bend*Math.acos(clamp((a*a+distance*distance-b*b)/(2*a*distance),-1,1));
+ const elbow=endpoint(origin,a,shoulder),end=endpoint(origin,distance,ang);
+ return [elbow,end];
+}
+function rigPose(rig,f){
+ const p=rig.p,L=rig.lens,scale=(f.i?132:122)/rig.bounds.h;
+ const dl=id=>L[id]*scale;
+ const phase=f.a?f.dur-f.a:0,act=f.a?f.act:'idle',m=MOVES[act];
+ // A smooth anticipation / impact / recovery envelope in the same 60 Hz simulation.
+ let power=0;
+ if(m)power=phase<=m.contact?ease01(phase/m.contact):ease01((m.dur-phase)/(m.dur-m.contact));
+ const recoil=f.recoil>0&&!f.guard?clamp(f.recoil/Math.max(1,f.recoilMax),0,1):0;
+ const duck=(f.crouch?1:0)*.7+clamp(f.duck/6,0,1)*.3;
+ const sweep=act==='sweep'?power:0;
+ const air=f.y<F?1:0;
+ const walk=f.move&&!f.a&&f.y===F?Math.sin((f.walk||0)*Math.PI/4)*(f.walkDir===f.face?1:-1):0;
+ const stance=clamp(length(p.lh,p.rh)*scale*.78+7,10,23);
+ const footH=(Math.max(dl('lF'),dl('rF'))*.90)+2;
+ const maxLeg=Math.min(dl('lT')+dl('lS'),dl('rT')+dl('rS'));
+ let pelvisY=-footH-maxLeg*.90+duck*maxLeg*.30+sweep*maxLeg*.32;
+ if(air)pelvisY=-footH-maxLeg*.78;
+ let lean=rad(2+walk*2+power*(act==='kick'||act==='airkick'?-10:act==='sweep'?-8:act==='punch'?7:act==='uppercut'?5:act==='grab'?8:2)-recoil*15);
+ const bodyAngle=-Math.PI/2-rig.sourceAngle+lean;
+ const root=point((act==='punch'||act==='grab'||act==='uppercut'?power*3:0)-recoil*2,pelvisY);
+ const bodyPoint=q=>add(root,rotate(point((q.x-rig.hip.x)*scale,(q.y-rig.hip.y)*scale),bodyAngle));
+ const T={};for(const k of ['ls','rs','lh','rh'])T[k]=bodyPoint(p[k]);
+ const guard=f.guard||f.guardPose>2&&!f.a;
+ for(const side of ['l','r']){
+  const front=side==='r',s=T[side+'s'];
+  let u=front?65:76,v=front?-54:-66;
+  if(guard){u=front?25:55;v=front?-86:-85;}
+  if(act==='punch'&&front){u=mix(u,-8,power);v=mix(v,-3,power);}
+  if(act==='kick'||act==='airkick'||act==='sweep'){u=mix(u,front?50:105,power*.65);v=mix(v,front?-80:-38,power*.65);}
+  if(act==='uppercut'&&front){u=mix(u,-38,power);v=mix(v,-72,power);}
+  if(act==='grab'){u=mix(u,front?5:-9,power);v=mix(v,front?-5:2,power);}
+  if(act==='special'){u=mix(u,front?-5:14,power);v=mix(v,front?0:-14,power);}
+  u+=recoil*(front?40:32);v+=recoil*(front?60:40);
+  if(!f.a&&!guard){u+=(front?1:-1)*walk*6;v+=(front?-1:1)*walk*5;}
+  T[side+'e']=endpoint(s,dl(side+'U'),rad(u));T[side+'w']=endpoint(T[side+'e'],dl(side+'L'),rad(v));
+  const hip=T[side+'h'];
+  let footX=(front?stance:-stance)+(front?walk:-walk)*8;
+  let footY=-footH-(front?Math.max(0,walk):Math.max(0,-walk))*5;
+  if(air){footX=front?stance+4:-stance*.5;footY-=front?12:7;}
+  if(f.land>0)footY-=0;
+  let ankle=point(footX,footY);
+  let footAngle=front?70:82;
+  if(front&&(act==='kick'||act==='airkick'||act==='sweep')){
+   const leg=dl(side+'T')+dl(side+'S'),lift=act==='sweep'?Math.max(2,footH*.25):act==='airkick'?leg*.18:leg*.26;
+   const hit=point(hip.x+leg*.96,act==='sweep'?Math.min(-footH,hip.y+leg*.18):hip.y-lift);
+   ankle=point(mix(ankle.x,hit.x,power),mix(ankle.y,hit.y,power));footAngle=mix(footAngle,act==='sweep'?10:-20,power);
+  }
+  const [knee,end]=ik(hip,ankle,dl(side+'T'),dl(side+'S'),-1);
+  T[side+'k']=knee;T[side+'a']=end;T[side+'t']=endpoint(end,dl(side+'F'),rad(footAngle));
+ }
+ return {T,scale,bodyAngle,root};
+}
+function drawRigPart(ctx,part,sourceAt,targetAt,a,scale){
+ ctx.save();ctx.translate(targetAt.x,targetAt.y);ctx.rotate(a);ctx.scale(scale,scale);
+ ctx.drawImage(part.image,part.x-sourceAt.x,part.y-sourceAt.y);ctx.restore();
+}
+function renderPhotoRig(ctx,rig,f){
+ const pose=rigPose(rig,f),T=pose.T,p=rig.p;
+ const one=id=>{
+  const q=LIMBS.find(x=>x[0]===id);if(!q)return;const [,a,b]=q;
+  drawRigPart(ctx,rig.parts[id],p[a],T[a],angle(T[a],T[b])-angle(p[a],p[b]),pose.scale);
+ };
+ // Far side first, followed by body and the near side; body/head remain unchanged.
+ for(const id of ['lF','lS','lT','lU','rF','rS','rT'])one(id);
+ drawRigPart(ctx,rig.parts.body,rig.hip,pose.root,pose.bodyAngle,pose.scale);
+ for(const id of ['lL','rU','rL'])one(id);
+}
+function customSprite(f,rig){
+ const x=smooth(f.px,f.x,renderAlpha),y=smooth(f.py,f.y,renderAlpha);
+ const shadow=clamp(1-(F-y)/160,.4,1),fall=f.hp<=0?ease01((f.ko-1)/26):0;
+ ellipse(x-f.face*46*fall,F+3,(28+30*fall)*shadow,5*shadow,'#100d17aa');
+ g.save();g.translate(x,y);g.scale(f.face,1);
+ if(f.hp<=0){g.translate(0,-28*fall);g.rotate(-Math.PI/2*fall);}
+ else if(f.fall>0){const t=ease01(f.fall>16?(24-f.fall)/8:f.fall/16);g.translate(0,-12*t);g.rotate(-.8*t);}
+ if(f.flash>0)g.filter='brightness(1.13)';
+ renderPhotoRig(g,rig,f);
+ g.filter='none';
+ if(f.act==='special'&&f.a){let e=f.dur-f.a,z=Math.sin(Math.PI*e/f.dur),gr=g.createRadialGradient(37,-87,1,37,-87,17*z+2);gr.addColorStop(0,f.i?'#d9fbff':'#fff0c3');gr.addColorStop(1,'#ffffff00');g.fillStyle=gr;g.fillRect(15,-109,44,44);}
+ g.restore();
+}
+function setAvatarStatus(message,error=false){
+ const el=$av('avStatus');el.textContent=message;el.dataset.error=error?'1':'0';
+}
+function syncAvatarButtons(){
+ const has=!!AV.masked,ok=has&&!!AV.rig&&!AV.busy;
+ for(const id of ['avCut','avOriginal','avAutoPoints','avMode','avBrush','avTolerance','avPreviewMode'])$av(id).disabled=!has||AV.busy;
+ $av('avUndo').disabled=!AV.undo.length||AV.busy;
+ $av('avApply').disabled=!ok;$av('avExport').disabled=!ok;
+ $av('avPhoto').hidden=!has;$av('avEmpty').hidden=has;
+}
+function resetEditorData(){
+ AV.source=null;AV.masked=null;AV.points=null;AV.rig=null;AV.undo=[];AV.selected=null;AV.pointer=null;AV.last=null;AV.busy=false;AV.token++;
+ $av('avFile').value='';$av('avName').value=fighterName(AV.slot);$av('avMode').value='joints';AV.mode='joints';$av('avPointName').textContent='Перетащи нужную точку на фото.';
+ const c=$av('avPhoto');c.width=1;c.height=1;
+}
+function loadSlot(slot){
+ AV.slot=slot;$av('avSlot').value=String(slot);resetEditorData();
+ const v=avatarSlots[slot];
+ if(v){
+  AV.source=copyCanvas(v.source);AV.masked=copyCanvas(v.masked);AV.points=JSON.parse(JSON.stringify(v.points));AV.rig=v.rig;$av('avName').value=v.name;
+  setAvatarStatus('Этот аватар уже выбран. Можно изменить его или загрузить другое фото.');
+  drawEditorPhoto();drawAvatarPreview();
+ }else {setAvatarStatus('Загрузи снимок в полный рост. Лучше стоять прямо, руки немного в стороны, ноги раздельно, фон однотонный.');drawAvatarPreview();}
+ syncAvatarButtons();
+}
+function openAvatar(){
+ if(AV.opened)return;
+ if(guideOpen)closeGuide();
+ AV.opened=true;guideOpen=true;clearInputs();$av('avatarEditor').hidden=false;
+ $av('avPanel').scrollTop=0;AV.previewStart=0;loadSlot(0);$av('avClose').focus();
+}
+function closeAvatar(){
+ if(!AV.opened)return;
+ AV.opened=false;AV.token++;AV.busy=false;AV.pointer=null;guideOpen=false;
+ $av('avatarEditor').hidden=true;clearInputs();C.focus({preventScroll:true});
+}
+function captureUndo(){
+ if(!AV.masked)return;
+ AV.undo.push({pixels:AV.masked.getContext('2d').getImageData(0,0,AV.masked.width,AV.masked.height),points:AV.points?JSON.parse(JSON.stringify(AV.points)):null});
+ if(AV.undo.length>6)AV.undo.shift();
+ syncAvatarButtons();
+}
+function restoreUndo(){
+ const u=AV.undo.pop();if(!u)return;
+ AV.masked.getContext('2d').putImageData(u.pixels,0,0);AV.points=u.points;
+ refreshRig();drawEditorPhoto();syncAvatarButtons();
+}
+function refreshRig(){
+ AV.rig=null;
+ if(!AV.masked||!AV.points){syncAvatarButtons();return;}
+ try{
+  AV.rig=createPhotoRig(AV.masked,AV.points);
+  const b=AV.rig.bounds,coverage=b.count/(AV.masked.width*AV.masked.height);
+  setAvatarStatus(coverage>.75?'Аватар собран, но фон может остаться. Проверь предпросмотр, при необходимости очисти края.':'Аватар собран. Проверь движения. Если суставы сгибаются неверно, поправь точки на фото.');
+ }catch(e){setAvatarStatus(e.message||'Не удалось собрать аватар.',true);}
+ syncAvatarButtons();drawAvatarPreview();
+}
+function drawEditorPhoto(){
+ if(!AV.masked)return;
+ const c=$av('avPhoto'),w=AV.masked.width,h=AV.masked.height;
+ if(c.width!==w||c.height!==h){c.width=w;c.height=h;}
+ const k=c.getContext('2d');k.clearRect(0,0,w,h);k.drawImage(AV.masked,0,0);
+ if(!AV.points||AV.mode!=='joints')return;
+ const p=AV.points,sz=Math.max(4,h*.012);
+ k.save();k.lineWidth=Math.max(1.6,h*.003);k.strokeStyle='#ffcb6d';k.globalAlpha=.92;k.beginPath();
+ for(const [,a,b] of LIMBS){k.moveTo(p[a].x,p[a].y);k.lineTo(p[b].x,p[b].y);}
+ for(const [a,b] of [['ls','rs'],['lh','rh'],['ls','lh'],['rs','rh']]){k.moveTo(p[a].x,p[a].y);k.lineTo(p[b].x,p[b].y);}
+ k.stroke();k.globalAlpha=1;
+ for(const [name,label] of JOINTS){
+  const q=p[name];k.beginPath();k.arc(q.x,q.y,name===AV.selected?sz*1.35:sz,0,Math.PI*2);k.fillStyle=name===AV.selected?'#ffe9ae':name[0]==='l'?'#ffbf69':'#76d7f0';k.fill();k.lineWidth=Math.max(1,h*.002);k.strokeStyle='#211a24';k.stroke();
+ }
+ k.restore();
+}
+function drawAvatarPreview(now=0){
+ if(!AV.opened)return;
+ const c=$av('avPreview'),ctx=c.getContext('2d'),w=c.width,h=c.height;
+ ctx.clearRect(0,0,w,h);
+ ctx.fillStyle='#17151d';ctx.fillRect(0,0,w,h);
+ ctx.fillStyle='#292530';ctx.fillRect(0,h-42,w,42);
+ ctx.strokeStyle='#817160';ctx.beginPath();ctx.moveTo(0,h-42);ctx.lineTo(w,h-42);ctx.stroke();
+ if(!AV.rig){
+  ctx.fillStyle='#a89d95';ctx.font='13px system-ui';ctx.textAlign='center';ctx.fillText('Предпросмотр бойца',w/2,h/2);return;
+ }
+ if(!AV.previewStart)AV.previewStart=now||performance.now();
+ const mode=AV.preview,el=Math.max(0,Math.floor(((now||performance.now())-AV.previewStart)/1000*60))%70;
+ const f={i:AV.slot,face:1,y:F,a:0,dur:0,act:'idle',recoil:0,recoilMax:1,guard:false,guardPose:0,duck:0,crouch:false,move:0,walk:0,walkDir:1,land:0};
+ if(MOVES[mode]&&el<MOVES[mode].dur){f.act=mode;f.dur=MOVES[mode].dur;f.a=f.dur-el;}
+ if(mode==='block')f.guard=true;
+ if(mode==='walk'){f.move=1;f.walk=el/3%8;}
+ const z=Math.min(w/165,(h-45)/142);
+ ctx.save();ctx.translate(w*.44,h-42);ctx.scale(z,z);ctx.fillStyle='#0007';ctx.beginPath();ctx.ellipse(0,3,28,5,0,0,Math.PI*2);ctx.fill();
+ renderPhotoRig(ctx,AV.rig,f);ctx.restore();
+}
+function photoPoint(e){
+ const c=$av('avPhoto'),r=c.getBoundingClientRect();
+ return point(clamp((e.clientX-r.left)*c.width/Math.max(1,r.width),0,c.width-1),clamp((e.clientY-r.top)*c.height/Math.max(1,r.height),0,c.height-1));
+}
+function brushAt(q){
+ const c=AV.masked,ctx=c.getContext('2d'),r=Math.max(3,Number($av('avBrush').value||20)*Math.max(c.width,c.height)/420);
+ const from=AV.last||q,d=length(from,q),n=Math.max(1,Math.ceil(d/Math.max(1,r*.35)));
+ for(let j=0;j<=n;j++){
+  const x=mix(from.x,q.x,j/n),y=mix(from.y,q.y,j/n);
+  ctx.save();ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);
+  if(AV.mode==='erase'){ctx.globalCompositeOperation='destination-out';ctx.fill();}
+  else{ctx.clip();ctx.clearRect(x-r-1,y-r-1,r*2+2,r*2+2);ctx.drawImage(AV.source,0,0);}
+  ctx.restore();
+ }
+ AV.last=q;
+}
+function avPointerDown(e){
+ if(!AV.masked||AV.busy||AV.pointer!==null)return;e.preventDefault();
+ const q=photoPoint(e);
+ if(AV.mode==='joints'){
+  if(!AV.points)return;
+  const near=JOINTS.map(([id,label])=>({id,label,d:length(AV.points[id],q)})).sort((a,b)=>a.d-b.d)[0];
+  const r=$av('avPhoto').getBoundingClientRect(),th=Math.max(AV.masked.height*.05,24*AV.masked.height/Math.max(1,r.height));
+  if(near.d>th){$av('avPointName').textContent='Выбери цветную точку рядом с суставом.';return;}
+  AV.selected=near.id;$av('avPointName').textContent=near.label+' (как видно на фото)';
+ }
+ captureUndo();AV.pointer=e.pointerId;AV.last=q;
+ try{$av('avPhoto').setPointerCapture(e.pointerId)}catch(_){}
+ if(AV.mode!=='joints')brushAt(q);
+ drawEditorPhoto();
+}
+function avPointerMove(e){
+ if(AV.pointer!==e.pointerId||!AV.masked)return;e.preventDefault();const q=photoPoint(e);
+ if(AV.mode==='joints'&&AV.selected)AV.points[AV.selected]=q;else brushAt(q);drawEditorPhoto();
+}
+function avPointerEnd(e){
+ if(AV.pointer!==e.pointerId)return;AV.pointer=null;AV.last=null;refreshRig();drawEditorPhoto();
+}
+function inferPoints(){
+ if(!AV.masked)return;
+ try{AV.points=autoJoints(AV.masked);refreshRig();}catch(e){AV.points=null;AV.rig=null;setAvatarStatus(e.message,true);syncAvatarButtons();}
+ drawEditorPhoto();
+}
+function applyCut(){
+ if(!AV.source||AV.busy)return;captureUndo();
+ const result=cutBackground(AV.source,Number($av('avTolerance').value)||60);
+ AV.masked=result.canvas;inferPoints();
+ if(result.uncertain)setAvatarStatus('Автоматическое удаление не справилось с фоном. Используй ластик или PNG без фона.',true);
+ if(result.transparent&&AV.rig)setAvatarStatus('PNG уже имеет прозрачный фон. Проверь суставы и движения.');
+}
+function sourceFromImage(im){
+ const ratio=Math.min(1,760/Math.max(im.width,im.height)),w=Math.max(1,Math.round(im.width*ratio)),h=Math.max(1,Math.round(im.height*ratio));
+ const c=canvasOf(w,h);c.getContext('2d').drawImage(im,0,0,w,h);return c;
+}
+function decodeImage(url){
+ return new Promise((resolve,reject)=>{let im=new Image();im.onload=()=>resolve(im);im.onerror=()=>reject(Error('Не удалось открыть изображение. Используй JPG, PNG или WebP.'));im.src=url;});
+}
+async function loadAvatarFile(file){
+ if(!file||!AV.opened)return;
+ if(file.size>20*1024*1024){setAvatarStatus('Файл больше 20 МБ. Уменьши его размер.',true);return;}
+ const token=++AV.token;AV.busy=true;AV.rig=null;syncAvatarButtons();setAvatarStatus('Обработка изображения…');
+ try{
+  let im,saved=null;
+  if(/\.(json|iron-avatar)$/i.test(file.name)||file.type==='application/json'){
+   saved=JSON.parse(await file.text());
+   if(saved?.format!=='IRON-DUEL-AVATAR'||saved.version!==1||typeof saved.image!=='string'||!/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(saved.image))throw Error('Это не файл аватара IRON DUEL.');
+   im=await decodeImage(saved.image);
+  }else{
+   if(!/^image\//i.test(file.type)&&! /\.(png|jpe?g|webp)$/i.test(file.name))throw Error('Выбери JPG, PNG, WebP или сохранённый аватар.');
+   const kind=/\.jpe?g$/i.test(file.name)?'image/jpeg':/\.png$/i.test(file.name)?'image/png':/\.webp$/i.test(file.name)?'image/webp':file.type;
+   const url=URL.createObjectURL(file.slice(0,file.size,kind));try{im=await decodeImage(url);}finally{URL.revokeObjectURL(url);}
+  }
+  if(!AV.opened||token!==AV.token)return;
+  if(im.width<60||im.height<100)throw Error('Снимок слишком маленький. Лучше фото в полный рост не менее 300 пикселей.');
+  AV.source=sourceFromImage(im);AV.undo=[];AV.selected=null;
+  if(saved){
+   AV.masked=copyCanvas(AV.source);AV.points=saved.points;
+   $av('avName').value=String(saved.name||'БОЕЦ').slice(0,20);
+   refreshRig();
+  }else{
+   const result=cutBackground(AV.source,Number($av('avTolerance').value)||60);
+   AV.masked=result.canvas;inferPoints();
+   if(result.uncertain)setAvatarStatus('Фон неоднородный. Используй ластик или фото с однотонным/прозрачным фоном.',true);
+  }
+  AV.mode='joints';$av('avMode').value='joints';drawEditorPhoto();
+ }catch(e){if(token===AV.token){setAvatarStatus(e.message||'Ошибка загрузки.',true);AV.rig=null;}}
+ finally{if(token===AV.token){AV.busy=false;syncAvatarButtons();drawAvatarPreview();}}
+}
+function currentAvatarName(){return ($av('avName').value.trim().replace(/\s+/g,' ').slice(0,20)||('БОЕЦ '+(AV.slot+1))).toUpperCase();}
+function applyAvatar(){
+ if(!AV.rig||AV.busy)return;
+ avatarSlots[AV.slot]={name:currentAvatarName(),rig:AV.rig,source:copyCanvas(AV.source),masked:copyCanvas(AV.masked),points:JSON.parse(JSON.stringify(AV.points))};
+ closeAvatar();reset();
+}
+function exportAvatar(){
+ if(!AV.rig||AV.busy)return;
+ const obj={format:'IRON-DUEL-AVATAR',version:1,name:currentAvatarName(),image:AV.masked.toDataURL('image/png'),points:AV.points};
+ const blob=new Blob([JSON.stringify(obj)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='IRON_DUEL_AVATAR.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
+ setAvatarStatus('Файл аватара подготовлен для скачивания. Его можно загрузить в редактор позже.');
+}
+function initAvatarEditor(){
+ $av('avatarOpen').onclick=openAvatar;$av('avClose').onclick=closeAvatar;
+ $av('avSlot').addEventListener('change',()=>loadSlot(Number($av('avSlot').value)||0));
+ $av('avFile').addEventListener('change',()=>{const f=$av('avFile').files?.[0];if(f)loadAvatarFile(f);});
+ $av('avCut').onclick=applyCut;
+ $av('avOriginal').onclick=()=>{if(!AV.source)return;captureUndo();AV.masked=copyCanvas(AV.source);inferPoints();};
+ $av('avAutoPoints').onclick=()=>{if(!AV.masked)return;captureUndo();inferPoints();};
+ $av('avUndo').onclick=restoreUndo;
+ $av('avMode').addEventListener('change',()=>{AV.mode=$av('avMode').value;AV.selected=null;drawEditorPhoto();$av('avPointName').textContent=AV.mode==='erase'?'Пальцем или мышью стирай лишний фон.':AV.mode==='restore'?'Восстанавливай случайно стёртые участки.':'Перетащи нужную точку на фото.';});
+ $av('avPreviewMode').addEventListener('change',()=>{AV.preview=$av('avPreviewMode').value;AV.previewStart=0;drawAvatarPreview();});
+ $av('avApply').onclick=applyAvatar;$av('avExport').onclick=exportAvatar;
+ $av('avDefault').onclick=()=>{avatarSlots[AV.slot]=null;loadSlot(AV.slot);closeAvatar();reset();};
+ const c=$av('avPhoto');c.addEventListener('pointerdown',avPointerDown);c.addEventListener('pointermove',avPointerMove);
+ for(const event of ['pointerup','pointercancel','lostpointercapture'])c.addEventListener(event,avPointerEnd);
+}
+
 function sprite(f){
+ if(avatarSlots[f.i]){customSprite(f,avatarSlots[f.i].rig);return;}
  if(!stockSheets[stockFrame(f,frameIndex(f))[0]].naturalWidth){legacySprite(f);return;}
  const x=smooth(f.px,f.x,renderAlpha),y=smooth(f.py,f.y,renderAlpha),idx=frameIndex(f);
  const air=F-y, shadow=clamp(1-air/160,.4,1);
@@ -436,12 +1008,12 @@ function sprite(f){
  g.restore();
 }
 function drawArena(){if(!arenaArt.complete||!arenaArt.naturalWidth){g.drawImage(bg,0,0);return;}g.drawImage(arenaArt,0,0,W,H);for(const [x,y,z] of [[53,146,34],[242,163,13],[402,164,13],[584,145,35]]){let a=.08+.035*Math.sin(tick*.16+x);let gr=g.createRadialGradient(x,y,1,x,y,z);gr.addColorStop(0,'rgba(255,154,40,'+a+')');gr.addColorStop(1,'rgba(255,100,20,0)');g.fillStyle=gr;g.fillRect(x-z,y-z,z*2,z*2);}}
-function draw(){drawArena();sprite(player);sprite(enemy);for(const q of P){ellipse(q.x-q.d*7,q.y,19,9,q.owner?'#4bb3d888':'#f57b3288');ellipse(q.x,q.y,11,7,q.owner?'#b6f4ff':'#ffe1a0')}for(const p of fx)r(p.x,p.y,3,3,p.c);for(let i=0;i<2;i++){let f=i?enemy:player,x=i?380:20;r(x-2,15,244,21,'#b18b57');r(x,17,240,17,'#381a22');let n=240*f.hp/100;r(i?x+240-n:x,17,n,17,f.hp<25?'#ca4a39':'#a7b75b');r(i?x+240-n:x,17,n,3,'#dbe49a');text(i?'KRYOS':'VARG',i?620:20,49,15,'#eddfc7',i?'right':'left');r(x,55,240,5,'#252a34');let en=240*f.energy/100;r(i?x+240-en:x,55,en,5,i?'#62c6dc':'#dfa65c');for(let j=0;j<2;j++)ellipse(i?614-j*14:26+j*14,69,4,4,j<f.wins?'#f5c16d':'#514858')}text(String(Math.ceil(clock)).padStart(2,'0'),320,37,32);text('ROUND '+round,320,55,10);if(mode==='fight'){for(const f of [player,enemy]){
+function draw(){drawArena();sprite(player);sprite(enemy);for(const q of P){ellipse(q.x-q.d*7,q.y,19,9,q.owner?'#4bb3d888':'#f57b3288');ellipse(q.x,q.y,11,7,q.owner?'#b6f4ff':'#ffe1a0')}for(const p of fx)r(p.x,p.y,3,3,p.c);for(let i=0;i<2;i++){let f=i?enemy:player,x=i?380:20;r(x-2,15,244,21,'#b18b57');r(x,17,240,17,'#381a22');let n=240*f.hp/100;r(i?x+240-n:x,17,n,17,f.hp<25?'#ca4a39':'#a7b75b');r(i?x+240-n:x,17,n,3,'#dbe49a');text(fighterName(i),i?620:20,49,15,'#eddfc7',i?'right':'left');r(x,55,240,5,'#252a34');let en=240*f.energy/100;r(i?x+240-en:x,55,en,5,i?'#62c6dc':'#dfa65c');for(let j=0;j<2;j++)ellipse(i?614-j*14:26+j*14,69,4,4,j<f.wins?'#f5c16d':'#514858')}text(String(Math.ceil(clock)).padStart(2,'0'),320,37,32);text('ROUND '+round,320,55,10);if(mode==='fight'){for(const f of [player,enemy]){
  const x=f.i?615:25,align=f.i?'right':'left';
  if(f.comboUntil>=tick&&f.comboName){text(f.comboName==='КОНТРАТАКА'?f.comboName:'КОМБО: '+f.comboName,x,91,13,'#f5c46f',align);}
  else if(f.chain>1&&f.chainUntil>=tick){text('СЕРИЯ ×'+f.chain,x,91,13,'#f5c46f',align);}
  else if(f.counterUntil>=tick&&f.counterUntil>0){text('ОКНО: КУЛАК',x,91,11,'#b1d7ed',align);}
- }}if(mode!=='fight'&&(mode!=='between'||wait<=120)){r(0,108,W,104,'#100d16b8');text(mode==='ready'?'IRON DUEL':notice,320,152,mode==='ready'?32:27,'#f1bd73');text(mode==='ready'?'VARG  VS  KRYOS':mode==='end'?'НАЖМИ НОВЫЙ МАТЧ':'Следующий раунд…',320,178,14);if(mode==='ready')text('НАЖМИ «НАЧАТЬ БОЙ»',320,198,12,'#e9d9bf')} }
+ }}if(mode!=='fight'&&(mode!=='between'||wait<=120)){r(0,108,W,104,'#100d16b8');text(mode==='ready'?'IRON DUEL':notice,320,152,mode==='ready'?32:27,'#f1bd73');text(mode==='ready'?fighterName(0)+'  VS  '+fighterName(1):mode==='end'?'НАЖМИ НОВЫЙ МАТЧ':'Следующий раунд…',320,178,14);if(mode==='ready')text('НАЖМИ «НАЧАТЬ БОЙ»',320,198,12,'#e9d9bf')} }
 const map={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'jump',ArrowDown:'down',KeyA:'left',KeyD:'right',KeyW:'jump',KeyS:'down',KeyJ:'punch',KeyK:'kick',KeyL:'special',Space:'block'};
 const keyboard=new Set(), touchButtons=new Map(), joyKeys=new Set(), taps=new Set(), allKeys=['left','right','jump','down','punch','kick','block','special'];let joyId=null;const joy=document.querySelector('#joy'),knob=document.querySelector('#knob');
 function syncKeys(){let kbd=new Set([...keyboard].map(k=>map[k]));let touch=new Set(touchButtons.values());for(const k of allKeys)keys[k]=kbd.has(k)||touch.has(k)||joyKeys.has(k)||taps.has(k)}
@@ -455,7 +1027,7 @@ function press(k){
  syncKeys();
  if(mode==='fight'&&['punch','kick','special'].includes(k))enqueue(player,typeFromInput(player,enemy,k,keys));
 }
-window.addEventListener('keydown',e=>{if(guideOpen){if(e.code==='Escape'){e.preventDefault();closeGuide();}else if(e.code==='Tab'){e.preventDefault();document.querySelector('#guideClose').focus();}return;}if(e.target?.tagName==='SELECT')return;if(map[e.code]){e.preventDefault();if(!keyboard.has(e.code)){keyboard.add(e.code);press(map[e.code])}}});window.addEventListener('keyup',e=>{if(map[e.code]){e.preventDefault();keyboard.delete(e.code);syncKeys()}});
+window.addEventListener('keydown',e=>{if(guideOpen){if(e.code==='Escape'){e.preventDefault();if(AV.opened)closeAvatar();else closeGuide();}else if(e.code==='Tab'&&!AV.opened){e.preventDefault();document.querySelector('#guideClose').focus();}return;}if(e.target?.tagName==='SELECT')return;if(map[e.code]){e.preventDefault();if(!keyboard.has(e.code)){keyboard.add(e.code);press(map[e.code])}}});window.addEventListener('keyup',e=>{if(AV.opened)return;if(map[e.code]){e.preventDefault();keyboard.delete(e.code);syncKeys()}});
 window.addEventListener('blur',clearInputs);document.addEventListener('visibilitychange',()=>{if(document.hidden)clearInputs()});
 function steer(e){let z=joy.getBoundingClientRect(),x=(e.clientX-z.left-z.width/2)/(z.width/2),y=(e.clientY-z.top-z.height/2)/(z.height/2),d=Math.hypot(x,y),n=Math.max(1,d);knob.style.transform=`translate(calc(-50% + ${x/n*z.width*.27}px),calc(-50% + ${y/n*z.height*.27}px))`;let old=joyKeys.has('jump');joyKeys.clear();if(d>.23){if(x<-.30)joyKeys.add('left');if(x>.30)joyKeys.add('right');if(y<-.30)joyKeys.add('jump');if(y>.30)joyKeys.add('down')}if(!old&&joyKeys.has('jump'))taps.add('jump');syncKeys()}
 joy.addEventListener('pointerdown',e=>{e.preventDefault();if(guideOpen||joyId!==null)return;joyId=e.pointerId;try{joy.setPointerCapture(joyId)}catch(_){}if(mode==='ready')begin();steer(e)});joy.addEventListener('pointermove',e=>{if(e.pointerId===joyId){e.preventDefault();steer(e)}});for(const ev of ['pointerup','pointercancel','lostpointercapture'])joy.addEventListener(ev,e=>{if(e.pointerId===joyId)releaseJoy()});
@@ -475,4 +1047,4 @@ guide.addEventListener('click',e=>{if(e.target===guide)closeGuide();});
 const diff=document.querySelector('#difficulty');
 diff.addEventListener('change',()=>{if(LEVELS[diff.value]){difficulty=diff.value;resetBrain();enemy.inputQueue.length=0;}C.focus({preventScroll:true});});
 const full=document.querySelector('#fullscreen');full.onclick=async()=>{try{if(document.fullscreenElement){await document.exitFullscreen()}else if(document.querySelector('#duel').requestFullscreen){await document.querySelector('#duel').requestFullscreen()}else{full.textContent='Нет поддержки';}}catch(e){full.textContent='Недоступно';}};document.addEventListener('fullscreenchange',()=>{full.textContent=document.fullscreenElement?'⛶ Выход':'⛶ Экран';clearInputs()});
-reset();function loop(t){if(!last)last=t;acc+=Math.min(80,t-last);last=t;while(acc>=1000/60){update();acc-=1000/60}renderAlpha=clamp(acc/(1000/60),0,1);draw();requestAnimationFrame(loop)}requestAnimationFrame(loop)})();</script></body></html>
+initAvatarEditor();reset();function loop(t){if(!last)last=t;acc+=Math.min(80,t-last);last=t;while(acc>=1000/60){update();acc-=1000/60}renderAlpha=clamp(acc/(1000/60),0,1);draw();if(AV.opened)drawAvatarPreview(t);requestAnimationFrame(loop)}requestAnimationFrame(loop)})();</script></body></html>

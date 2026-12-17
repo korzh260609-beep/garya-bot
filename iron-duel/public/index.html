@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>IRON DUEL 0.12.12</title><meta name="theme-color" content="#100e15"><meta name="description" content="IRON DUEL: arcade fighting online and offline."><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icons/icon-192.png"><script defer src="./pwa.js?v=01212"></script></head><body style="margin:0;background:#100e15;color:#f5e6c8;font:14px system-ui,sans-serif"><style>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>IRON DUEL 0.12.13</title><meta name="theme-color" content="#100e15"><meta name="description" content="IRON DUEL: arcade fighting online and offline."><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icons/icon-192.png"><script defer src="./pwa.js?v=01213"></script></head><body style="margin:0;background:#100e15;color:#f5e6c8;font:14px system-ui,sans-serif"><style>
 #duel{max-width:1280px;margin:auto;padding:10px;box-sizing:border-box;user-select:none;-webkit-user-select:none}#duel *{box-sizing:border-box}#duel canvas{display:block;width:100%;height:auto;aspect-ratio:16/8.5;background:#18131c;border:2px solid #7b6552;image-rendering:auto;touch-action:none;outline:none}#duel .top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 7px}#duel .brand{font:bold 21px Georgia,serif;letter-spacing:3px;color:#e6b86c;text-shadow:1px 2px #70291e}#duel button{touch-action:none;cursor:pointer;background:#2a2632;color:#f4e8d2;border:1px solid #675b66;border-radius:6px;min-height:42px;font-weight:700;box-shadow:0 3px #0d0c12;padding:7px 10px}#duel button:active,#duel button.held{background:#78503b;transform:translateY(2px);box-shadow:0 1px #0d0c12}#duel .pad{display:flex;justify-content:space-between;gap:10px;margin-top:10px}#duel .cluster{display:grid;grid-template-columns:repeat(3,minmax(42px,1fr));gap:5px;flex:1;max-width:290px}#duel .attack{background:#42262b;border-color:#86524e}#duel .small{font-size:12px;min-height:30px;padding:4px 8px}#duel .hint{font-size:11px;color:#b6a8a1;margin-top:10px;line-height:1.45}#duel .row{display:flex;gap:6px}@media(max-width:400px){#duel{padding:5px}#duel .pad{gap:6px}#duel .cluster{gap:4px}#duel button{font-size:11px;padding:4px;min-height:40px}#duel .small{min-height:28px}}
 
 html,body{overscroll-behavior:none}#duel{max-width:1280px;padding:8px;touch-action:none}#duel .top{flex-wrap:wrap}#duel .row{flex-wrap:wrap}#duel .stage{position:relative}#duel canvas{width:100%;height:auto;max-height:68dvh;object-fit:contain;background:#15121b}#duel .touchpad{display:flex;align-items:center;justify-content:space-between;padding:8px 16px;gap:12px;touch-action:none}#duel .joystick{position:relative;width:140px;height:140px;flex-shrink:0;border-radius:50%;border:2px solid #9a8b7b;background:radial-gradient(circle,#3c3742 0%,#201d26 72%);box-shadow:0 3px 10px #0008;touch-action:none;cursor:pointer}#duel .joyarrow{position:absolute;font:bold 20px system-ui;color:#e5dfd7;pointer-events:none}#duel .up{top:3%;left:50%;transform:translateX(-50%)}#duel .down{bottom:3%;left:50%;transform:translateX(-50%)}#duel .left{left:5%;top:50%;transform:translateY(-50%)}#duel .right{right:5%;top:50%;transform:translateY(-50%)}#duel .knob{position:absolute;left:50%;top:50%;width:43%;height:43%;border-radius:50%;transform:translate(-50%,-50%);border:2px solid #bfb2a3;background:radial-gradient(circle at 35% 30%,#827a76,#37333b);pointer-events:none;box-shadow:0 3px 8px #0009}#duel .actionpad{display:grid;grid-template-columns:repeat(2,68px);gap:8px;touch-action:none}#duel .actionpad button{width:68px;height:68px;border-radius:50%;padding:0;display:grid;place-content:center;gap:0;line-height:1.15;background:#62332f;border:2px solid #c68e79;box-shadow:0 3px 8px #0009}#duel .actionpad button[data-k=block]{background:#263e57;border-color:#7896bc}#duel .actionpad button[data-k=special]{background:#645025;border-color:#d4b16e}#duel .actionpad button.held{background:#a67543;box-shadow:inset 0 0 0 3px #f4d8a8;transform:scale(.94)}#duel .actionpad b{font-size:23px;font-weight:600}#duel .actionpad small{font-size:10px}#duel .startline{display:flex;justify-content:center;gap:8px;margin:6px 0}#duel #start{background:#69422b;border-color:#a77b4b;min-width:160px}#duel .hint{margin:4px 0;text-align:center}#duel .mobiletip{display:none}#duel:fullscreen{background:#100e15;max-width:none;display:flex;flex-direction:column;justify-content:center}#duel:fullscreen canvas{max-height:calc(100dvh - 56px)}
@@ -38,6 +38,7 @@ html,body{overscroll-behavior:none}#duel{max-width:1280px;padding:8px;touch-acti
 #duel .photo-tile input[type=file]{max-width:100%;box-sizing:border-box}
 #duel .photo-tile canvas{width:auto;height:80px;max-width:100%;margin:5px auto 0;background:#342e3b}
 #duel .photo-tile small{color:#c8bda9}
+#duel .photo-tile small[data-error="1"]{color:#ffc2b6}
 #duel #avPhotoArea{margin:8px 0}
 #duel #avPhotoArea summary,#duel #avPackInput summary{cursor:pointer;min-height:32px}
 #duel #avPhotoArea[open] summary{color:#f1c886}
@@ -67,7 +68,7 @@ html,body{overscroll-behavior:none}#duel{max-width:1280px;padding:8px;touch-acti
 #duel #netMessage{padding:10px;border:1px solid #746347;background:#151b20;border-radius:6px;color:#f1d49a}
 #duel #netPanel [hidden],#duel #netBadge[hidden]{display:none!important}
 @media (orientation:landscape) and (max-height:650px){#duel #netPanel .guide-panel{padding:12px;max-height:95dvh}}
-</style><noscript><p style="padding:12px">Для запуска IRON DUEL включи JavaScript в браузере.</p></noscript><div id="duel"><div class="top"><span class="brand">IRON DUEL 0.12.12</span><div class="row"><button class="small" id="sound">Звук: выкл.</button><button class="small" id="fullscreen">⛶ Экран</button><button class="small" id="restart">↻ Заново</button><button class="small" id="guideOpen">Приёмы</button><label class="difficulty"><span>NPC</span><select id="difficulty" aria-label="Сложность NPC"><option value="easy">Лёгкий</option><option value="normal" selected>Нормальный</option><option value="hard">Сложный</option></select></label></div></div><div class="stage"><canvas id="arena" width="1920" height="1020" tabindex="0" aria-label="Арена файтинга"></canvas><div class="touchpad"><div class="joystick" id="joy" aria-label="Джойстик движения"><span class="joyarrow up">▲</span><span class="joyarrow down">▼</span><span class="joyarrow left">◀</span><span class="joyarrow right">▶</span><div class="knob" id="knob"></div></div><div class="actionpad"><button data-k="punch" aria-label="Удар рукой"><b>👊</b><small>КУЛАК</small></button><button data-k="kick" aria-label="Удар ногой"><b>🦶</b><small>НОГА</small></button><button data-k="block" aria-label="Блок"><b>🛡</b><small>БЛОК</small></button><button data-k="special" aria-label="Спецприём"><b>⚡</b><small>ИМПУЛЬС</small></button></div></div></div><div class="startline"><button id="start">НАЧАТЬ БОЙ</button><button id="avatarOpen">Мой боец</button><button id="netOpen">Сеть</button><span id="netBadge" hidden></span></div><div class="hint"><span class="mobiletip">Для телефона: поверни экран горизонтально. Слева джойстик, справа атаки.</span>Стрелки / WASD — движение · J — кулак · K — нога · L — импульс · пробел — блок.<br>↑ + кулак — апперкот · ↓ + нога — подсечка · к противнику + кулак вблизи — захват · ↑ + нога — удар в прыжке.<br>Комбо: J → J → K · J → K → ↑J · K → ↓K. Все приёмы — в кнопке «Приёмы».</div>
+</style><noscript><p style="padding:12px">Для запуска IRON DUEL включи JavaScript в браузере.</p></noscript><div id="duel"><div class="top"><span class="brand">IRON DUEL 0.12.13</span><div class="row"><button class="small" id="sound">Звук: выкл.</button><button class="small" id="fullscreen">⛶ Экран</button><button class="small" id="restart">↻ Заново</button><button class="small" id="guideOpen">Приёмы</button><label class="difficulty"><span>NPC</span><select id="difficulty" aria-label="Сложность NPC"><option value="easy">Лёгкий</option><option value="normal" selected>Нормальный</option><option value="hard">Сложный</option></select></label></div></div><div class="stage"><canvas id="arena" width="1920" height="1020" tabindex="0" aria-label="Арена файтинга"></canvas><div class="touchpad"><div class="joystick" id="joy" aria-label="Джойстик движения"><span class="joyarrow up">▲</span><span class="joyarrow down">▼</span><span class="joyarrow left">◀</span><span class="joyarrow right">▶</span><div class="knob" id="knob"></div></div><div class="actionpad"><button data-k="punch" aria-label="Удар рукой"><b>👊</b><small>КУЛАК</small></button><button data-k="kick" aria-label="Удар ногой"><b>🦶</b><small>НОГА</small></button><button data-k="block" aria-label="Блок"><b>🛡</b><small>БЛОК</small></button><button data-k="special" aria-label="Спецприём"><b>⚡</b><small>ИМПУЛЬС</small></button></div></div></div><div class="startline"><button id="start">НАЧАТЬ БОЙ</button><button id="avatarOpen">Мой боец</button><button id="netOpen">Сеть</button><span id="netBadge" hidden></span></div><div class="hint"><span class="mobiletip">Для телефона: поверни экран горизонтально. Слева джойстик, справа атаки.</span>Стрелки / WASD — движение · J — кулак · K — нога · L — импульс · пробел — блок.<br>↑ + кулак — апперкот · ↓ + нога — подсечка · к противнику + кулак вблизи — захват · ↑ + нога — удар в прыжке.<br>Комбо: J → J → K · J → K → ↑J · K → ↓K. Все приёмы — в кнопке «Приёмы».</div>
 <div class="guide" id="guide" hidden role="dialog" aria-modal="true" aria-labelledby="guideTitle"><section class="guide-panel" id="guidePanel">
 <div class="guide-head"><h2 id="guideTitle">Приёмы и комбо</h2><button id="guideClose" class="close">Закрыть</button></div>
 <p>В одиночной игре бой на паузе. В сетевом бою меню не останавливает матч. Нажимай кнопки по очереди: следующий удар запоминается, пока идёт предыдущий. Подойди к противнику. Стрелка → означает «по очереди», знак + — «одновременно». Удержание кнопки удара не повторяет атаку. Частое повторение одного приёма немного снижает урон.</p>
@@ -101,13 +102,13 @@ html,body{overscroll-behavior:none}#duel{max-width:1280px;padding:8px;touch-acti
 <p class="av-note" id="avPhotoNote" role="status" aria-live="polite"></p>
 <button type="button" id="avPhotoBuild" disabled>Собрать бойца</button>
 </details>
-<details id="avPackInput"><summary>Открыть готового бойца</summary>
-<label class="avatar-field">Файл бойца (JSON)<input id="avFile" type="file" accept=".json,application/json"></label></details>
 <div class="av-card"><h3>Предпросмотр бойца</h3><select id="avPreviewMode" aria-label="Режим предпросмотра"><option value="idle">Боевая стойка</option><option value="walk">Ходьба</option><option value="punch">Удар рукой</option><option value="kick">Удар ногой</option><option value="uppercut">Апперкот</option><option value="sweep">Подсечка</option><option value="block">Блок</option></select>
 <canvas id="avPreview" width="270" height="280" aria-label="Предпросмотр бойца"></canvas></div>
 <div id="avStatus" class="av-status" role="status" aria-live="polite">Выбери файл бойца.</div>
 <div class="av-actions"><button id="avApply">Сохранить и играть</button><button id="avPlayOnce" hidden>Играть без сохранения</button><button id="avExport">Скачать копию (JSON)</button><button id="avStock" hidden>Играть обычным</button><button id="avDefault">Удалить сохранённого бойца</button></div>
 <p class="av-note">Игра открывается с обычными бойцами. Сохранённый файл остаётся в этом браузере. Чтобы выбрать своего бойца в одиночной игре, открой это меню. Файлы JSON нужны только для переноса готовых бойцов, не для выбора фотографий.</p>
+<details id="avPackInput"><summary>Импорт JSON (не для фотографий)</summary>
+<label class="avatar-field">Архив бойца (JSON)<input id="avFile" type="file" accept=".json,application/json"></label></details>
 </section></div>
 <div class="guide" id="netPanel" hidden role="dialog" aria-modal="true" aria-labelledby="netTitle"><section class="guide-panel">
 <div class="guide-head"><h2 id="netTitle">Сетевой бой</h2><button id="netClose" class="close">Закрыть</button></div>
@@ -514,6 +515,8 @@ let photoBusy=false;
 function loadSlot(slot){
  AV.slot=slot;AV.token++;AV.busy=false;photoBusy=false;resetPhotoDraft();
  const v=avatarSlots[slot];AV.frames=v?.frames||null;
+ $av('avPackInput').open=false;
+ $av('avPhotoArea').open=!v;
  $av('avSlot').value=String(slot);$av('avName').value=v?.name||'';$av('avFile').value='';$av('avPlayOnce').hidden=true;
  setAvatarPreviewMode('idle');
  setAvatarStatus(v?'Боец сохранён. Нажми «Играть своим бойцом», чтобы выбрать его на этот запуск.':'Выбери фотографии для нового бойца.');
@@ -679,6 +682,7 @@ function resetPhotoDraft(){
  photoShots.clear();
  for(const f of $av('avPhotoGrid').querySelectorAll('input'))f.value='';
  for(const c of $av('avPhotoGrid').querySelectorAll('canvas')){c.hidden=true;c.width=1;c.height=1;}
+ for(const state of $av('avPhotoGrid').querySelectorAll('.photo-state')){state.textContent='Фото не выбрано';state.dataset.error='0';}
  photoNote('');
 }
 function syncPhotoControls(){
@@ -690,30 +694,34 @@ function syncPhotoControls(){
 async function initPhotoPanel(){
  if(photoInit)return photoInit;
  photoInit=(async()=>{
-  const mod=await import('./photo-frames.mjs?v=01212');
+  const mod=await import('./photo-frames.mjs?v=01213');
   photoModule=mod;
   const grid=$av('avPhotoGrid');grid.replaceChildren();
   for(const p of mod.poses){
    const tile=document.createElement('div');tile.className='photo-tile';
    const label=document.createElement('label'),title=document.createElement('strong'),hint=document.createElement('small');
-   const input=document.createElement('input'),preview=document.createElement('canvas');
-   title.textContent=p.name;hint.textContent=p.hint;input.type='file';input.accept='image/*';
+   const input=document.createElement('input'),preview=document.createElement('canvas'),state=document.createElement('small');
+   state.className='photo-state';state.setAttribute('role','status');state.textContent='Фото не выбрано';
+   title.textContent=p.name;hint.textContent=p.hint;input.type='file';
+   // Leave the native chooser unfiltered; some Android providers report normal photos with a generic type.
+   // The decoder, not the chooser, verifies that the selected file is a supported image.
+   input.setAttribute('aria-label','Выбрать фото: '+p.name.toLowerCase());
    input.id='avPhoto-'+p.id;preview.hidden=true;preview.setAttribute('aria-label',p.name+' без фона');
-   label.append(title,hint,input);tile.append(label,preview);grid.append(tile);
+   label.append(title,hint,input);tile.append(label,state,preview);grid.append(tile);
    input.addEventListener('change',async()=>{
     const photo=input.files?.[0];if(!photo||photoBusy||AV.busy)return;
     input.value='';photoBusy=true;const token=AV.token;
-    AV.busy=true;syncAvatarButtons();photoNote('Обрабатываю фото: '+p.name.toLowerCase()+'…');
+    AV.busy=true;syncAvatarButtons();state.dataset.error='0';state.textContent='Фото выбрано, отделяю фон…';
     try{
      const crop=await mod.cropPhoto(photo);
      if(token!==AV.token)return;
-     photoShots.set(p.id,crop);
+     photoShots.set(p.id,crop);state.textContent='Кадр готов';
      preview.width=100;preview.height=100;preview.hidden=false;
      const c=crop.canvas,k=Math.min(95/c.width,95/c.height),w=c.width*k,h=c.height*k;
      preview.getContext('2d').drawImage(c,(100-w)/2,(100-h)/2,w,h);
      const left=mod.poses.filter(p=>!p.optional&&!photoShots.has(p.id));
      photoNote(left.length?'Осталось: '+left.map(p=>p.name.toLowerCase()).join(', ')+'.':'Основные кадры готовы. Нажми «Собрать бойца».');
-    }catch(e){if(token===AV.token)photoNote(e.message||'Не удалось обработать фото.',true);}
+    }catch(e){if(token===AV.token){state.dataset.error='1';state.textContent=(e.message||'Не удалось открыть фото.')+(photoShots.has(p.id)?' Предыдущий кадр сохранён.':'');}}
     finally{if(token===AV.token){photoBusy=false;AV.busy=false;syncAvatarButtons();}}
    });
   }

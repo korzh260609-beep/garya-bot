@@ -85,9 +85,19 @@ export function cutout(data,w,h){
  return {alpha,left,top,width,height,center};
 }
 function canvas(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return c;}
+export function imageType(bytes){
+ const ascii=(i,n)=>String.fromCharCode(...bytes.slice(i,i+n));
+ if(bytes[0]===0xff&&bytes[1]===0xd8&&bytes[2]===0xff)return 'image/jpeg';
+ if(bytes[0]===0x89&&ascii(1,3)==='PNG'&&bytes[4]===13&&bytes[5]===10&&bytes[6]===26&&bytes[7]===10)return 'image/png';
+ if(ascii(0,4)==='RIFF'&&ascii(8,4)==='WEBP')return 'image/webp';
+ return '';
+}
 async function load(file){
  if(file.size>20*1024*1024)throw Error('Фото больше 20 МБ. Выбери снимок меньшего размера.');
- const url=URL.createObjectURL(file);
+ const bytes=new Uint8Array(await file.slice(0,16).arrayBuffer());
+ // Some file providers omit the MIME type or report application/octet-stream.
+ const kind=imageType(bytes), blob=kind&&kind!==file.type?file.slice(0,file.size,kind):file;
+ const url=URL.createObjectURL(blob);
  try{
   const img=new Image();img.src=url;
   try{await img.decode();}catch{throw Error('Не удалось открыть фото. Подойдут JPG, PNG и WebP.');}

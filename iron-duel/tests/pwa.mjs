@@ -19,7 +19,7 @@ try {
   const page = await fetch(base);
   assert.equal(page.headers.get('cache-control'),'no-store');
   const html = await page.text();
-  assert.match(html, /IRON DUEL 0\.12\.12/);
+  assert.match(html, /IRON DUEL 0\.12\.13/);
   assert.ok(html.length < 150000);
   assert.match(html,/addEventListener\('load',scheduleBattleArt/);
   assert.doesNotMatch(html, /GARY|fighters\.webp/);
@@ -27,7 +27,7 @@ try {
   const removed=await fetch(base+'art/v1/fighters.webp');
   assert.equal(removed.status,410);
   assert.equal(removed.headers.get('cache-control'),'no-store');
-  assert.match(html, /Файл бойца \(JSON\)/);
+  assert.match(html, /Архив бойца \(JSON\)/);
   // Loading a user's saved pack must not activate it in the main menu or first bout.
   assert.match(html, /const activeFighters=\[null,null\]/);
   assert.match(html, /const pack=!NET.active\?activeFighters\[f.i\]\?\.frames:null/);
@@ -38,11 +38,16 @@ try {
   assert.match(html, /<option value="idle">Боевая стойка<\/option>/);
   assert.doesNotMatch(html, /avAutoPoints|createPhotoRig|photo-pose\.mjs|netShareAvatar/);
   assert.match(html,/Сделать бойца из фото/);
-  assert.equal((await fetch(base+"photo-frames.mjs?v=01212")).status,200);
+  assert.match(html,/Импорт JSON \(не для фотографий\)/);
+  assert.match(html,/input.type='file';/);
+  assert.doesNotMatch(html,/input\.accept|accept="image\//);
+  assert.match(html,/Кадр готов/);
+
+  assert.equal((await fetch(base+"photo-frames.mjs?v=01213")).status,200);
   assert.match(html, /function netOwnProfile\(\)\{return \{name:NET.slot\?'KRYOS':'VARG',avatar:null\};\}/);
   assert.doesNotMatch(html, /data:image\/webp;base64,/);
   assert.match(html, /rel="manifest" href="\.\/manifest.webmanifest"/);
-  assert.match(html, /<script defer src="\.\/pwa\.js\?v=01212"/);
+  assert.match(html, /<script defer src="\.\/pwa\.js\?v=01213"/);
   const rm = await fetch(base+'manifest.webmanifest');
   assert.equal(rm.status,200);
   assert.match(rm.headers.get('content-type'), /^application\/manifest\+json/);
@@ -146,10 +151,10 @@ try {
   assert.equal(fetched,onlineCount+3);
   newer=false;slow=true;
   const started=Date.now();
-  assert.match(await (await swRequest('/')).text(),/IRON DUEL 0\.12\.12/);
+  assert.match(await (await swRequest('/')).text(),/IRON DUEL 0\.12\.13/);
   assert.ok(Date.now()-started<3300,'warm launch falls back on a bounded wait');
   slow=false;forcedStatus=503;
-  assert.match(await (await swRequest('/?v=notyet')).text(),/IRON DUEL 0\.12\.12/);
+  assert.match(await (await swRequest('/?v=notyet')).text(),/IRON DUEL 0\.12\.13/);
   forcedStatus=0;
   assert.equal((await swRequest('/art/v1/arena.webp','GET','no-cors')).headers.get('content-type'),'image/webp');
   network=false;

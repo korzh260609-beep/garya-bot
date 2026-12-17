@@ -1,5 +1,9 @@
 import assert from 'node:assert/strict';
-import {cutout,mapPoses,poses} from '../public/photo-frames.mjs';
+import {cutout,mapPoses,poses,imageType} from '../public/photo-frames.mjs';
+assert.equal(imageType(Uint8Array.from([255,216,255,224])), 'image/jpeg');
+assert.equal(imageType(Uint8Array.from([137,80,78,71,13,10,26,10])), 'image/png');
+assert.equal(imageType(new TextEncoder().encode('RIFF1234WEBP')), 'image/webp');
+assert.equal(imageType(new TextEncoder().encode('not a photo')), '');
 const w=80,h=100;
 const src=new Uint8ClampedArray(w*h*4);
 const put=(x,y,c)=>src.set(c,(y*w+x)*4);

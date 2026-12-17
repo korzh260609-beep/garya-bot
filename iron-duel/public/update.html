@@ -28,7 +28,7 @@ a{display:inline-block}button:disabled{opacity:.65} [hidden]{display:none!import
 'use strict';
 const statusLine=document.getElementById('status'), hint=document.getElementById('hint'), retry=document.getElementById('retry'), launch=document.getElementById('launch');
 const home=new URL('/',location.href);
-const versionOf=html=>new DOMParser().parseFromString(html,'text/html').querySelector('#duel .brand')?.textContent.trim().match(/^IRON DUEL (\d+\.\d+\.\d+)$/)?.[1]||null;
+const versionOf=html=>{const page=new DOMParser().parseFromString(html,'text/html');return page.querySelector('meta[name="iron-duel-build"]')?.content||page.querySelector('#duel .brand')?.textContent.trim().match(/^IRON DUEL (\d+\.\d+\.\d+)$/)?.[1]||null;};
 const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 function stage(message,state='working'){statusLine.dataset.state=state;statusLine.textContent=message;}
 function fail(message){stage(message,'error');hint.textContent='Сохранённых бойцов и настройки не удалял.';retry.hidden=false;}
@@ -50,7 +50,8 @@ async function repair(){
    fail('Не удалось получить версию с сайта. Обновление не подтверждено.');return;
   }finally{clearTimeout(timer);}
  }
- stage('Найдена версия '+version+'. Устанавливаю её в этом браузере…');
+ const display=version==='0.12.20'?'0.10':version;
+ stage('Найдена версия '+display+'. Устанавливаю её в этом браузере…');
  const workerUrl=new URL('sw.js',home);
  workerUrl.searchParams.set('repair',version+'-'+Date.now());
  try{
@@ -70,7 +71,7 @@ async function repair(){
     if((await caches.keys()).includes(cacheName)){
      const entry=await (await caches.open(cacheName)).match(home.href);
      if(entry&&versionOf(await entry.text())===version){
-      stage('Обновлено до '+version,'done');
+      stage('Обновлено до '+display,'done');
       hint.textContent='Эта версия сохранена в этом браузере и для запуска без интернета. Теперь можно открыть игру с иконки.';
       launch.hidden=false;return;
      }
@@ -79,7 +80,7 @@ async function repair(){
   }catch{ /* Keep checking until the new copy is fully installed. */ }
   await wait(180);
  }
- fail('Не удалось подтвердить обновление в этом браузере. Сайт показывает '+version+'.');
+ fail('Не удалось подтвердить обновление в этом браузере. Сайт показывает '+display+'.');
 }
 retry.addEventListener('click',repair);
 void repair();

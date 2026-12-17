@@ -1,6 +1,6 @@
 'use strict';
 if ('serviceWorker' in navigator && window.isSecureContext && /^https?:$/.test(location.protocol)) {
-  const current='0.12.19', worker=navigator.serviceWorker, wasControlled=!!worker.controller;
+  const current='0.12.20', worker=navigator.serviceWorker, wasControlled=!!worker.controller;
   const control=document.getElementById('updateGame'), status=document.getElementById('updateStatus');
   let checking=false,lastCheck=-Infinity,next=null,reloadPending=false,attempted=false;
   function menuReady(){
@@ -55,7 +55,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && /^https?:$/.test(l
       if(!r.ok)throw Error('release unavailable');
       const {version}=await r.json();
       if(newer(version)){next=version;applyIfReady(manual);}
-      else if(manual)status.textContent='Уже установлена '+current+'.';
+      else if(manual)status.textContent='Уже установлена версия 0.10.';
     }catch{
       if(manual)status.textContent='Не удалось связаться с сайтом. Сохранённая копия не изменена.';
     }finally{checking=false;clearTimeout(timer);}
@@ -68,7 +68,7 @@ if ('serviceWorker' in navigator && window.isSecureContext && /^https?:$/.test(l
   window.addEventListener('pageshow',resumed);
   setInterval(()=>void check(),25000);
   setInterval(()=>{if(next&&!attempted&&menuReady())applyIfReady();},1500);
-  worker.register('./sw.js?v=01219',{updateViaCache:'none'})
+  worker.register('./sw.js?v=01220',{updateViaCache:'none'})
     .catch(error=>console.warn('IRON DUEL: offline setup failed',error));
   void check();
 }

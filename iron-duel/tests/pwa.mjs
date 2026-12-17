@@ -19,7 +19,7 @@ try {
   const page = await fetch(base);
   assert.equal(page.headers.get('cache-control'),'no-store');
   const html = await page.text();
-  assert.match(html, /IRON DUEL 0\.12\.19/);
+  assert.match(html, /IRON DUEL 0\.10/);
   assert.ok(html.length < 150000);
   assert.match(html,/addEventListener\('load',scheduleBattleArt/);
   assert.doesNotMatch(html, /GARY|fighters\.webp/);
@@ -27,27 +27,19 @@ try {
   const removed=await fetch(base+'art/v1/fighters.webp');
   assert.equal(removed.status,410);
   assert.equal(removed.headers.get('cache-control'),'no-store');
-  assert.match(html, /Файл бойца \(JSON\)/);
-  // Loading a user's saved pack must not activate it in the main menu or first bout.
-  assert.match(html, /const activeFighters=\[null,null\]/);
-  assert.match(html, /const pack=!NET.active\?activeFighters\[f.i\]\?\.frames:null/);
-  const restore=html.split('async function restoreLocalFighters(){')[1].split('function selectCurrentAvatar(){')[0];
-  assert.match(restore, /avatarSlots\[slot\]=/);
-  assert.doesNotMatch(restore, /activeFighters\[/);
-
-  assert.match(html, /<option value="idle">Боевая стойка<\/option>/);
-  assert.doesNotMatch(html, /avAutoPoints|createPhotoRig|photo-pose\.mjs|netShareAvatar/);
-  assert.match(html, /id="avPhotoInput" type="file" aria-label="Выбрать одно фото">/);
-  assert.doesNotMatch(html,/avPhotoGrid|buildOnePhoto|photo-frames/);
-  assert.equal((await fetch(base+'photo-avatar.mjs?v=01219')).status,200);
-  assert.equal((await fetch(base+'person-mask.mjs?v=01219')).status,200);
-  for(const file of ['one-photo.mjs','photo-frames.mjs']){
+  assert.match(html, /meta name="iron-duel-build" content="0\.12\.20"/);
+  assert.match(html, /id="avFile" type="file">/);
+  assert.match(html, /const avatarSlots=\[null,null\]/);
+  assert.match(html, /if\(!NET.active&&avatarSlots\[f.i\]\)/);
+  assert.match(html, /function createPhotoRig/);
+  assert.doesNotMatch(html, /photo-avatar|netAvatarChanged/);
+  for(const file of ['one-photo.mjs','photo-frames.mjs','photo-avatar.mjs','person-mask.mjs']){
     assert.equal((await fetch(base+file)).status,404);
   }
   assert.match(html, /function netOwnProfile\(\)\{return \{name:NET.slot\?'KRYOS':'VARG',avatar:null\};\}/);
   assert.doesNotMatch(html, /data:image\/webp;base64,/);
   assert.match(html, /rel="manifest" href="\.\/manifest.webmanifest"/);
-  assert.match(html, /<script defer src="\.\/pwa\.js\?v=01219"/);
+  assert.match(html, /<script defer src="\.\/pwa\.js\?v=01220"/);
   const rm = await fetch(base+'manifest.webmanifest');
   assert.equal(rm.status,200);
   assert.match(rm.headers.get('content-type'), /^application\/manifest\+json/);
@@ -68,7 +60,7 @@ try {
   assert.equal(updater.headers.get('cache-control'),'no-store');
   const repair=await updater.text();
   assert.match(repair,/Обновление IRON DUEL/);
-  assert.match(repair,/name="iron-duel-release" content="0\.12\.19"/);
+  assert.match(repair,/name="iron-duel-release" content="0\.12\.20"/);
   assert.match(repair,/navigator.serviceWorker.register/);
   assert.match(repair,/controller\?\.scriptURL===workerUrl.href/);
   assert.doesNotMatch(repair,/unregister\(|deleteDatabase\(|localStorage\.clear\(|caches\.delete\(/);
@@ -142,7 +134,7 @@ try {
   assert.equal(swRequest('/release.json','GET','cors'),undefined);
   const published=await fetch(base+'release.json');
   assert.equal(published.headers.get('cache-control'),'no-store');
-  assert.deepEqual(await published.json(),{version:'0.12.19'});
+  assert.deepEqual(await published.json(),{version:'0.12.20'});
   assert.equal(swRequest('/api/rooms','POST','cors'),undefined);
   assert.equal(swRequest('/api/match','GET','cors'),undefined);
   assert.equal(swRequest('/ws/room/test','GET','cors'),undefined);
@@ -157,10 +149,10 @@ try {
   assert.equal(fetched,onlineCount+3);
   newer=false;slow=true;
   const started=Date.now();
-  assert.match(await (await swRequest('/')).text(),/IRON DUEL 0\.12\.19/);
+  assert.match(await (await swRequest('/')).text(),/IRON DUEL 0\.10/);
   assert.ok(Date.now()-started<3300,'warm launch falls back on a bounded wait');
   slow=false;forcedStatus=503;
-  assert.match(await (await swRequest('/?v=notyet')).text(),/IRON DUEL 0\.12\.19/);
+  assert.match(await (await swRequest('/?v=notyet')).text(),/IRON DUEL 0\.10/);
   forcedStatus=0;
   assert.equal((await swRequest('/art/v1/arena.webp','GET','no-cors')).headers.get('content-type'),'image/webp');
   network=false;

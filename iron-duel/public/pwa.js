@@ -1,34 +1,74 @@
 'use strict';
 if ('serviceWorker' in navigator && window.isSecureContext && /^https?:$/.test(location.protocol)) {
-  const worker=navigator.serviceWorker;
-  const wasControlled=!!worker.controller;
-  let reloadPending=false;
-  const reloadAtMenu=()=>{
-    if(!reloadPending||document.visibilityState==='hidden')return;
-    if(document.querySelector('#start')?.textContent.trim()==='НАЧАТЬ БОЙ'&&
-      ['avatarEditor','guide','netPanel'].every(id=>document.getElementById(id)?.hidden)&&
-      !document.querySelector('#start')?.disabled)location.reload();
-  };
+  const current='0.12.14', worker=navigator.serviceWorker, wasControlled=!!worker.controller;
+  const control=document.getElementById('updateGame'), status=document.getElementById('updateStatus');
+  let checking=false,lastCheck=-Infinity,next=null,reloadPending=false,attempted=false;
+  function menuReady(){
+    const start=document.getElementById('start');
+    return document.visibilityState!=='hidden'&&start&&!start.disabled&&
+      ['НАЧАТЬ БОЙ','НОВЫЙ МАТЧ'].includes(start.textContent.trim())&&
+      ['avatarEditor','guide','netPanel'].every(id=>document.getElementById(id)?.hidden);
+  }
+  function applyIfReady(manual=false){
+    if(!next)return;
+    if(!menuReady()){status.textContent='Версия '+next+' готова. Обновлю в меню после боя или редактирования.';return;}
+    if(attempted)return;
+    try{
+      const prior=Number(sessionStorage.getItem('iron-duel-update-'+next)||0);
+      if(!manual&&Date.now()-prior<45000){
+        status.textContent='Доступна '+next+'. Нажми «Проверить обновление», чтобы повторить.';
+        return;
+      }
+      sessionStorage.setItem('iron-duel-update-'+next,String(Date.now()));
+    }catch{ /* The URL also guards against a reload loop with storage disabled. */ }
+    const u=new URL(location.href);
+    if(!manual&&u.searchParams.get('v')===next&&u.searchParams.has('fresh')){
+      status.textContent='Не удалось открыть '+next+'. Нажми «Проверить обновление», чтобы повторить.';
+      return;
+    }
+    u.searchParams.set('v',next);u.searchParams.set('fresh',String(Date.now()));
+    attempted=true;status.textContent='Открываю версию '+next+'…';
+    location.replace(u.href);
+  }
+  function atMenu(){
+    if(next){applyIfReady();return;}
+    if(reloadPending&&menuReady()&&!new URL(location.href).searchParams.has('fresh'))location.reload();
+  }
   worker.addEventListener('controllerchange',()=>{
-    if(wasControlled){reloadPending=true;reloadAtMenu();}
+    if(wasControlled){reloadPending=true;atMenu();}
   });
-  // Deferred: do not wait for artwork. Checking from an existing icon does not
-  // interrupt a fight or editor, including on return from the background.
-  worker.register('./sw.js?v=01213',{updateViaCache:'none'})
-    .then(registration=>{
-      let lastCheck=-Infinity;
-      const update=()=>{
-        const now=performance.now();
-        if(!navigator.onLine||now-lastCheck<10000)return;
-        lastCheck=now;
-        registration.update().catch(()=>{ /* The cached game still works offline. */ });
-      };
-      if(wasControlled)update();
-      window.addEventListener('online',update);
-      document.addEventListener('visibilitychange',()=>{
-        if(document.visibilityState==='visible'){reloadAtMenu();update();}
-      });
-      window.addEventListener('pageshow',event=>{if(event.persisted){reloadAtMenu();update();}});
-    })
+  function newer(version){
+    if(typeof version!=='string'||!/^\d{1,4}\.\d{1,4}\.\d{1,4}$/.test(version))return false;
+    const a=version.split('.').map(Number),b=current.split('.').map(Number);
+    for(let i=0;i<3;i++)if(a[i]!==b[i])return a[i]>b[i];
+    return false;
+  }
+  async function check(manual=false){
+    const now=performance.now();
+    if(checking||document.visibilityState==='hidden'||(!manual&&(!navigator.onLine||now-lastCheck<6500)))return;
+    checking=true;lastCheck=now;
+    if(manual)status.textContent='Проверяю…';
+    const signal=new AbortController(), timer=setTimeout(()=>signal.abort(),5500);
+    try{
+      const u=new URL('./release.json',location.href);u.searchParams.set('_',String(Date.now()));
+      const r=await fetch(u,{cache:'no-store',signal:signal.signal});
+      if(!r.ok)throw Error('release unavailable');
+      const {version}=await r.json();
+      if(newer(version)){next=version;applyIfReady(manual);}
+      else if(manual)status.textContent='Уже установлена '+current+'.';
+    }catch{
+      if(manual)status.textContent='Не удалось связаться с сайтом. Сохранённая копия не изменена.';
+    }finally{checking=false;clearTimeout(timer);}
+  }
+  control?.addEventListener('click',()=>void check(true));
+  function resumed(){atMenu();void check();}
+  window.addEventListener('online',resumed);
+  window.addEventListener('focus',resumed);
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')resumed();});
+  window.addEventListener('pageshow',resumed);
+  setInterval(()=>void check(),25000);
+  setInterval(()=>{if(next&&!attempted&&menuReady())applyIfReady();},1500);
+  worker.register('./sw.js?v=01214',{updateViaCache:'none'})
     .catch(error=>console.warn('IRON DUEL: offline setup failed',error));
+  void check();
 }

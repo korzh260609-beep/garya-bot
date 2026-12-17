@@ -1,10 +1,10 @@
 'use strict';
 const CACHE_PREFIX = 'iron-duel-shell-';
-const CACHE = CACHE_PREFIX + '0.12.13';
+const CACHE = CACHE_PREFIX + '0.12.14';
 const SHELL = new URL('./', self.registration.scope).href;
 const ROOT = new URL(SHELL);
 const urls=paths=>paths.map(path=>new URL(path,SHELL).href);
-const CORE = [SHELL,...urls(['manifest.webmanifest','pwa.js?v=01213','photo-frames.mjs?v=01213','icons/icon-192.png','icons/icon-512.png'])];
+const CORE = [SHELL,...urls(['manifest.webmanifest','pwa.js?v=01214','photo-frames.mjs?v=01214','icons/icon-192.png','icons/icon-512.png'])];
 const ART = urls(['art/v1/arena.webp',...Array.from({length:9},(_,i)=>'art/v2/stock-'+i+'.webp')]);
 const staticFiles = new Set([...CORE.slice(1),...ART]);
 
@@ -52,7 +52,8 @@ async function navigation(request){
  // working connection cannot be established, use the last installed shell.
  if(saved&&self.navigator?.onLine===false)return saved;
  try{
-   const res=await withDeadline(request,saved?2500:8000);
+   const forceLive=new URL(request.url).searchParams.has('fresh');
+   const res=await withDeadline(request,saved&&!forceLive?2500:8000);
    return res.ok?res:(saved||offlinePage());
  }catch{return saved||offlinePage();}
 }

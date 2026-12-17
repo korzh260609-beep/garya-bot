@@ -11,6 +11,7 @@ const directory=new DirectorySession(async meta=>{
 });
 const page=await fs.readFile(new URL('./public/index.html',import.meta.url));
 const updatePage=await fs.readFile(new URL('./public/update.html',import.meta.url));
+const release=JSON.parse(await fs.readFile(new URL('./public/release.json',import.meta.url),'utf8'));
 const pwaTypes=new Map([
  ...Array.from({length:9},(_,i)=>['/art/v2/stock-'+i+'.webp','image/webp']),
  ['/photo-frames.mjs','application/javascript; charset=utf-8'],
@@ -28,6 +29,7 @@ const kinds={'/api/rooms':'create','/api/match':'match','/api/match/cancel':'can
 const server=http.createServer(async(req,res)=>{
  const path=new URL(req.url,'http://localhost').pathname;
  if(path==='/art/v1/fighters.webp'){res.writeHead(410,{'Cache-Control':'no-store'});res.end();return;}
+ if(req.method==='GET'&&path==='/release.json')return json(res,200,release);
  if(req.method==='GET'&&path==='/healthz')return json(res,200,{ok:true});
  if(kinds[path]&&req.method==='POST'){
   if(!validOrigin(req))return json(res,403,{error:'Origin forbidden'});

@@ -19,7 +19,7 @@ try {
   const page = await fetch(base);
   assert.equal(page.headers.get('cache-control'),'no-store');
   const html = await page.text();
-  assert.match(html, /IRON DUEL 0\.12\.13/);
+  assert.match(html, /IRON DUEL 0\.12\.14/);
   assert.ok(html.length < 150000);
   assert.match(html,/addEventListener\('load',scheduleBattleArt/);
   assert.doesNotMatch(html, /GARY|fighters\.webp/);
@@ -43,11 +43,11 @@ try {
   assert.doesNotMatch(html,/input\.accept|accept="image\//);
   assert.match(html,/Кадр готов/);
 
-  assert.equal((await fetch(base+"photo-frames.mjs?v=01213")).status,200);
+  assert.equal((await fetch(base+"photo-frames.mjs?v=01214")).status,200);
   assert.match(html, /function netOwnProfile\(\)\{return \{name:NET.slot\?'KRYOS':'VARG',avatar:null\};\}/);
   assert.doesNotMatch(html, /data:image\/webp;base64,/);
   assert.match(html, /rel="manifest" href="\.\/manifest.webmanifest"/);
-  assert.match(html, /<script defer src="\.\/pwa\.js\?v=01213"/);
+  assert.match(html, /<script defer src="\.\/pwa\.js\?v=01214"/);
   const rm = await fetch(base+'manifest.webmanifest');
   assert.equal(rm.status,200);
   assert.match(rm.headers.get('content-type'), /^application\/manifest\+json/);
@@ -137,6 +137,10 @@ try {
     listeners.get('fetch')({request,respondWith:p=>pending=p});
     return pending;
   }
+  assert.equal(swRequest('/release.json','GET','cors'),undefined);
+  const published=await fetch(base+'release.json');
+  assert.equal(published.headers.get('cache-control'),'no-store');
+  assert.deepEqual(await published.json(),{version:'0.12.14'});
   assert.equal(swRequest('/api/rooms','POST','cors'),undefined);
   assert.equal(swRequest('/api/match','GET','cors'),undefined);
   assert.equal(swRequest('/ws/room/test','GET','cors'),undefined);
@@ -151,10 +155,10 @@ try {
   assert.equal(fetched,onlineCount+3);
   newer=false;slow=true;
   const started=Date.now();
-  assert.match(await (await swRequest('/')).text(),/IRON DUEL 0\.12\.13/);
+  assert.match(await (await swRequest('/')).text(),/IRON DUEL 0\.12\.14/);
   assert.ok(Date.now()-started<3300,'warm launch falls back on a bounded wait');
   slow=false;forcedStatus=503;
-  assert.match(await (await swRequest('/?v=notyet')).text(),/IRON DUEL 0\.12\.13/);
+  assert.match(await (await swRequest('/?v=notyet')).text(),/IRON DUEL 0\.12\.14/);
   forcedStatus=0;
   assert.equal((await swRequest('/art/v1/arena.webp','GET','no-cors')).headers.get('content-type'),'image/webp');
   network=false;

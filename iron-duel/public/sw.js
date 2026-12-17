@@ -1,10 +1,10 @@
 'use strict';
 const CACHE_PREFIX = 'iron-duel-shell-';
-const CACHE = CACHE_PREFIX + '0.12.10';
+const CACHE = CACHE_PREFIX + '0.12.11';
 const SHELL = new URL('./', self.registration.scope).href;
 const ROOT = new URL(SHELL);
 const urls=paths=>paths.map(path=>new URL(path,SHELL).href);
-const CORE = [SHELL,...urls(['manifest.webmanifest','pwa.js?v=01210','icons/icon-192.png','icons/icon-512.png'])];
+const CORE = [SHELL,...urls(['manifest.webmanifest','pwa.js?v=01211','icons/icon-192.png','icons/icon-512.png'])];
 const ART = urls(['art/v1/arena.webp',...Array.from({length:9},(_,i)=>'art/v2/stock-'+i+'.webp')]);
 const staticFiles = new Set([...CORE.slice(1),...ART]);
 
@@ -45,12 +45,12 @@ function offlinePage(){
  const html='<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IRON DUEL</title><body style="font:18px system-ui;background:#100e15;color:#f5e6c8;margin:2rem"><h1>IRON DUEL</h1><p>Не удалось загрузить игру. Проверь интернет и попробуй снова.</p><a style="color:#ffc46b" href="./?fresh=1">Открыть игру заново</a></body></html>';
  return new Response(html,{status:503,headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'}});
 }
-async function navigation(request,url){
+async function navigation(request){
  let saved;
  try{saved=await (await caches.open(CACHE)).match(SHELL);}catch{}
- // A launch from the home screen must not wait for a stalled connection.
- // Explicit version/recovery links can still request a fresh copy online.
- if(saved&&!url.searchParams.has('v')&&!url.searchParams.has('fresh'))return saved;
+ // Both the installed icon and ordinary tabs ask the origin first. When a
+ // working connection cannot be established, use the last installed shell.
+ if(saved&&self.navigator?.onLine===false)return saved;
  try{
    const res=await withDeadline(request,saved?2500:8000);
    return res.ok?res:(saved||offlinePage());
@@ -71,7 +71,7 @@ self.addEventListener('fetch',event=>{
  if(url.pathname===ROOT.pathname+'art/v1/fighters.webp'){
    event.respondWith(new Response(null,{status:410,headers:{'Cache-Control':'no-store'}}));
  }else if(request.mode==='navigate'&&(url.pathname===ROOT.pathname||url.pathname===ROOT.pathname+'index.html')){
-   event.respondWith(navigation(request,url));
+   event.respondWith(navigation(request));
  }else if(staticFiles.has(url.href)){
    event.respondWith(cachedAsset(request,CACHE));
  }

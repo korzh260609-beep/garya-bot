@@ -17,9 +17,10 @@ try {
     server.once('exit',code=>reject(new Error('server exited: '+code)));
   });
   const html = await (await fetch(base)).text();
-  assert.match(html, /IRON DUEL 0\.12\.2/);
+  assert.match(html, /IRON DUEL 0\.12\.3/);
   assert.ok(html.length < 150000);
-  assert.match(html, /photo-pose\.mjs\?v=0122/);
+  assert.match(html, /<option value="outline">Контур без анимации<\/option>/);
+  assert.match(html, /photo-pose\.mjs\?v=0123/);
   assert.doesNotMatch(html, /data:image\/webp;base64,/);
   assert.match(html, /rel="manifest" href="\.\/manifest.webmanifest"/);
   assert.match(html, /<script defer src="\.\/pwa.js"/);
@@ -95,7 +96,7 @@ try {
   assert.equal(swRequest('/ws/room/test','GET','cors'),undefined);
   assert.equal(swRequest('https://example.com/','GET','navigate'),undefined);
   forcedStatus=503;
-  assert.match(await (await swRequest('/')).text(),/IRON DUEL 0\.12\.2/);
+  assert.match(await (await swRequest('/')).text(),/IRON DUEL 0\.12\.3/);
   forcedStatus=0;
   network=false;
   const count=fetched;

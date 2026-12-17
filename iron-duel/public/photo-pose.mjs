@@ -1,5 +1,5 @@
 import { mappedPhotoPose } from './photo-pose-mapping.mjs';
-import { cutoutAlpha } from './photo-pose-cutout.mjs';
+import { cutoutAlpha } from './photo-pose-cutout.mjs?v=0123';
 
 let runtime, detector, segmenter;
 const vendor = new URL('./vendor/pose-v1/', import.meta.url);

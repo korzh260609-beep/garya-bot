@@ -11,6 +11,7 @@ const directory=new DirectorySession(async meta=>{
 });
 const page=await fs.readFile(new URL('./public/index.html',import.meta.url));
 const pwaTypes=new Map([
+ ['/photo-pose.mjs','application/javascript; charset=utf-8'], ['/photo-pose-mapping.mjs','application/javascript; charset=utf-8'],
  ['/manifest.webmanifest','application/manifest+json; charset=utf-8'], ['/pwa.js','application/javascript; charset=utf-8'],
  ['/art/v1/arena.webp','image/webp'], ['/art/v1/fighters.webp','image/webp'],
  ['/sw.js','application/javascript; charset=utf-8'], ['/icons/icon-192.png','image/png'], ['/icons/icon-512.png','image/png']
@@ -28,6 +29,12 @@ const server=http.createServer(async(req,res)=>{
  if(kinds[path]&&req.method==='POST'){
   if(!validOrigin(req))return json(res,403,{error:'Origin forbidden'});
   try{let raw='';for await(const chunk of req){raw+=chunk;if(raw.length>1024)return json(res,413,{error:'Too large'});}const data=JSON.parse(raw||'{}');const result=await directory.execute(kinds[path],data,req.socket.remoteAddress);json(res,result.status,result.body);}catch{json(res,400,{error:'Bad request'});}return;
+ }
+ if(req.method==='GET'&&/^\/vendor\/pose-v1\/(?:vision_bundle\.mjs|pose_landmarker_lite\.task|wasm\/vision_wasm_(?:nosimd_)?internal\.(?:js|wasm))$/.test(path)){
+  let bytes;try{bytes=await fs.readFile(new URL('./public'+path,import.meta.url));}
+  catch{return json(res,404,{error:'Local pose assets not installed'});}
+  const type=path.endsWith('.wasm')?'application/wasm':path.endsWith('.task')?'application/octet-stream':'application/javascript; charset=utf-8';
+  res.writeHead(200,{'Content-Type':type,'Cache-Control':'public, max-age=31536000, immutable'});res.end(bytes);return;
  }
  if(req.method==='GET'&&pwaFiles.has(path)){const {type,body}=pwaFiles.get(path);res.writeHead(200,{'Content-Type':type,'Cache-Control':'no-cache'});res.end(body);return;}
  if(req.method==='GET'&&(path==='/'||path==='/index.html')){res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});res.end(page);return;}

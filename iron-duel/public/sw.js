@@ -1,8 +1,8 @@
 'use strict';
 const CACHE_PREFIX = 'iron-duel-shell-';
-const CACHE = CACHE_PREFIX + '0.11.1';
+const CACHE = CACHE_PREFIX + '0.12.0';
 const SHELL = new URL('./', self.registration.scope).href;
-const FILES = [SHELL, ...['manifest.webmanifest', 'pwa.js', 'icons/icon-192.png', 'icons/icon-512.png', 'art/v1/arena.webp', 'art/v1/fighters.webp']
+const FILES = [SHELL, ...['manifest.webmanifest', 'pwa.js', 'photo-pose.mjs', 'photo-pose-mapping.mjs', 'icons/icon-192.png', 'icons/icon-512.png', 'art/v1/arena.webp', 'art/v1/fighters.webp']
   .map(path => new URL(path, SHELL).href)];
 const staticFiles = new Set(FILES.slice(1));
 self.addEventListener('install', event => {
@@ -11,7 +11,7 @@ self.addEventListener('install', event => {
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
     for (const key of await caches.keys()) {
-      if (key.startsWith(CACHE_PREFIX) && key !== CACHE) await caches.delete(key);
+      if (key.startsWith(CACHE_PREFIX) && key !== CACHE && key !== CACHE+'-pose') await caches.delete(key);
     }
     await self.clients.claim();
   })());
@@ -35,5 +35,18 @@ self.addEventListener('fetch', event => {
     })());
   } else if (staticFiles.has(url.href)) {
     event.respondWith(caches.open(CACHE).then(async cache => (await cache.match(request)) || fetch(request)));
+  } else if (url.pathname.startsWith(root.pathname + 'vendor/pose-v1/') && !url.search) {
+    // These larger files are optional and are cached only when the photo editor requests them.
+    event.respondWith((async () => {
+      const cache = await caches.open(CACHE_PREFIX+'0.12.0-pose');
+      const cached=await cache.match(request);
+      if(cached)return cached;
+      const response=await fetch(request);
+      if(response.ok) {
+        try { await cache.put(request,response.clone()); }
+        catch { /* A full cache must not break photo editing. */ }
+      }
+      return response;
+    })());
   }
 });

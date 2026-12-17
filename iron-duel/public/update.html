@@ -50,7 +50,7 @@ async function repair(){
    fail('Не удалось получить версию с сайта. Обновление не подтверждено.');return;
   }finally{clearTimeout(timer);}
  }
- const display=version==='0.12.24'?'0.8.1':version;
+ const display=version==='0.12.25'?'0.8.2':version;
  stage('Найдена версия '+display+'. Устанавливаю её в этом браузере…');
  const workerUrl=new URL('sw.js',home);
  workerUrl.searchParams.set('repair',version+'-'+Date.now());

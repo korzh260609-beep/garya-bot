@@ -1,4 +1,4 @@
-import {personCutouts} from './person-mask.mjs?v=01224';
+import {personCutouts} from './person-mask.mjs?v=01225';
 const backgroundError='Не удалось чисто отделить фигуру. Выбери фото одного человека в полный рост на однотонном фоне или PNG без фона.';
 const edgeSample=(x,y,w)=>y*w+x;
 const median=xs=>xs.sort((a,b)=>a-b)[xs.length>>1];
@@ -292,9 +292,13 @@ function createPhotoRig(c,p){
   let count=0;
   for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){
    const i=y*w+x;if(data[4*i+3]<8)continue;
-   let take=owner[i]===j;
-   if(!take){for(const a of jointPatches){if(a.related.includes(owner[i])&&((x-a.p.x)**2+(y-a.p.y)**2)<=a.r*a.r){take=true;break;}}}
-   if(take){const k=(y-y0)*c2.width+x-x0;mask[k]=1;out.data[k*4]=data[4*i];out.data[k*4+1]=data[4*i+1];out.data[k*4+2]=data[4*i+2];out.data[k*4+3]=data[4*i+3];if(owner[i]===j)count++;}
+   const own=owner[i]===j;let opacity=own?1:0;
+   if(!own){for(const a of jointPatches){
+    if(!a.related.includes(owner[i]))continue;
+    const dist=Math.hypot(x-a.p.x,y-a.p.y);
+    opacity=Math.max(opacity,clamp((1-dist/a.r)*3.3,0,1));
+   }}
+   if(opacity>.035){const k=(y-y0)*c2.width+x-x0;mask[k]=1;out.data[k*4]=data[4*i];out.data[k*4+1]=data[4*i+1];out.data[k*4+2]=data[4*i+2];out.data[k*4+3]=Math.round(data[4*i+3]*opacity);if(own)count++;}
   }
   if(count<12)throw Error('Не удалось отделить фигуру целиком. Попробуй фото на однотонном фоне.');
   // Remove disconnected slivers caused by an inaccurate cut. The main connected limb remains.
@@ -381,9 +385,9 @@ function renderPhotoRig(ctx,rig,f,moves){
   drawRigPart(ctx,rig.parts[id],p[a],T[a],angle(T[a],T[b])-angle(p[a],p[b]),pose.scale);
  };
  // Far side first, followed by body and the near side; body/head remain unchanged.
- for(const id of ['lF','lS','lT','lU','rF','rS','rT'])one(id);
+ for(const id of ['lF','lS','lT','lU','lL','rF','rS','rT'])one(id);
  drawRigPart(ctx,rig.parts.body,rig.hip,pose.root,pose.bodyAngle,pose.scale);
- for(const id of ['lL','rU','rL'])one(id);
+ for(const id of ['rU','rL'])one(id);
 }
 
 // Try the original 0.11.1 one-photo cut first. Only use a background mask
@@ -432,19 +436,28 @@ async function classicRig(source,progress,active){
  try{masks=await personCutouts(source);}
  catch{throw Error('Фото открыто, но инструмент удаления сложного фона не загрузился.');}
  if(!active())return null;
- // A strongly tilted camera can also lower the mask quality. Re-run masking
- // upright only after the normal candidates fail.
+ // Use the fast first mask to level the photo before running the detailed
+ // skin/clothes mask. Retry with the lightweight masks if the model is unavailable.
  let angle=0;
  try{angle=silhouetteRoll(crop(clone(masks[0],6)));}catch{}
- if(Math.abs(angle)>.15){
-  progress('Выравниваю наклон снимка…');
+ const aligned=Math.abs(angle)>.15?rolled(source,angle):source;
+ if(active()){
+  progress('Уточняю края фигуры…');
   try{
-   const aligned=await personCutouts(rolled(source,angle));
+   const detailed=await personCutouts(aligned,{detail:true});
    if(!active())return null;
-   for(const mask of aligned){
+   for(const mask of detailed){
     try{const rig=inspect(crop(clone(mask,6)));if(rig)return rig;}catch(e){error=e;}
    }
   }catch(e){error=e;}
+  if(aligned!==source&&active()){
+   try{
+    for(const mask of await personCutouts(aligned)){
+     if(!active())return null;
+     try{const rig=inspect(crop(clone(mask,6)));if(rig)return rig;}catch(e){error=e;}
+    }
+   }catch(e){error=e;}
+  }
  }
  for(const mask of masks){
   try{const rig=inspect(crop(clone(mask,6)));if(rig)return rig;}catch(e){error=e;}
@@ -467,6 +480,33 @@ function posesFor(moves,tracks,slot){
  }
  frames[21]||=frames[6]||neutral;
  return Object.entries(frames);
+}
+// Discard small disconnected scraps after compositing, not whole hands or shoes.
+function cleanFrame(ctx,w,h){
+ const img=ctx.getImageData(0,0,w,h),d=img.data,b=alphaBounds(d,w,h);
+ if(!b)return null;
+ const n=b.w*b.h,seen=new Uint8Array(n),q=new Int32Array(n),limit=Math.max(16,Math.min(110,Math.round(b.count*.0019)));
+ const at=i=>((b.y+Math.floor(i/b.w))*w+b.x+i%b.w)*4+3;
+ function add(i,end){if(!seen[i]&&d[at(i)]>8){seen[i]=1;q[end++]=i;}return end;}
+ let changed=false;
+ for(let spot=0;spot<n;spot++){
+  if(seen[spot]||d[at(spot)]<=8)continue;
+  q[0]=spot;seen[spot]=1;let end=1,x0=b.w,y0=b.h,x1=0,y1=0;
+  for(let k=0;k<end;k++){
+   const i=q[k],x=i%b.w,y=Math.floor(i/b.w);
+   x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y);
+   for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){
+    if((dx||dy)&&x+dx>=0&&x+dx<b.w&&y+dy>=0&&y+dy<b.h)end=add(i+dy*b.w+dx,end);
+   }
+  }
+  const cw=x1-x0+1,ch=y1-y0+1;
+  const thin=Math.min(cw,ch)<=7||end<cw*ch*.29;
+  if(end<limit||(thin&&end<limit*2.7)){
+   for(let k=0;k<end;k++)d[at(q[k])]=0;changed=true;
+  }
+ }
+ if(changed){ctx.putImageData(img,0,0);return alphaBounds(d,w,h);}
+ return b;
 }
 export async function preparePhotoAvatar(file,{name,moves,tracks,slot=0,active,preview,progress}){
  const source=await decodePhotoCanvas(file);
@@ -491,7 +531,7 @@ export async function preparePhotoAvatar(file,{name,moves,tracks,slot=0,active,p
    }
    ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,sprite.width,sprite.height);ctx.setTransform(3,0,0,3,ax,ay);
    renderPhotoRig(ctx,model,state,moves);
-   const b=alphaBounds(ctx.getImageData(0,0,sprite.width,sprite.height).data,sprite.width,sprite.height);
+   const b=cleanFrame(ctx,sprite.width,sprite.height);
    if(!b)continue;
    if(penX+b.w+2>edge){penX=0;penY+=rHeight;rHeight=0;}
    if(penY+b.h+2>edge)flush();

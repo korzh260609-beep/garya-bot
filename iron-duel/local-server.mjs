@@ -36,7 +36,7 @@ const server=http.createServer(async(req,res)=>{
   if(!validOrigin(req))return json(res,403,{error:'Origin forbidden'});
   try{let raw='';for await(const chunk of req){raw+=chunk;if(raw.length>1024)return json(res,413,{error:'Too large'});}const data=JSON.parse(raw||'{}');const result=await directory.execute(kinds[path],data,req.socket.remoteAddress);json(res,result.status,result.body);}catch{json(res,400,{error:'Bad request'});}return;
  }
- if(req.method==='GET'&&/^\/vendor\/cutout-v1\/(?:vision_bundle\.mjs|selfie_segmenter\.tflite|wasm\/vision_wasm_(?:nosimd_)?internal\.(?:js|wasm))$/.test(path)){
+ if(req.method==='GET'&&/^\/vendor\/cutout-v1\/(?:vision_bundle\.mjs|selfie_segmenter\.tflite|selfie_multiclass_256x256\.tflite|wasm\/vision_wasm_(?:nosimd_)?internal\.(?:js|wasm))$/.test(path)){
   let bytes;try{bytes=await fs.readFile(new URL('./public'+path,import.meta.url));}catch{return json(res,404,{error:'Person mask assets not installed'});}
   const type=path.endsWith('.wasm')?'application/wasm':path.endsWith('.tflite')?'application/octet-stream':'application/javascript; charset=utf-8';
   res.writeHead(200,{'Content-Type':type,'Cache-Control':'public, max-age=31536000, immutable'});res.end(bytes);return;
